@@ -39,3 +39,7 @@ To scena zaprojektowana z osobno generowanych planów, nie automatyczny podział
 ## Przykład: płynniejsze ujęcia tej samej sceny
 
 `wojownik-film/nowa-scena-ujecia-plynne.py` renderuje trzy próby 1280 × 720 przy 30 fps: przejazd, zoom i połączenie obu. Wykorzystuje współrzędne ułamkowe i interpolację; minimalne odkształcenie całej postaci sugeruje oddech, ale nie jest osobnym rigowaniem ciała. Filmy są nieme i nie są gwarancją płynnego odtwarzania na każdym urządzeniu.
+
+## Przykład: dziesięć prób z dwiema postaciami
+
+`wojownik-film/dziesiec-ujec-dwie-postacie.py` renderuje dziesięć niemych prób 1280 × 720 / 30 fps. Pięć teł wykorzystano z wcześniejszych prób, pięć wygenerowano ponownie. Każde tło jest spłaszczoną ilustracją; postacie, wybrane elementy pierwszego planu i efekty są osobnymi warstwami. To szybkie testy kompozycji, nie precyzyjna segmentacja wszystkich planów ani uzupełnianie zasłoniętych fragmentów oryginalnego zdjęcia. Ruch sugerujący oddech odkształca całe ilustracje, nie animuje osobno kończyn.
