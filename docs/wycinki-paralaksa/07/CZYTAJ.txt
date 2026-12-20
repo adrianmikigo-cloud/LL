@@ -1,0 +1,1 @@
+Scena 07: oryginalne wymiary 1376 × 768 px. PNG mają przezroczystość i tę samą pozycję co tło. Podłoże jest pasem, nie osobno wyciętymi kamieniami; granice są przybliżone. Tło zachowuje obiekty pod wycinkami — NIE zostało uzupełnione po ich usunięciu. Duże przesunięcia spowodują duplikaty. Uzupełnij tło i oczyść maski przed docelową paralaksą.
