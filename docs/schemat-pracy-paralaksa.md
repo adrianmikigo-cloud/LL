@@ -47,3 +47,7 @@ To scena zaprojektowana z osobno generowanych planów, nie automatyczny podział
 ## Preferencja dla kolejnych testów
 
 Użytkownik prosi, aby w każdym filmiku było 10 ujęć i żeby wymieniać użyte efekty. Do wersji testowych można stosować 480p; należy odróżniać nowe scenerie od wykorzystanych ponownie i wskazywać ograniczenia animacji oraz źródło muzyki.
+
+## Ostatnia korekta efektów
+
+Użytkownik odrzucił dodatkowe nakładki (m.in. ogniki, runy i smugi): w kolejnej wersji zostawiono tylko śnieg oraz ruch kamery i planów. Woli większe i szczegółowe plansze końcowe wykorzystujące powierzchnię ekranu, dokładnie opisujące warstwy, ruch i pracę wykonaną w scenie. Wzorcowa wersja: `docs/czyste-plany-snieg/README.md`.
