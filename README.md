@@ -33,7 +33,7 @@ The `dist/` directory contains the static production build. The Vite configurati
 
 ## GitHub Pages
 
-The included Actions workflow tests, builds and deploys `dist/` on pushes to `main` or manual dispatch. Set the repository's Pages source to **GitHub Actions** before deploying. A manual dispatch can build the selected branch. The workflow has not been run or verified here, and adding it does not by itself integrate the app into an existing portfolio. That requires knowing the portfolio's repository and deployment structure. The project should not replace an existing Pages site without reviewing that structure.
+The included Actions workflow is prepared to build this branch, copy the existing Pages branch into an artifact, and add the app at `pulsecut/` without overwriting an existing directory of that name. Deployment requires Pages to use **GitHub Actions** and the `github-pages` environment to allow this branch. The current GitHub integration was denied permission to change that environment, so the existing Pages source remains unchanged and this workflow has not been verified. Later updates to the legacy Pages branch would not publish automatically when using this workflow.
 
 ## Tests and roadmap
 
