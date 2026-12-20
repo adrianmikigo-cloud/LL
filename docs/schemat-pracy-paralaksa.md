@@ -35,3 +35,7 @@ Ten dokument opisuje uzgodniony sposób pracy nad kolejnymi ujęciami. Celem jes
 `docs/nowa-scena-paralaksa/warstwy/` — pięć warstw 1536 × 864, wspólne płótno; wyjście wideo 1280 × 720, więc zapas wynosi 128 pikseli poziomo i 72 pionowo na stronę. Złożona scena: `scena-zlozona.jpg`; film: `animacja.mp4`; skrypt: `wojownik-film/nowa-scena-warstwowa.py`.
 
 To scena zaprojektowana z osobno generowanych planów, nie automatyczny podział jednego obrazu: tło jest samodzielną pełną ilustracją, ruiny i skały wycięto z zieleni, wojownika wykorzystano z istniejącego PNG, mgłę utworzono proceduralnie. Obrazy źródłowe otoczenia wygenerowano w rozmiarze 1376 × 768 i przeskalowano na wspólne płótno. Nie wykonano tu rekonstrukcji z jednego zdjęcia, mapy głębi ani pliku PSD. Postać jest statyczna, a dół nóg przesłania pierwszy plan. To wstępny test, nie bezbłędna rekonstrukcja przestrzeni.
+
+## Przykład: płynniejsze ujęcia tej samej sceny
+
+`wojownik-film/nowa-scena-ujecia-plynne.py` renderuje trzy próby 1280 × 720 przy 30 fps: przejazd, zoom i połączenie obu. Wykorzystuje współrzędne ułamkowe i interpolację; minimalne odkształcenie całej postaci sugeruje oddech, ale nie jest osobnym rigowaniem ciała. Filmy są nieme i nie są gwarancją płynnego odtwarzania na każdym urządzeniu.
