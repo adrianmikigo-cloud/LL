@@ -1,0 +1,59 @@
+name: Deploy Pages with Pulsecut
+on:
+  workflow_dispatch:
+  push:
+    branches: [arena/3fa548d6-ll]
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out Pulsecut
+        uses: actions/checkout@v4
+        with:
+          path: studio
+      - name: Check out existing Pages content
+        uses: actions/checkout@v4
+        with:
+          ref: arena/276f9d45-ll
+          path: existing-pages
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: studio/package-lock.json
+      - run: npm ci
+        working-directory: studio
+      - run: npm test
+        working-directory: studio
+      - run: npm run build
+        working-directory: studio
+      - name: Assemble site without replacing existing content
+        run: |
+          mkdir site
+          cp -a existing-pages/. site/
+          rm -rf site/.git site/.github
+          if [ -e site/pulsecut ]; then
+            echo 'The existing site already has a pulsecut path; refusing to overwrite it.' >&2
+            exit 1
+          fi
+          mkdir site/pulsecut
+          cp -a studio/dist/. site/pulsecut/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

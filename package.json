@@ -1,0 +1,19 @@
+{
+  "name": "ll-music-video-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Browser-only automatic music video studio — analyze music, auto-edit clips, export MP4. No server, no paid APIs.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "mediabunny": "^1.66.8"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}
