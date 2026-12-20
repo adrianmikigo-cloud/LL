@@ -43,3 +43,7 @@ To scena zaprojektowana z osobno generowanych planów, nie automatyczny podział
 ## Przykład: dziesięć prób z dwiema postaciami
 
 `wojownik-film/dziesiec-ujec-dwie-postacie.py` renderuje dziesięć niemych prób 1280 × 720 / 30 fps. Pięć teł wykorzystano z wcześniejszych prób, pięć wygenerowano ponownie. Każde tło jest spłaszczoną ilustracją; postacie, wybrane elementy pierwszego planu i efekty są osobnymi warstwami. To szybkie testy kompozycji, nie precyzyjna segmentacja wszystkich planów ani uzupełnianie zasłoniętych fragmentów oryginalnego zdjęcia. Ruch sugerujący oddech odkształca całe ilustracje, nie animuje osobno kończyn.
+
+## Preferencja dla kolejnych testów
+
+Użytkownik prosi, aby w każdym filmiku było 10 ujęć i żeby wymieniać użyte efekty. Do wersji testowych można stosować 480p; należy odróżniać nowe scenerie od wykorzystanych ponownie i wskazywać ograniczenia animacji oraz źródło muzyki.
