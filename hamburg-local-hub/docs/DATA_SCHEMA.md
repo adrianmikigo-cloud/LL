@@ -38,4 +38,10 @@ gezählt/gemeldet, aber nicht persistiert.
 Nachrichten 14 Tage, Polizei/Verkehr 3 Tage, Veranstaltungen/Kultur 60 Tage,
 Sport/Leben 30 Tage, Stadtentwicklung 90 Tage, max. 600 Einträge gesamt.
 Zusätzlich gilt: Veranstaltungen mit `event_end` in der Vergangenheit fallen raus,
-Polizeimeldungen älter als ihre Retention (ab `published_at`) ebenfalls.
+und für alle Kategorien entscheidet auch das `published_at`-Alter (Retention ab
+Publikation, Events mit zukünftigem `event_start` ausgenommen).
+
+**Archivierung statt Löschen:** Einträge, die aus der Live-Liste fallen, werden
+in `data/archive.json` übernommen (dedupliziert per `id`, neueste zuerst,
+max. `archive_max_items` = 2000 aus `config/retention.json`). Die Archivseite
+`/archiv` zeigt Bestand und Gruppierung nach Quelle.

@@ -217,6 +217,66 @@
       "enabled": true,
       "interval_minutes": 60,
       "notes": "KANDIDAT: Pressemitteilungen der Freien und Hansestadt Hamburg. RSS-URL in Phase 0 verifizieren/ersetzen."
+    },
+    {
+      "id": "ln_stormarn",
+      "name": "Lübecker Nachrichten – Stormarn",
+      "url": "https://www.ln-online.de/lokales/stormarn/",
+      "type": "rss",
+      "language": "de",
+      "default_category": "nachrichten",
+      "official": false,
+      "enabled": true,
+      "interval_minutes": 60,
+      "notes": "KANDIDAT: LN-Lokalausgabe Stormarn (Ahrensburg, Reinbek, Barsbüttel, Glinde). RSS-URL in Phase 0 verifizieren."
+    },
+    {
+      "id": "stader_tageblatt",
+      "name": "Stader Tageblatt",
+      "url": "https://www.tageblatt.de/lokales/",
+      "type": "rss",
+      "language": "de",
+      "default_category": "nachrichten",
+      "official": false,
+      "enabled": true,
+      "interval_minutes": 60,
+      "notes": "KANDIDAT: Lokalnachrichten aus Stade und Buxtehude. RSS-URL in Phase 0 verifizieren."
+    },
+    {
+      "id": "altona93",
+      "name": "Altona 93",
+      "url": "https://www.altona93.de/feed/",
+      "type": "rss",
+      "language": "de",
+      "default_category": "sport",
+      "official": false,
+      "enabled": true,
+      "interval_minutes": 60,
+      "notes": "KANDIDAT: Fußballverein Altona 93, WordPress-typischer /feed/-Pfad – in Phase 0 verifizieren."
+    },
+    {
+      "id": "zeit_hamburg",
+      "name": "ZEIT Hamburg",
+      "url": "https://newsfeed.zeit.de/hamburg/index",
+      "type": "rss",
+      "language": "de",
+      "default_category": "nachrichten",
+      "official": false,
+      "enabled": true,
+      "interval_minutes": 60,
+      "notes": "KANDIDAT: ZEIT-Regional-Rubrik Hamburg über den ZEIT-Newsfeed – genaue Feed-URL in Phase 0 verifizieren."
+    },
+    {
+      "id": "hamburg_towers",
+      "name": "Hamburg Towers",
+      "url": "https://www.hamburgtowers.de/feed/",
+      "type": "rss",
+      "language": "de",
+      "default_category": "sport",
+      "official": false,
+      "enabled": true,
+      "interval_minutes": 60,
+      "notes": "KANDIDAT: Basketballclub Hamburg Towers, WordPress-typischer /feed/-Pfad – in Phase 0 verifizieren."
     }
   ]
 }

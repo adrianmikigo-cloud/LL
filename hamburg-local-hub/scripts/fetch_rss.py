@@ -109,6 +109,8 @@ def run(args) -> int:
     existing_items = load_json(items_path) if items_path.exists() else []
     manual_path = data_dir / "manual.json"
     manual_items = load_json(manual_path) if manual_path.exists() else []
+    archive_path = data_dir / "archive.json"
+    existing_archive = load_json(archive_path) if archive_path.exists() else []
 
     new_items: list[dict] = []
     status_rows: list[dict] = []
@@ -199,15 +201,22 @@ def run(args) -> int:
         base_items = [i for i in base_items if i.get("content_origin") != "fixture"]
 
     validator = make_validator(load_json(args.schema))
-    built, stats = build(base_items + new_items, manual_items, now=now, retention=retention, validator=validator)
+    built, stats, archive_list = build(base_items + new_items, manual_items, now=now,
+                                       retention=retention, validator=validator,
+                                       archive=existing_archive)
     print(f"fetch_rss: neu={len(new_items)} {stats}")
 
     data_dir.mkdir(parents=True, exist_ok=True)
     with items_path.open("w", encoding="utf-8") as fh:
         json.dump(built, fh, ensure_ascii=False, indent=2)
         fh.write("\n")
+    # Aus der Live-Liste gefallene Einträge landen im Archiv statt im Nichts.
+    with archive_path.open("w", encoding="utf-8") as fh:
+        json.dump(archive_list, fh, ensure_ascii=False, indent=2)
+        fh.write("\n")
 
-    status_doc = {"generated_at": _iso(now), "mode": "fixtures" if args.use_fixtures else "live", "sources": status_rows}
+    status_doc = {"generated_at": _iso(now), "mode": "fixtures" if args.use_fixtures else "live",
+                  "archive_items": len(archive_list), "sources": status_rows}
     with status_path.open("w", encoding="utf-8") as fh:
         json.dump(status_doc, fh, ensure_ascii=False, indent=2)
         fh.write("\n")

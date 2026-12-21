@@ -16,6 +16,7 @@ const sourcesOk = (status?.sources ?? []).filter((s: any) => s.status === 'ok').
 const sourcesTotal = (status?.sources ?? []).length;
 const locationsKnown = new Set(items.map((i) => i.location).filter(Boolean)).size;
 const countFor = (slug: string) => byCategory(slug).length;
+const maxSourceCount = Math.max(1, ...sources.map((s: any) => sourceCount(s.id)));
 ---
 <Base title="Start">
   <div class="container home-layout">
@@ -137,6 +138,7 @@ const countFor = (slug: string) => byCategory(slug).length;
           <a class="directory-tile" href={withBase(`quelle/${s.id}`)}>
             <strong>{s.name}</strong>
             <span>{sourceCount(s.id)} Einträge · {s.interval_minutes} Min.</span>
+            <span class="source-bar" aria-hidden="true"><span style={`width:${Math.round((sourceCount(s.id) / maxSourceCount) * 100)}%`}></span></span>
           </a>
         ))}
       </div>

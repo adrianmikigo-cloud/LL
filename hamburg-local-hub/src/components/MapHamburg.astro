@@ -14,6 +14,20 @@ const points = withCoords.map((i) => ({
     Karte zeigt nur Einträge mit bekannter Region ({points.length}). Einträge ohne Region werden
     bewusst nicht auf der Karte platziert.
   </p>
+  <p class="map-note map-error" data-map-error hidden>
+    ⚠️ Die Kartenkacheln konnten nicht geladen werden (z. B. 403 vom Kacheldienst).
+    Die Einträge findest du trotzdem in der Liste unten und in den Bereichen.
+  </p>
+  {points.length > 0 && (
+    <details class="map-fallback-list">
+      <summary>Alle Einträge mit Region als Liste ({points.length})</summary>
+      <ul>
+        {points.map((p) => (
+          <li><a href={p.url}>{p.title}</a> <span class="src-muted">· {p.meta}</span></li>
+        ))}
+      </ul>
+    </details>
+  )}
   <script type="application/json" id="hlh-map-data" set:html={JSON.stringify(points)} />
 </div>
 
@@ -26,10 +40,47 @@ const points = withCoords.map((i) => ({
   if (el && dataEl) {
     const points = JSON.parse(dataEl.textContent || '[]');
     const map = L.map(el, { scrollWheelZoom: false }).setView([53.56, 10.02], 10);
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 18,
-      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-Mitwirkende',
-    }).addTo(map);
+    // Kachel-Dienste koennen einzelne Hosts mit 403 ablehnen (z. B. OSM je nach
+    // Referrer/Last). Darum: CARTO als Primaerquelle, danach automatisch OSM, dann Wikimedia.
+    const providers = [
+      {
+        url: 'https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png',
+        options: {
+          subdomains: 'abcd', maxZoom: 20,
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-Mitwirkende &copy; <a href="https://carto.com/">CARTO</a>',
+        },
+      },
+      {
+        url: 'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+        options: {
+          maxZoom: 19,
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-Mitwirkende',
+        },
+      },
+      {
+        url: 'https://maps.wikimedia.org/osm-intl/{z}/{x}/{y}.png',
+        options: { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-Mitwirkende &copy; Wikimedia' },
+      },
+    ];
+    let providerIndex = 0;
+    let tileErrors = 0;
+    let layer: any = null;
+    function attachLayer() {
+      layer = L.tileLayer(providers[providerIndex].url, providers[providerIndex].options as any).addTo(map);
+      layer.on('tileerror', () => {
+        tileErrors++;
+        if (tileErrors >= 4 && providerIndex < providers.length - 1) {
+          map.removeLayer(layer);
+          providerIndex++;
+          tileErrors = 0;
+          attachLayer();
+        } else if (tileErrors >= 8 && providerIndex >= providers.length - 1) {
+          const note = el.parentElement?.querySelector('[data-map-error]');
+          if (note) (note as HTMLElement).hidden = false;
+        }
+      });
+    }
+    attachLayer();
     const bounds: [number, number][] = [];
     for (const p of points) {
       if (typeof p.lat !== 'number' || typeof p.lng !== 'number') continue;

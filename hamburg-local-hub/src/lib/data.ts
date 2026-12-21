@@ -1,4 +1,5 @@
 import itemsJson from '../../data/items.json';
+import archiveJson from '../../data/archive.json';
 import statusJson from '../../data/source-status.json';
 import sourcesJson from '../../config/sources.json';
 import categoriesJson from '../../config/categories.json';
@@ -40,6 +41,7 @@ export interface Category {
 }
 
 export const items = itemsJson as Item[];
+export const archivedItems = archiveJson as Item[];
 export const status = statusJson as any;
 export const sources = sourcesJson.sources as any[];
 export const categories = categoriesJson.categories as Category[];

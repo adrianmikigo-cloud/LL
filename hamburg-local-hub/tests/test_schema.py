@@ -4,7 +4,7 @@ from datetime import datetime, timezone
 
 import pytest
 
-from build_database import prune_items
+from build_database import build, prune_items
 from validate import make_validator, validate_items
 
 
@@ -87,3 +87,24 @@ def test_prune_expired_and_old_police_alerts():
     kept, removed = prune_items(items, now, {"polizei": 3}, 14)
     assert [i["id"] for i in kept] == ["a-2"]
     assert removed == 3
+
+
+def test_build_archives_old_items_instead_of_deleting(validator):
+    now = datetime(2026, 12, 21, 12, 0, tzinfo=timezone.utc)
+    retention = {
+        "retention_days_by_category": {"nachrichten": 14, "polizei": 3},
+        "default_days": 14, "max_total_items": 600, "archive_max_items": 2000,
+    }
+    old = _valid_item(id="old-1", published_at="2026-12-01T09:00:00Z")  # >14 Tage alt
+    fresh = _valid_item(id="new-1", title="Frischer Eintrag",
+                        source_url="https://example.de/frisch", content_hash="xyz789")
+    built, stats, archive = build([old, fresh], [], now=now, retention=retention,
+                                  validator=validator, archive=[])
+    assert [i["id"] for i in built] == ["new-1"]
+    assert [i["id"] for i in archive] == ["old-1"]
+    assert stats["archived_new"] == 1 and stats["archived_total"] == 1
+    # Zweiter Lauf: Archiv bleibt stabil, nichts wird doppelt gezählt
+    built2, stats2, archive2 = build([fresh], [], now=now, retention=retention,
+                                     validator=validator, archive=archive)
+    assert stats2["archived_new"] == 0 and stats2["archived_total"] == 1
+    assert [i["id"] for i in archive2] == ["old-1"]

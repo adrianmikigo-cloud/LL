@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import {
+  archivedItems, sourceName, formatDate, categoryLabel,
+} from '../lib/data';
+
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const withBase = (p: string) => `${base}/${p.replace(/^\/+/, '')}`;
+const bySource = new Map<string, typeof archivedItems>();
+for (const item of archivedItems) {
+  const list = bySource.get(item.source_id) ?? [];
+  list.push(item);
+  bySource.set(item.source_id, list);
+}
+const groups = [...bySource.entries()].sort((a, b) => b[1].length - a[1].length);
+---
+<Base title="Archiv" description="Ältere Einträge des Hamburg Local Hub – archiviert statt gelöscht.">
+  <div class="container">
+    <p class="detail-back"><a href={withBase('quellen')}>← Quellen &amp; Status</a></p>
+    <header class="page-head">
+      <h1>🗄️ Archiv</h1>
+      <p>
+        Ältere Einträge verschwinden nicht einfach – sie werden in die Datei
+        <code>data/archive.json</code> archiviert, sobald ihre Retention-Zeit abgelaufen ist
+        (z. B. Polizeimeldungen nach 3 Tagen, Nachrichten nach 14 Tagen).
+        Aktuell sind <strong>{archivedItems.length} Einträge</strong> archiviert.
+      </p>
+    </header>
+    <div class="page-body">
+      {archivedItems.length === 0 ? (
+        <div class="empty-state">Noch keine archivierten Einträge. Sobald Einträge älter als ihre Retention sind, landen sie hier und in <code>data/archive.json</code>.</div>
+      ) : (
+        groups.map(([sourceId, list]) => (
+          <section class="source-group">
+            <h3>
+              <a href={withBase(`quelle/${sourceId}`)}>{sourceName(sourceId)}</a>
+              <span class="src-muted"> · {list.length} archivierte Einträge</span>
+            </h3>
+            <ul class="related-list">
+              {list.map((item) => (
+                <li>
+                  <strong>{item.title}</strong>
+                  <span class="src-muted">
+                    {' '}· {categoryLabel(item.category)} · veröffentlicht {formatDate(item.published_at)}
+                    {' '}· <a href={item.source_url} target="_blank" rel="noopener noreferrer">Quelle ↗</a>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))
+      )}
+      <p style="color:var(--muted); margin-top:18px">
+        Das Archiv wächst mit jedem Pipeline-Lauf und ist auf {`2000`} Einträge gedeckelt
+        (siehe <code>config/retention.json</code>). Die Live-Listen zeigen nur aktuelle Einträge –
+        die Detailseiten archivierter Einträge werden nicht mehr erzeugt.
+      </p>
+    </div>
+  </div>
+</Base>

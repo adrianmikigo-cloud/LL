@@ -122,11 +122,18 @@ main { display: block; }
 .empty-state { background: var(--surface2); border: 1px dashed var(--border); border-radius: 12px; padding: 18px; color: var(--muted); }
 .hlh-map { height: 390px; border-radius: 14px; border: 1px solid var(--border); z-index: 0; }
 .map-note { color: var(--muted); font-size: .85rem; margin: 8px 0 0; }
+.map-error { color: var(--accent2); font-weight: 600; }
+.map-fallback-list { margin-top: 10px; font-size: .9rem; }
+.map-fallback-list summary { cursor: pointer; font-weight: 600; }
+.map-fallback-list ul { margin: 8px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; max-height: 260px; overflow: auto; }
+.leaflet-container { background: var(--surface2); }
 .directory-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
 .directory-tile { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px; text-decoration: none; color: var(--text); display: block; }
 .directory-tile:hover { border-color: var(--accent); color: var(--text); }
 .directory-tile strong { display: block; font-size: 1.05rem; margin-bottom: 4px; }
 .directory-tile span { color: var(--muted); font-size: .85rem; }
+.source-bar { display: block; height: 6px; background: var(--surface2); border: 1px solid var(--border); border-radius: 999px; margin-top: 8px; overflow: hidden; }
+.source-bar > span { display: block; height: 100%; background: var(--accent2); }
 
 /* Tables / sources */
 .table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }

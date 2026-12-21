@@ -55,6 +55,40 @@ Ergebnis pro Quelle im Pull Request festhalten; defekte Quellen auf
 Der Live-Status ist jederzeit auf der Seite **Quellen & Status** sichtbar
 (`data/source-status.json`).
 
+<!-- SOURCE_COUNTS_START -->
+## Aktuelle Zählung (Demo-Stand, Fixtures)
+
+**210 Einträge aktuell** aus 22 Quellen mit Einträgen (von 23 konfigurierten), **10 archiviert**. Plus die zwei Einträge ohne Region (ehrlich als „nicht angegeben“ markiert) siehst du live im Portal. Wird aus `data/items.json` + `data/archive.json` generiert; der Live-Betrieb ersetzt diese Werte.
+
+| Quelle | Kategorie | Einträge aktuell | Archiviert |
+|---|---|---|---|
+| NDR Hamburg (`ndr_hamburg`) | Nachrichten | 16 | 1 |
+| Kultur-Hamburg – Veranstaltungen (`kultur_hamburg_veranstaltungen`) | Veranstaltungen | 14 | 1 |
+| Polizei Hamburg (Presseportal) (`presseportal_polizei_hamburg`) | Polizei & Warnungen | 14 | 1 |
+| Hamburger Abendblatt (`abendblatt_hamburg`) | Nachrichten | 12 | 0 |
+| MOPO – Hamburger Morgenpost (`mopo_hamburg`) | Nachrichten | 12 | 1 |
+| Eimsbütteler Nachrichten (`eimsbuetteler_nachrichten`) | Nachrichten | 11 | 0 |
+| Hinz & Kunzt (`hinz_und_kunzt`) | Leben in der Region | 11 | 0 |
+| Elbphilharmonie & Laeiszhalle (`elbphilharmonie`) | Kultur | 10 | 0 |
+| FC St. Pauli – News (`fc_st_pauli`) | Sport | 10 | 0 |
+| HAMBURG1 (`hamburg1`) | Nachrichten | 10 | 1 |
+| HSV – Hamburger SV News (`hsv_hamburg`) | Sport | 10 | 0 |
+| Kultur-Hamburg – Kurse (`kultur_hamburg_kurse`) | Kultur | 10 | 1 |
+| SHZ – Pinneberg/Schenefeld (`shz_pinneberg`) | Nachrichten | 10 | 0 |
+| Altona Info (`altona_info`) | Leben in der Region | 9 | 0 |
+| Hamburg.de – Pressemitteilungen (`hamburg_de_presse`) | Stadtentwicklung | 9 | 1 |
+| hvv – Aktuelle Meldungen (`hvv_meldungen`) | Verkehr | 9 | 1 |
+| HOCHBAHN – Pressemitteilungen (`hochbahn_presse`) | Verkehr | 8 | 2 |
+| Altona 93 (`altona93`) | Sport | 5 | 0 |
+| Hamburg Towers (`hamburg_towers`) | Sport | 5 | 0 |
+| Lübecker Nachrichten – Stormarn (`ln_stormarn`) | Nachrichten | 5 | 0 |
+| Stader Tageblatt (`stader_tageblatt`) | Nachrichten | 5 | 0 |
+| ZEIT Hamburg (`zeit_hamburg`) | Nachrichten | 5 | 0 |
+| Elbe Wochenblatt (`elbe_wochenblatt`) | Nachrichten | 0 | 0 |
+| **Gesamt** | | **210** | **10** |
+
+<!-- SOURCE_COUNTS_END -->
+
 ## Regeln
 
 - Nur Titel + kurzer Teaser, immer Link aufs Original, keine Bilder-Hotlinks im MVP.

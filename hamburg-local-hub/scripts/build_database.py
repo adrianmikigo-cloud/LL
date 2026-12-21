@@ -43,9 +43,14 @@ def prune_items(items: list[dict], now: datetime, retention_days: dict, default_
             if end and end < now:
                 removed += 1
                 continue
-        if item.get("category") == "polizei":
+        # Publikations-Alter: Retention gilt ab published_at (nicht erst ab Abruf).
+        # Ausnahme: Events mit zukünftigem event_start bleiben auch bei alter Meldung sichtbar.
+        category = item.get("category")
+        event_start = _parse_iso(item.get("event_start"))
+        future_event = category in _EVENT_CATEGORIES and event_start and event_start >= now
+        if not future_event:
             published = _parse_iso(item.get("published_at"))
-            days = retention_days.get("polizei", 3)
+            days = retention_days.get(category, default_days)
             if published and (now - published).days > days:
                 removed += 1
                 continue
@@ -64,14 +69,31 @@ def sort_items(items: list[dict]) -> list[dict]:
 
 
 def build(items: list[dict], manual: list[dict], *, now, retention: dict,
-          validator) -> tuple[list[dict], dict]:
+          validator, archive: list[dict] | None = None) -> tuple[list[dict], dict, list[dict]]:
+    """Gibt (live_items, stats, archive_items) zurück.
+
+    Aus der Live-Liste gefallene Einträge werden nicht gelöscht, sondern in die
+    Archivliste übernommen (data/archive.json, neueste zuerst, gedeckelt über
+    retention['archive_max_items']).
+    """
     default_days = int(retention.get("default_days", 14))
     retention_days = {k: int(v) for k, v in retention.get("retention_days_by_category", {}).items()}
 
     merged = list(manual) + list(items)
     deduped, dup_removed = deduplicate(merged)
-    pruned, pruned_count = prune_items(deduped, now, retention_days, default_days)
-    valid, invalid = validate_items(pruned, validator)
+    kept_after_prune, pruned_count = prune_items(deduped, now, retention_days, default_days)
+    kept_obj_ids = {id(x) for x in kept_after_prune}
+    pruned_items = [x for x in deduped if id(x) not in kept_obj_ids]
+    valid, invalid = validate_items(kept_after_prune, validator)
+
+    # Archiv zusammenführen: Bestand + neu Ausgesondertes (dedupliziert per id)
+    previous_archive_ids = {a.get("id") for a in (archive or [])}
+    archive_by_id = {a["id"]: a for a in (archive or []) if a.get("id")}
+    for pruned in pruned_items:
+        if pruned.get("id"):
+            archive_by_id[pruned["id"]] = pruned
+    archive_cap = int(retention.get("archive_max_items", 2000))
+    archive_list = sort_items(list(archive_by_id.values()))[:archive_cap]
 
     max_total = int(retention.get("max_total_items", 600))
     valid = sort_items(valid)[:max_total]
@@ -81,8 +103,10 @@ def build(items: list[dict], manual: list[dict], *, now, retention: dict,
         "expired_removed": pruned_count,
         "invalid_removed": len(invalid),
         "kept": len(valid),
+        "archived_new": sum(1 for p in pruned_items if p.get("id") not in previous_archive_ids),
+        "archived_total": len(archive_list),
     }
-    return valid, stats
+    return valid, stats, archive_list
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -98,15 +122,21 @@ def main(argv: list[str] | None = None) -> int:
     items = load_json(items_path) if items_path.exists() else []
     manual_path = args.data_dir / "manual.json"
     manual = load_json(manual_path) if manual_path.exists() else []
+    archive_path = args.data_dir / "archive.json"
+    archive = load_json(archive_path) if archive_path.exists() else []
     retention = load_json(args.config_dir / "retention.json")
     validator = make_validator(load_json(args.schema))
 
-    built, stats = build(items, manual, now=now, retention=retention, validator=validator)
+    built, stats, archive_list = build(items, manual, now=now, retention=retention,
+                                        validator=validator, archive=archive)
     print(f"build_database: {stats}")
     if stats["invalid_removed"] and args.strict:
         return 1
     with items_path.open("w", encoding="utf-8") as fh:
         json.dump(built, fh, ensure_ascii=False, indent=2)
+        fh.write("\n")
+    with archive_path.open("w", encoding="utf-8") as fh:
+        json.dump(archive_list, fh, ensure_ascii=False, indent=2)
         fh.write("\n")
     return 0
 
