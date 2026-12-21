@@ -64,7 +64,9 @@ npm run build      # Produktions-Build nach dist/
   per Button zur Originalquelle. Einträge sind nach Quelle gruppiert:
   Quellen-Detailseiten (`/quelle/<id>`), „Nach Quelle“-Kacheln auf der Startseite,
   Gruppierung auf `/quellen` sowie Quellen-Filter in Kalender und Bereichen.
-  Aktuell 29 konfigurierte Quellen (davon 28 mit Demo-Einträgen; Kandidaten siehe `docs/SOURCES.md`).
+  Aktuell 33 konfigurierte Quellen (davon 32 mit Demo-Einträgen; Kandidaten siehe `docs/SOURCES.md`).
+  Das Portal zeigt den gesamten Verlauf (aktuelle + archivierte Einträge, letztere mit Archiv-Badge);
+  die Zeitung wählt man über das Quellen-Menü im Kopfbereich. Detailseiten zeigen alle Angaben aus dem RSS-Feed.
 - **Automatisierung:** Alle 15 Minuten prüft GitHub Actions, welche Quellen
   fällig sind (Intervalle in `config/sources.json`), aktualisiert die Daten
   per Bot-Commit (`[skip ci]`) und deployt die Seite.

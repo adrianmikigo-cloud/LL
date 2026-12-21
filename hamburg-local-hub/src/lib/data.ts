@@ -16,11 +16,16 @@ export interface Item {
   lat: number | null;
   lng: number | null;
   published_at: string | null;
+  updated_at: string | null;
   event_start: string | null;
   event_end: string | null;
   address: string | null;
   price: string | null;
   image_url: string | null;
+  author: string | null;
+  guid: string | null;
+  tags: string[];
+  archived?: boolean;
   language: string;
   source_id: string;
   source_name: string;
@@ -40,8 +45,22 @@ export interface Category {
   icon: string;
 }
 
-export const items = itemsJson as Item[];
-export const archivedItems = archiveJson as Item[];
+export const liveItems = itemsJson as Item[]; // aktuelle Live-Liste (retention-gefiltert)
+export const archivedItemsRaw = archiveJson as Item[]; // Archiv-Datei (ältere Einträge)
+
+/**
+ * Portal-Sicht: ALLE Einträge – Live + Archiv als ein Verlauf (neueste zuerst).
+ * Archivierte Einträge sind mit `archived: true` markiert und bekommen im UI
+ * ein „Archiv"-Badge. Nichts verschwindet mehr aus dem Portal, nur weil die
+ * Retention-Zeit abgelaufen ist – es wechselt in den Archiv-Bestand.
+ */
+const liveIds = new Set(liveItems.map((i) => i.id));
+export const archivedItems = archivedItemsRaw.filter((i) => !liveIds.has(i.id));
+const sortKey = (i: Item) => i.published_at ?? i.event_start ?? i.fetched_at ?? '';
+export const items: Item[] = [
+  ...liveItems.map((i) => ({ ...i, archived: false })),
+  ...archivedItems.map((i) => ({ ...i, archived: true })),
+].sort((a, b) => sortKey(b).localeCompare(sortKey(a)));
 export const status = statusJson as any;
 export const sources = sourcesJson.sources as any[];
 export const categories = categoriesJson.categories as Category[];
@@ -67,6 +86,9 @@ export const sourcesById = new Map<string, any>(sources.map((s: any) => [s.id, s
 export const itemsBySource = (sourceId: string) =>
   items.filter((i) => i.source_id === sourceId);
 export const sourceCount = (sourceId: string) => itemsBySource(sourceId).length;
+export const sourceLiveCount = (sourceId: string) =>
+  liveItems.filter((i) => i.source_id === sourceId).length;
+export const sourceArchivedCount = (sourceId: string) => sourceCount(sourceId) - sourceLiveCount(sourceId);
 export const sourceName = (sourceId: string) =>
   sourcesById.get(sourceId)?.name ?? items.find((i) => i.source_id === sourceId)?.source_name ?? sourceId;
 

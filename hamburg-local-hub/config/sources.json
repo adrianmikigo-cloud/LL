@@ -349,6 +349,54 @@
       "enabled": true,
       "interval_minutes": 30,
       "notes": "KANDIDAT: Nachrichten von Radio Hamburg – /feed/ in Phase 0 verifizieren."
+    },
+    {
+      "id": "bild_hamburg",
+      "name": "Bild Hamburg",
+      "url": "https://www.bild.de/rss/hamburg/index.xml",
+      "type": "rss",
+      "language": "de",
+      "default_category": "nachrichten",
+      "official": false,
+      "enabled": true,
+      "interval_minutes": 30,
+      "notes": "KANDIDAT: BILD-Regionalausgabe Hamburg – RSS-URL in Phase 0 verifizieren."
+    },
+    {
+      "id": "ndr_kultur",
+      "name": "NDR Kultur",
+      "url": "https://www.ndr.de/kultur/rss/index.xml",
+      "type": "rss",
+      "language": "de",
+      "default_category": "kultur",
+      "official": false,
+      "enabled": true,
+      "interval_minutes": 60,
+      "notes": "KANDIDAT: Kulturangebot des NDR – RSS-URL in Phase 0 verifizieren."
+    },
+    {
+      "id": "fink_hamburg",
+      "name": "FINK – Das Hamburg Magazin",
+      "url": "https://fink.hamburg/feed/",
+      "type": "rss",
+      "language": "de",
+      "default_category": "kultur",
+      "official": false,
+      "enabled": true,
+      "interval_minutes": 60,
+      "notes": "KANDIDAT: Stadtmagazin FINK (WordPress /feed/) – in Phase 0 verifizieren."
+    },
+    {
+      "id": "hamburg_de_veranstaltungen",
+      "name": "Hamburg.de – Veranstaltungen",
+      "url": "https://www.hamburg.de/veranstaltungen/feed/",
+      "type": "rss",
+      "language": "de",
+      "default_category": "veranstaltungen",
+      "official": true,
+      "enabled": true,
+      "interval_minutes": 60,
+      "notes": "KANDIDAT (amtlich): Veranstaltungskalender der Stadt Hamburg – /feed/ in Phase 0 verifizieren."
     }
   ]
 }

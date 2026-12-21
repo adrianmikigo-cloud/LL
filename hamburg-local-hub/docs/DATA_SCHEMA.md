@@ -11,6 +11,10 @@ JSON-Schema: `schemas/item.schema.json` (Draft 2020-12, `additionalProperties: f
 | `subcategory` | Optional aus der Quellen-Konfiguration |
 | `location`, `region`, `lat`, `lng` | Aus `config/districts.json` gematcht, sonst `null` (nie erfunden) |
 | `published_at` | Aus dem Feed (UTC, ISO-8601), sonst `null` |
+| `updated_at` | Aktualisierungszeit aus dem Feed (<updated>), sonst `null` |
+| `author` | Autor/Creator aus dem Feed, sonst `null` |
+| `guid` | GUID/id des Eintrags, wie ihn die Quelle vergibt, sonst `null` |
+| `tags` | Kategorien/Schlagworte des Eintrags aus dem Kanal (<category>), max. 10 |
 | `event_start`, `event_end` | Nur wenn der Feed sie strukturiert liefert, sonst `null` |
 | `address`, `price` | Optional, aktuell i. d. R. `null` |
 | `image_url` | Wird gespeichert, aber im MVP **nicht** eingebunden (Rechteklärung ausstehend) |
@@ -35,13 +39,16 @@ gezählt/gemeldet, aber nicht persistiert.
 
 ## Retention (Standardwerte, `config/retention.json`)
 
-Nachrichten 14 Tage, Polizei/Verkehr 3 Tage, Veranstaltungen/Kultur 60 Tage,
-Sport/Leben 30 Tage, Stadtentwicklung 90 Tage, max. 600 Einträge gesamt.
+Nachrichten 30 Tage, Polizei/Verkehr 7 Tage, Veranstaltungen/Kultur 60 Tage,
+Sport/Leben 30 Tage, Stadtentwicklung 90 Tage, max. 5000 Einträge in der Live-Liste.
 Zusätzlich gilt: Veranstaltungen mit `event_end` in der Vergangenheit fallen raus,
 und für alle Kategorien entscheidet auch das `published_at`-Alter (Retention ab
 Publikation, Events mit zukünftigem `event_start` ausgenommen).
 
 **Archivierung statt Löschen:** Einträge, die aus der Live-Liste fallen, werden
 in `data/archive.json` übernommen (dedupliziert per `id`, neueste zuerst,
-max. `archive_max_items` = 2000 aus `config/retention.json`). Die Archivseite
-`/archiv` zeigt Bestand und Gruppierung nach Quelle.
+max. `archive_max_items` = 10000 aus `config/retention.json`).
+Das Portal zeigt **Live- und Archiv-Einträge gemeinsam als Gesamtverlauf**
+(archivierte Einträge mit Badge „Archiv“, inklusive Detailseiten) – es wird
+nichts ausgeblendet, nur als älter gekennzeichnet. Die Archivseite `/archiv`
+zeigt den Archiv-Bestand gruppiert nach Quelle.

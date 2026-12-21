@@ -22,7 +22,8 @@ const groups = [...bySource.entries()].sort((a, b) => b[1].length - a[1].length)
       <p>
         Ältere Einträge verschwinden nicht einfach – sie werden in die Datei
         <code>data/archive.json</code> archiviert, sobald ihre Retention-Zeit abgelaufen ist
-        (z. B. Polizeimeldungen nach 3 Tagen, Nachrichten nach 14 Tagen).
+        (z. B. Polizeimeldungen nach 7 Tagen, Nachrichten nach 30 Tagen). Sie bleiben im
+        Portal als Verlauf sichtbar und sind mit dem Badge „Archiv“ markiert.
         Aktuell sind <strong>{archivedItems.length} Einträge</strong> archiviert.
       </p>
     </header>
@@ -39,7 +40,7 @@ const groups = [...bySource.entries()].sort((a, b) => b[1].length - a[1].length)
             <ul class="related-list">
               {list.map((item) => (
                 <li>
-                  <strong>{item.title}</strong>
+                  <a href={withBase(`eintrag/${item.id}`)}>{item.title}</a>
                   <span class="src-muted">
                     {' '}· {categoryLabel(item.category)} · veröffentlicht {formatDate(item.published_at)}
                     {' '}· <a href={item.source_url} target="_blank" rel="noopener noreferrer">Quelle ↗</a>
@@ -51,9 +52,10 @@ const groups = [...bySource.entries()].sort((a, b) => b[1].length - a[1].length)
         ))
       )}
       <p style="color:var(--muted); margin-top:18px">
-        Das Archiv wächst mit jedem Pipeline-Lauf und ist auf {`2000`} Einträge gedeckelt
-        (siehe <code>config/retention.json</code>). Die Live-Listen zeigen nur aktuelle Einträge –
-        die Detailseiten archivierter Einträge werden nicht mehr erzeugt.
+        Das Archiv wächst mit jedem Pipeline-Lauf (Deckel in <code>config/retention.json</code>).
+        Archivierte Einträge bleiben im ganzen Portal sichtbar – markiert mit dem Badge
+        „Archiv" – und haben eigene Detailseiten wie aktuelle Einträge. History geht also
+        nicht verloren, sie wird nur als älter gekennzeichnet.
       </p>
     </div>
   </div>

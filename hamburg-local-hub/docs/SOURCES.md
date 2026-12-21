@@ -47,6 +47,10 @@ bis Phase 0 sie bestätigt – bis dahin zeigt der Status ehrlich „Fehler“.
 | `ln_bergedorf` | Lübecker Nachrichten – Bergedorf | Nachrichten | 60 Min. | Kandidat (Lokalseite) |
 | `winsener_anzeiger` | Winsener Anzeiger | Nachrichten | 60 Min. | Kandidat (`/feed/`) |
 | `radio_hamburg` | Radio Hamburg | Nachrichten | 30 Min. | Kandidat (`/feed/`) |
+| `bild_hamburg` | Bild Hamburg | Nachrichten | 30 Min. | Kandidat (Regional-RSS) |
+| `ndr_kultur` | NDR Kultur | Kultur | 60 Min. | Kandidat (Kultur-RSS) |
+| `fink_hamburg` | FINK – Das Hamburg Magazin | Kultur | 60 Min. | Kandidat (`/feed/`) |
+| `hamburg_de_veranstaltungen` | Hamburg.de – Veranstaltungen | Veranstaltungen | 60 Min. | Kandidat (amtlich, `/feed/`) |
 
 ## Bereiche ohne dedizierte Quelle (MVP)
 
@@ -69,40 +73,44 @@ Der Live-Status ist jederzeit auf der Seite **Quellen & Status** sichtbar
 <!-- SOURCE_COUNTS_START -->
 ## Aktuelle Zählung (Demo-Stand, Fixtures)
 
-**347 Einträge aktuell** aus 28 Quellen mit Einträgen (von 29 konfigurierten), **13 archiviert**. Plus die zwei Einträge ohne Region (ehrlich als „nicht angegeben“ markiert) siehst du live im Portal. Wird aus `data/items.json` + `data/archive.json` generiert; der Live-Betrieb ersetzt diese Werte.
+**520 Einträge als Verlauf im Portal** (489 aktuell in der Live-Liste, 31 ältere im Archiv – beide bleiben sichtbar, Archiv-Einträge sind mit Badge „Archiv“ markiert) aus 32 Quellen mit Einträgen (von 33 konfigurierten). Wird aus `data/items.json` + `data/archive.json` generiert; der Live-Betrieb ersetzt diese Werte. Im Portal wählt man die Zeitung über das **Quellen-Menü** im Kopfbereich oder auf der Quellen-Seite.
 
-| Quelle | Kategorie | Einträge aktuell | Archiviert |
-|---|---|---|---|
-| NDR Hamburg (`ndr_hamburg`) | Nachrichten | 21 | 2 |
-| Kultur-Hamburg – Veranstaltungen (`kultur_hamburg_veranstaltungen`) | Veranstaltungen | 19 | 1 |
-| Polizei Hamburg (Presseportal) (`presseportal_polizei_hamburg`) | Polizei & Warnungen | 19 | 2 |
-| Hamburger Abendblatt (`abendblatt_hamburg`) | Nachrichten | 17 | 0 |
-| MOPO – Hamburger Morgenpost (`mopo_hamburg`) | Nachrichten | 17 | 1 |
-| Eimsbütteler Nachrichten (`eimsbuetteler_nachrichten`) | Nachrichten | 16 | 0 |
-| Hinz & Kunzt (`hinz_und_kunzt`) | Leben in der Region | 16 | 0 |
-| Elbphilharmonie & Laeiszhalle (`elbphilharmonie`) | Kultur | 15 | 0 |
-| FC St. Pauli – News (`fc_st_pauli`) | Sport | 15 | 0 |
-| HAMBURG1 (`hamburg1`) | Nachrichten | 15 | 1 |
-| SHZ – Pinneberg/Schenefeld (`shz_pinneberg`) | Nachrichten | 15 | 0 |
-| Altona Info (`altona_info`) | Leben in der Region | 14 | 0 |
-| HSV – Hamburger SV News (`hsv_hamburg`) | Sport | 14 | 0 |
-| Hamburg.de – Pressemitteilungen (`hamburg_de_presse`) | Stadtentwicklung | 14 | 1 |
-| Kultur-Hamburg – Kurse (`kultur_hamburg_kurse`) | Kultur | 14 | 2 |
-| hvv – Aktuelle Meldungen (`hvv_meldungen`) | Verkehr | 14 | 1 |
-| HOCHBAHN – Pressemitteilungen (`hochbahn_presse`) | Verkehr | 13 | 2 |
-| Altona 93 (`altona93`) | Sport | 10 | 0 |
-| Hamburg Towers (`hamburg_towers`) | Sport | 10 | 0 |
-| Stader Tageblatt (`stader_tageblatt`) | Nachrichten | 10 | 0 |
-| ZEIT Hamburg (`zeit_hamburg`) | Nachrichten | 10 | 0 |
-| Lübecker Nachrichten – Stormarn (`ln_stormarn`) | Nachrichten | 9 | 0 |
-| Hamburger Kunsthalle (`hamburger_kunsthalle`) | Kultur | 5 | 0 |
-| Kampnagel (`kampnagel`) | Kultur | 5 | 0 |
-| Lübecker Nachrichten – Bergedorf (`ln_bergedorf`) | Nachrichten | 5 | 0 |
-| Radio Hamburg (`radio_hamburg`) | Nachrichten | 5 | 0 |
-| Thalia Theater (`thalia_theater`) | Kultur | 5 | 0 |
-| Winsener Anzeiger (`winsener_anzeiger`) | Nachrichten | 5 | 0 |
-| Elbe Wochenblatt (`elbe_wochenblatt`) | Nachrichten | 0 | 0 |
-| **Gesamt** | | **347** | **13** |
+| Quelle | Kategorie | Einträge aktuell | Archiviert | Gesamt |
+|---|---|---|---|---|
+| NDR Hamburg (`ndr_hamburg`) | Nachrichten | 25 | 3 | 28 |
+| Polizei Hamburg (Presseportal) (`presseportal_polizei_hamburg`) | Polizei & Warnungen | 23 | 3 | 26 |
+| Kultur-Hamburg – Veranstaltungen (`kultur_hamburg_veranstaltungen`) | Veranstaltungen | 24 | 1 | 25 |
+| MOPO – Hamburger Morgenpost (`mopo_hamburg`) | Nachrichten | 21 | 2 | 23 |
+| Hamburger Abendblatt (`abendblatt_hamburg`) | Nachrichten | 21 | 1 | 22 |
+| Eimsbütteler Nachrichten (`eimsbuetteler_nachrichten`) | Nachrichten | 20 | 1 | 21 |
+| HAMBURG1 (`hamburg1`) | Nachrichten | 20 | 1 | 21 |
+| Hinz & Kunzt (`hinz_und_kunzt`) | Leben in der Region | 20 | 1 | 21 |
+| Kultur-Hamburg – Kurse (`kultur_hamburg_kurse`) | Kultur | 19 | 2 | 21 |
+| Elbphilharmonie & Laeiszhalle (`elbphilharmonie`) | Kultur | 20 | 0 | 20 |
+| FC St. Pauli – News (`fc_st_pauli`) | Sport | 19 | 1 | 20 |
+| HOCHBAHN – Pressemitteilungen (`hochbahn_presse`) | Verkehr | 19 | 1 | 20 |
+| Hamburg.de – Pressemitteilungen (`hamburg_de_presse`) | Stadtentwicklung | 19 | 1 | 20 |
+| SHZ – Pinneberg/Schenefeld (`shz_pinneberg`) | Nachrichten | 19 | 1 | 20 |
+| hvv – Aktuelle Meldungen (`hvv_meldungen`) | Verkehr | 19 | 1 | 20 |
+| Altona Info (`altona_info`) | Leben in der Region | 18 | 1 | 19 |
+| HSV – Hamburger SV News (`hsv_hamburg`) | Sport | 18 | 1 | 19 |
+| Altona 93 (`altona93`) | Sport | 14 | 1 | 15 |
+| Hamburg Towers (`hamburg_towers`) | Sport | 14 | 1 | 15 |
+| Stader Tageblatt (`stader_tageblatt`) | Nachrichten | 14 | 1 | 15 |
+| ZEIT Hamburg (`zeit_hamburg`) | Nachrichten | 14 | 1 | 15 |
+| Lübecker Nachrichten – Stormarn (`ln_stormarn`) | Nachrichten | 13 | 1 | 14 |
+| Hamburger Kunsthalle (`hamburger_kunsthalle`) | Kultur | 10 | 0 | 10 |
+| Kampnagel (`kampnagel`) | Kultur | 10 | 0 | 10 |
+| Lübecker Nachrichten – Bergedorf (`ln_bergedorf`) | Nachrichten | 9 | 1 | 10 |
+| Radio Hamburg (`radio_hamburg`) | Nachrichten | 9 | 1 | 10 |
+| Thalia Theater (`thalia_theater`) | Kultur | 10 | 0 | 10 |
+| Winsener Anzeiger (`winsener_anzeiger`) | Nachrichten | 9 | 1 | 10 |
+| Bild Hamburg (`bild_hamburg`) | Nachrichten | 4 | 1 | 5 |
+| FINK – Das Hamburg Magazin (`fink_hamburg`) | Kultur | 5 | 0 | 5 |
+| Hamburg.de – Veranstaltungen (`hamburg_de_veranstaltungen`) | Veranstaltungen | 5 | 0 | 5 |
+| NDR Kultur (`ndr_kultur`) | Kultur | 5 | 0 | 5 |
+| Elbe Wochenblatt (`elbe_wochenblatt`) | Nachrichten | 0 | 0 | 0 |
+| **Gesamt** | | **489** | **31** | **520** |
 
 <!-- SOURCE_COUNTS_END -->
 

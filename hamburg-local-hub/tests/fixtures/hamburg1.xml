@@ -23,4 +23,48 @@
 <item><title>Sportstudio: Handball-Spitzenspiel aus Hamburg</title><link>https://www.hamburg1.de/handball-spitzenspiel</link><guid>hamburg1-b3-3</guid><pubDate>19 Dec 2026 20:00:00 GMT</pubDate><description>Handball-Spitzenspiel aus der Sporthalle in Altona.</description></item>
 <item><title>Weihnachtsmarkt in Bergedorf mit neuen Ständen</title><link>https://www.hamburg1.de/weihnachtsmarkt-bergedorf-b3</link><guid>hamburg1-b3-4</guid><pubDate>18 Dec 2026 15:00:00 GMT</pubDate><description>Der Weihnachtsmarkt in Bergedorf mit neuen Ständen.</description></item>
 <item><title>Winteredition des Fischmarkts in Altona</title><link>https://www.hamburg1.de/fischmarkt-winter</link><guid>hamburg1-b3-5</guid><pubDate>17 Dec 2026 10:00:00 GMT</pubDate><description>Winteredition des Fischmarkts in Altona.</description></item>
+<item>
+<title>Neue Initiative für Ahrensburg: Bürgerbeteiligung startet</title>
+<link>https://www.hamburg1.de/news/b4-hamburg1-1</link>
+<guid>hamburg1-b4-1</guid>
+<pubDate>Mon, 15 Dec 2026 08:15:00 GMT</pubDate>
+<description>In Ahrensburg startet eine neue Beteiligungsrunde. Anwohnerinnen und Anwohner können sich ab sofort einbringen.</description>
+<author>Redaktion (Demo)</author>
+<category>Ahrensburg</category><category>Batch4</category>
+<enclosure url="https://www.hamburg1.de/img/b4-hamburg1-1.jpg" type="image/jpeg" length="0"/>
+</item>
+<item>
+<title>Stadtteilfest in Barmbek mit großem Programm</title>
+<link>https://www.hamburg1.de/news/b4-hamburg1-2</link>
+<guid>hamburg1-b4-2</guid>
+<pubDate>Tue, 16 Dec 2026 11:40:00 GMT</pubDate>
+<description>Das Stadtteilfest in Barmbek lockt mit Musik, Essen und Mitmach-Aktionen für Familien.</description>
+<category>Barmbek</category><category>Batch4</category>
+</item>
+<item>
+<title>Hamm: Neue Bücherzelle und Nachbarschaftsprojekt</title>
+<link>https://www.hamburg1.de/news/b4-hamburg1-3</link>
+<guid>hamburg1-b4-3</guid>
+<pubDate>Wed, 17 Dec 2026 09:05:00 GMT</pubDate>
+<description>In Hamm gibt es ab sofort eine neue Bücherzelle – ein Projekt von Anwohnerinnen und Anwohnern.</description>
+<author>Redaktion (Demo)</author>
+<category>Hamm</category><category>Batch4</category>
+</item>
+<item>
+<title>Wetter in Pinneberg: Frischer Wind und Schmuddelwetter</title>
+<link>https://www.hamburg1.de/news/b4-hamburg1-4</link>
+<guid>hamburg1-b4-4</guid>
+<pubDate>Thu, 18 Dec 2026 16:20:00 GMT</pubDate>
+<description>In Pinneberg bleibt es wechselhaft. Der Wetterdienst meldet Schauer und später klarere Abschnitte.</description>
+<category>Pinneberg</category><category>Batch4</category>
+</item>
+<item>
+<title>Kleine Meldung aus Wandsbek: Baumschnitt und Winterdienst</title>
+<link>https://www.hamburg1.de/news/b4-hamburg1-5</link>
+<guid>hamburg1-b4-5</guid>
+<pubDate>Sun, 08 Nov 2026 10:00:00 GMT</pubDate>
+<description>In Wandsbek wurden letzte Baumschnitte abgeschlossen, der Winterdienst ist für die kommenden Nächte bereit.</description>
+<author>Redaktion (Demo)</author>
+<category>Wandsbek</category><category>Batch4</category>
+</item>
 </channel></rss>

@@ -45,7 +45,7 @@ const stateLabel =
         {st?.last_error ? ` · Fehler: ${st.last_error}` : ''}
       </p>
       {source.notes && <p style="margin-top:6px">{source.notes}</p>}
-      <p style="margin-top:8px"><strong>{sourceItems.length}</strong> aktuelle Einträge dieser Quelle</p>
+      <p style="margin-top:8px"><strong>{sourceItems.length}</strong> Einträge dieser Quelle im Portal ({sourceItems.filter((i) => !i.archived).length} aktuell, {sourceItems.filter((i) => i.archived).length} im Archiv)</p>
     </header>
 
     <div class="page-body">
