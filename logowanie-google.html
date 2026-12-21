@@ -1,0 +1,960 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Przykładowa strona pokazująca logowanie przez Google na statycznym hostingu GitHub Pages — tryb demo oraz prawdziwe Google Identity Services.">
+  <meta name="theme-color" content="#f4f6fb">
+  <title>Logowanie przez Google — przykład na GitHub Pages</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23263764'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Arial,sans-serif' font-weight='700' font-size='34' fill='white'%3EG%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #f3f5fb;
+      --card: #ffffff;
+      --text: #172033;
+      --muted: #5a657d;
+      --border: #e3e8f2;
+      --primary: #1f4fd8;
+      --primary-hover: #1841b8;
+      --primary-soft: #eef3ff;
+      --green: #137a52;
+      --green-bg: #e9f8f0;
+      --green-border: #bce9cf;
+      --amber: #8a5300;
+      --amber-bg: #fff7e3;
+      --amber-border: #f4d68a;
+      --red: #b3261e;
+      --shadow: 0 10px 30px rgba(23, 32, 51, .06), 0 1px 3px rgba(23, 32, 51, .04);
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--text);
+      background:
+        radial-gradient(1100px 480px at 8% -8%, rgba(64, 116, 255, .12), transparent 65%),
+        radial-gradient(900px 420px at 100% 0%, rgba(28, 169, 112, .10), transparent 60%),
+        var(--bg);
+      font: 16px/1.55 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      min-height: 100vh;
+    }
+    a { color: var(--primary); }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    button:focus-visible, input:focus-visible, a:focus-visible, summary:focus-visible {
+      outline: 3px solid rgba(31, 79, 216, .35);
+      outline-offset: 2px;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 32px 20px 64px; }
+
+    /* Nagłówek */
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 34px; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; letter-spacing: -.01em; }
+    .brand-mark {
+      width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
+      background: #263764; color: #fff; font-size: 19px; box-shadow: 0 6px 16px rgba(38, 55, 100, .2);
+    }
+    .status-chip {
+      display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 600;
+      padding: 7px 13px; border-radius: 999px; background: #fff; border: 1px solid var(--border); color: var(--muted);
+    }
+    .status-dot { width: 9px; height: 9px; border-radius: 50%; background: #94a3b8; }
+    .status-chip.logged-in { background: var(--green-bg); border-color: var(--green-border); color: var(--green); }
+    .status-chip.logged-in .status-dot { background: #16a36a; }
+
+    .hero { margin-bottom: 28px; max-width: 840px; }
+    .eyebrow { font-size: 12px; text-transform: uppercase; letter-spacing: .12em; color: var(--primary); font-weight: 800; margin: 0 0 10px; }
+    h1 { font-size: clamp(30px, 5vw, 46px); line-height: 1.1; letter-spacing: -.03em; margin: 0 0 14px; }
+    .lead { font-size: 18px; color: var(--muted); margin: 0; max-width: 780px; }
+
+    /* Układ i karty */
+    .grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(310px, 1fr); gap: 24px; align-items: start; }
+    .col { display: grid; gap: 24px; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 26px; box-shadow: var(--shadow);
+    }
+    .card h2 { font-size: 21px; letter-spacing: -.015em; margin: 0 0 6px; }
+    .card h3 { font-size: 16px; margin: 0 0 8px; }
+    .sub { color: var(--muted); font-size: 14px; margin: 0 0 20px; }
+    .hidden { display: none !important; }
+
+    /* Panele logowania */
+    .login-options { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .login-box { border: 1px solid var(--border); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; background: #fcfdff; }
+    .login-box.featured { border-color: #bcd0ff; background: linear-gradient(180deg, #f6f9ff 0%, #ffffff 100%); }
+    .pill { align-self: flex-start; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; padding: 4px 9px; border-radius: 999px; margin-bottom: 12px; }
+    .pill-green { background: var(--green-bg); color: var(--green); }
+    .pill-blue { background: var(--primary-soft); color: var(--primary); }
+    .login-box p { font-size: 14px; color: var(--muted); margin: 6px 0 16px; }
+    .login-action { margin-top: auto; padding-top: 4px; }
+
+    .google-demo-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 12px;
+      width: 100%; min-height: 46px; padding: 10px 18px; background: #fff; color: #3c4043;
+      border: 1px solid #dadce0; border-radius: 6px; font-weight: 600; font-size: 15px;
+      box-shadow: 0 1px 2px rgba(60, 64, 67, .08); transition: box-shadow .15s ease, background .15s ease, transform .08s ease;
+    }
+    .google-demo-btn:hover { background: #f8fafd; box-shadow: 0 2px 6px rgba(60, 64, 67, .16); }
+    .google-demo-btn:active { transform: translateY(1px); }
+    .google-demo-btn[disabled] { opacity: .65; cursor: wait; }
+    .google-demo-btn svg { width: 20px; height: 20px; flex: 0 0 20px; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      border: 1px solid transparent; border-radius: 10px; padding: 10px 16px; font-weight: 600; font-size: 14px;
+      transition: background .15s ease, border-color .15s ease; text-decoration: none;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-outline { background: #fff; color: var(--text); border-color: var(--border); }
+    .btn-outline:hover { background: #f5f7fc; }
+    .btn-danger { background: #fff; color: var(--red); border-color: #f0c7c4; }
+    .btn-danger:hover { background: #fff3f2; }
+    .btn-sm { padding: 7px 12px; font-size: 13px; border-radius: 8px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+
+    .field-label { display: block; font-size: 13px; font-weight: 700; margin-bottom: 6px; color: var(--text); }
+    .input {
+      width: 100%; border: 1px solid #cfd8e6; border-radius: 10px; padding: 11px 12px; font-size: 14px;
+      color: var(--text); background: #fff;
+    }
+    .input::placeholder { color: #93a0b5; }
+    .hint { font-size: 12.5px; color: var(--muted); margin: 8px 0 0; }
+    .form-error { color: var(--red); font-size: 13px; font-weight: 600; margin: 8px 0 0; }
+
+    .callout { border-radius: 14px; padding: 14px 16px; font-size: 14px; margin-top: 16px; }
+    .callout-warn { background: var(--amber-bg); border: 1px solid var(--amber-border); color: #5e3a00; }
+    .callout-info { background: var(--primary-soft); border: 1px solid #cfddff; color: #1d3f8f; }
+    .callout-ok { background: var(--green-bg); border: 1px solid var(--green-border); color: #145c3f; }
+    .callout strong { color: inherit; }
+
+    /* Profil zalogowanego */
+    .profile-head { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .avatar {
+      width: 76px; height: 76px; border-radius: 50%; object-fit: cover; flex: 0 0 76px;
+      background: #eef3ff; border: 2px solid #e4ebff; display: grid; place-items: center; overflow: hidden;
+    }
+    .avatar svg { width: 100%; height: 100%; display: block; }
+    .profile-name { font-size: 24px; font-weight: 800; letter-spacing: -.02em; margin: 0 0 2px; }
+    .profile-email { color: var(--muted); margin: 0; font-size: 15px; word-break: break-word; }
+    .meta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+    .meta-item { background: #f8faff; border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+    .meta-label { font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 700; }
+    .meta-value { font-size: 14px; font-weight: 600; margin-top: 3px; word-break: break-all; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+    /* Strefa chroniona */
+    .protected-box {
+      border-radius: 16px; padding: 22px; text-align: center; border: 1.5px dashed #cbd5e6; background: #fafbfe;
+    }
+    .protected-box.unlocked { text-align: left; border-style: solid; border-color: var(--green-border); background: linear-gradient(180deg, #f2fcf6 0%, #ffffff 100%); }
+    .lock-icon { font-size: 32px; line-height: 1; margin-bottom: 8px; }
+    .benefits { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+    .benefit { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 14px; font-size: 14px; }
+    .benefit strong { display: block; margin-bottom: 4px; }
+
+    details { border-top: 1px solid var(--border); margin-top: 18px; padding-top: 14px; }
+    summary { cursor: pointer; font-weight: 600; font-size: 14px; color: var(--primary); user-select: none; }
+    pre {
+      margin: 12px 0 0; padding: 14px; border-radius: 12px; background: #111827; color: #e5eefc;
+      overflow-x: auto; font-size: 12.5px; line-height: 1.5; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    /* Instrukcja w prawej kolumnie */
+    .origin-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: #f6f8fc; border: 1px solid var(--border); border-radius: 10px; padding: 9px 10px 9px 12px; margin: 6px 0 10px;
+    }
+    .origin-value { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; word-break: break-all; font-weight: 600; }
+    .small-label { font-size: 12px; color: var(--muted); font-weight: 600; margin-top: 10px; }
+    ol.steps { padding-left: 20px; margin: 12px 0 0; font-size: 14px; }
+    ol.steps li { margin-bottom: 10px; }
+    ul.checklist { padding-left: 20px; margin: 8px 0 0; font-size: 14px; }
+    ul.checklist li { margin-bottom: 8px; }
+    code.inline { background: #eef2f9; padding: 2px 5px; border-radius: 5px; font-size: .9em; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+
+    .footer-note { text-align: center; color: var(--muted); font-size: 13px; margin-top: 34px; }
+
+    .toast {
+      position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); opacity: 0; pointer-events: none;
+      background: #172033; color: #fff; padding: 12px 20px; border-radius: 12px; font-size: 14px; font-weight: 600;
+      box-shadow: 0 10px 30px rgba(0,0,0,.22); transition: opacity .2s ease, transform .2s ease; z-index: 100; max-width: 90vw; text-align: center;
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (max-width: 960px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 680px) {
+      .wrap { padding: 20px 14px 48px; }
+      .card { padding: 20px; border-radius: 16px; }
+      .login-options { grid-template-columns: 1fr; }
+      .meta-grid, .benefits { grid-template-columns: 1fr; }
+      .lead { font-size: 16px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">LL</div>
+        <span>Przykład logowania Google · GitHub Pages</span>
+      </div>
+      <div id="statusChip" class="status-chip" role="status" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="statusChipText">Niezalogowany</span>
+      </div>
+    </div>
+
+    <header class="hero">
+      <p class="eyebrow">100% statyczny plik · bez własnego serwera</p>
+      <h1>Logowanie przez Google na GitHub Pages</h1>
+      <p class="lead">
+        Ta strona to działający przykład. Możesz od razu kliknąć <strong>tryb demo</strong>, a po wklejeniu własnego
+        <strong>Client ID</strong> — zalogować się <strong>prawdziwym kontem Google</strong> przez oficjalny przycisk Google.
+      </p>
+    </header>
+
+    <div class="grid">
+      <!-- LEWA KOLUMNA -->
+      <div class="col">
+        <!-- Karta logowania (widoczna, gdy użytkownik jest wylogowany) -->
+        <section id="loginCard" class="card" aria-labelledby="loginTitle">
+          <h2 id="loginTitle">1. Wypróbuj logowanie</h2>
+          <p class="sub">Dwie drogi: szybka symulacja bez żadnej konfiguracji albo prawdziwe logowanie przez konto Google.</p>
+
+          <div class="login-options">
+            <!-- Opcja A: Tryb demo -->
+            <div class="login-box">
+              <span class="pill pill-green">Tryb demo · działa od razu</span>
+              <h3>Symulacja konta Google</h3>
+              <p>
+                Kliknij poniższy przycisk, żeby zobaczyć cały przebieg: profil, sesję, strefę po zalogowaniu i wylogowanie.
+                Nic nie jest wysyłane do Google.
+              </p>
+              <div class="login-action">
+                <button id="demoLoginBtn" class="google-demo-btn" type="button">
+                  <!-- Logo „G” (stylowana litera, jak na przycisku Google) -->
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47a5.57 5.57 0 0 1-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+                    <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09A11.99 11.99 0 0 0 12 24z"/>
+                    <path fill="#FBBC05" d="M5.27 14.29A7.2 7.2 0 0 1 4.89 12c0-.8.14-1.57.38-2.29V6.62H1.29a12 12 0 0 0 0 10.76l3.98-3.09z"/>
+                    <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.69 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+                  </svg>
+                  <span id="demoLoginBtnText">Zaloguj przez Google (demo)</span>
+                </button>
+                <p class="hint">Sesja zapisywana tylko w tej karcie przeglądarki (sessionStorage).</p>
+              </div>
+            </div>
+
+            <!-- Opcja B: Prawdziwe Google Identity Services -->
+            <div class="login-box featured">
+              <span class="pill pill-blue">Prawdziwe Google OAuth</span>
+              <h3>Prawdziwe konto Google</h3>
+              <p>
+                Oficjalny przycisk <em>Google Identity Services</em>. Działa na HTTPS — także na GitHub Pages.
+              </p>
+              <div class="login-action">
+                <!-- Formularz Client ID -->
+                <form id="clientIdForm" novalidate>
+                  <label class="field-label" for="clientIdInput">Twój Google OAuth Client ID</label>
+                  <input id="clientIdInput" class="input" type="text" autocomplete="off" spellcheck="false"
+                         placeholder="1234567890-abc…apps.googleusercontent.com">
+                  <p id="clientIdError" class="form-error hidden" role="alert"></p>
+                  <div class="btn-row" style="margin-top:10px">
+                    <button class="btn btn-primary btn-sm" type="submit">Pokaż prawdziwy przycisk Google</button>
+                  </div>
+                  <p class="hint">Jeszcze go nie masz? Instrukcja krok po kroku jest po prawej stronie →</p>
+                </form>
+
+                <!-- Kontener na oficjalny przycisk renderowany przez Google -->
+                <div id="realGoogleBox" class="hidden">
+                  <div id="gsiStatus" class="hint" style="margin-bottom:10px">Ładowanie skryptu Google…</div>
+                  <div id="gsiButtonContainer" style="min-height:44px; display:flex; justify-content:flex-start; align-items:center;"></div>
+                  <div class="btn-row" style="margin-top:10px">
+                    <button id="changeClientIdBtn" class="btn btn-outline btn-sm" type="button">Zmień Client ID</button>
+                    <a id="openTopWindowLink" class="btn btn-outline btn-sm" href="#" target="_blank" rel="noopener">Otwórz poza ramką ↗</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="callout callout-warn" style="margin-top:18px">
+            <strong>Dlaczego przycisk w prawym panelu potrzebuje Client ID?</strong><br>
+            Google musi wiedzieć, jakiej stronie ufać. Client ID to publiczny identyfikator Twojej strony (może być w HTML/JS),
+            a w Google Cloud Console wpisujesz domenę (origin), z której wolno się logować. <strong>Client Secret nigdy nie trafia na stronę.</strong>
+          </div>
+        </section>
+
+        <!-- Karta zalogowanego użytkownika -->
+        <section id="profileCard" class="card hidden" aria-labelledby="profileHeading" aria-live="polite">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap; margin-bottom:18px">
+            <div>
+              <h2 id="profileHeading" style="margin-bottom:2px">Jesteś zalogowany</h2>
+              <p class="sub" style="margin:0" id="profileSubtitle"></p>
+            </div>
+            <span id="modeBadge" class="pill pill-green" style="margin:0"></span>
+          </div>
+
+          <div class="profile-head">
+            <div class="avatar" id="avatarWrap" aria-hidden="true"></div>
+            <div>
+              <p class="profile-name" id="profileName"></p>
+              <p class="profile-email" id="profileEmail"></p>
+            </div>
+          </div>
+
+          <div class="meta-grid">
+            <div class="meta-item">
+              <div class="meta-label">Unikalne ID użytkownika (sub)</div>
+              <div class="meta-value" id="metaSub"></div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-label">Adres e-mail potwierdzony?</div>
+              <div class="meta-value" id="metaVerified"></div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-label">Zalogowano o godzinie</div>
+              <div class="meta-value" id="metaLoginAt"></div>
+            </div>
+            <div class="meta-item">
+              <div class="meta-label">Ważność tokenu / sesji</div>
+              <div class="meta-value" id="metaExpiry"></div>
+            </div>
+          </div>
+
+          <p id="expiredNotice" class="callout callout-warn hidden" role="alert"></p>
+
+          <div class="btn-row">
+            <button id="logoutBtn" class="btn btn-danger" type="button">Wyloguj się</button>
+            <button id="downloadProfileBtn" class="btn btn-outline" type="button">Pobierz profil jako JSON</button>
+          </div>
+          <p class="hint" style="margin-top:10px">Wylogowanie zamyka sesję na tej stronie — Twoje konto Google pozostaje zalogowane w przeglądarce.</p>
+
+          <details id="jsonDetails">
+            <summary>Pokaż dane otrzymane po zalogowaniu (JSON)</summary>
+            <pre><code id="profileJson"></code></pre>
+          </details>
+
+          <details id="tokenDetails" class="hidden">
+            <summary>Pokaż ID token (JWT) — do przesyłania na backend</summary>
+            <p class="hint">
+              Ten podpisany token możesz wysłać do swojego serwera lub funkcji w chmurze (np. w nagłówku <code class="inline">Authorization: Bearer …</code>).
+              <strong>Serwer musi zweryfikować podpis, wystawcę (iss) i odbiorcę (aud = Twój Client ID).</strong>
+            </p>
+            <pre><code id="tokenText" style="word-break:break-all; white-space:pre-wrap;"></code></pre>
+          </details>
+        </section>
+
+        <!-- Strefa widoczna po zalogowaniu -->
+        <section class="card" aria-labelledby="protectedTitle">
+          <h2 id="protectedTitle">2. Sekcja „tylko dla zalogowanych”</h2>
+          <p class="sub">Pokazuje, jak w czystym JavaScript można zmieniać wygląd strony w zależności od stanu logowania.</p>
+
+          <div id="protectedLocked" class="protected-box">
+            <div class="lock-icon" aria-hidden="true">🔒</div>
+            <h3>Treść dostępna po zalogowaniu</h3>
+            <p style="color:var(--muted); font-size:14px; margin:0">Zaloguj się powyżej w trybie demo albo prawdziwym kontem Google, żeby ją odsłonić.</p>
+          </div>
+
+          <div id="protectedContent" class="protected-box unlocked hidden">
+            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap">
+              <span class="pill pill-green" style="margin:0">Odblokowano</span>
+              <h3 id="welcomeText" style="margin:0"></h3>
+            </div>
+            <p style="color:var(--muted); margin:8px 0 0">
+              To przykładowa treść widoczna po zalogowaniu. Można tu pokazać np. panel użytkownika, ulubione filmy, postępy nauki albo zamówienia pobierane z bazy danych.
+            </p>
+            <div class="benefits">
+              <div class="benefit"><strong>👤 Twoje dane</strong>Dane pobierane np. z Firestore tylko dla Twojego <code class="inline">sub</code></div>
+              <div class="benefit"><strong>🔐 Firebase Security Rules</strong>Serwer Google sprawdza uprawnienia — nie tylko przeglądarka</div>
+            </div>
+          </div>
+
+          <div class="callout callout-warn">
+            <strong>Uwaga na GitHub Pages:</strong> ukrywanie tej ramki przez JS to tylko wygląd strony.
+            Jeśli film <code class="inline">.mp4</code> albo archiwum <code class="inline">.zip</code> leży publicznie na GitHub Pages (jak pliki w <code class="inline">docs/</code> w tym repo),
+            każdy z bezpośrednim linkiem pobierze go <strong>bez logowania</strong>.
+          </div>
+        </section>
+      </div>
+
+      <!-- PRAWA KOLUMNA -->
+      <aside class="col">
+        <section id="publikacja" class="card" aria-labelledby="publishTitle">
+          <h2 id="publishTitle">Jak uruchomić to na Twoim GitHub Pages</h2>
+          <p class="sub">Sprawdziłem ustawienia Twojego repozytorium <code class="inline">adrianmikigo-cloud/LL</code>.</p>
+
+          <ul class="checklist" style="margin-bottom:14px">
+            <li>GitHub Pages publikuje z gałęzi <code class="inline">main</code>, katalog <code class="inline">/ (root)</code>.</li>
+            <li>Ten plik to <code class="inline">logowanie-google.html</code> w głównym katalogu repo.</li>
+            <li>Po wypchnięciu na <code class="inline">main</code> strona będzie dostępna pod adresem:</li>
+          </ul>
+          <div class="origin-row">
+            <span class="origin-value">https://adrianmikigo-cloud.github.io/LL/logowanie-google.html</span>
+          </div>
+
+          <h3 style="margin-top:20px">Skąd wziąć Client ID — krok po kroku</h3>
+          <ol class="steps">
+            <li>Wejdź na <a href="https://console.cloud.google.com/" target="_blank" rel="noopener">console.cloud.google.com</a> i utwórz nowy projekt (np. <code class="inline">logowanie-LL</code>).</li>
+            <li>Otwórz <strong>Google Auth Platform / OAuth consent screen</strong> (Ekran zgody OAuth):
+              wybierz typ <strong>External</strong>, podaj nazwę aplikacji i swój e-mail. Zakresy (<em>scopes</em>): <code class="inline">openid</code>, <code class="inline">email</code>, <code class="inline">profile</code> (są niewrażliwe — wystarczy bez weryfikacji Google do prywatnego użytku).
+              Jeśli aplikacja ma status <em>Testing</em>, dodaj swój adres Gmail w sekcji <strong>Test users</strong> — albo kliknij <em>Publish app</em>.</li>
+            <li>Przejdź do <strong>APIs &amp; Services → Credentials</strong> → <strong>Create Credentials</strong> → <strong>OAuth client ID</strong>.</li>
+            <li>Jako typ aplikacji wybierz <strong>Web application</strong>.</li>
+            <li>W polu <strong>Authorized JavaScript origins</strong> dodaj poniższe adresy (pola kopiowania poniżej).</li>
+            <li><strong>Pole “Authorized redirect URIs” zostaw puste</strong> — oficjalny przycisk Google Identity Services go nie używa.</li>
+            <li>Skopiuj wygenerowany <strong>Client ID</strong> (kończy się na <code class="inline">.apps.googleusercontent.com</code>) i wklej go w formularzu po lewej.</li>
+          </ol>
+
+          <div style="margin-top:16px">
+            <div class="small-label">1) Origin GitHub Pages (bez „/LL” na końcu!):</div>
+            <div class="origin-row">
+              <span class="origin-value" id="ghOriginValue">https://adrianmikigo-cloud.github.io</span>
+              <button class="btn btn-outline btn-sm copy-btn" type="button" data-copy="https://adrianmikigo-cloud.github.io">Kopiuj</button>
+            </div>
+
+            <div class="small-label">2) Origin tego podglądu (jeśli testujesz tutaj):</div>
+            <div class="origin-row">
+              <span class="origin-value" id="currentOriginValue"></span>
+              <button id="copyCurrentOriginBtn" class="btn btn-outline btn-sm" type="button">Kopiuj</button>
+            </div>
+            <p class="hint">
+              <strong>Origin to tylko protokół + domena</strong> (bez ścieżki <code class="inline">/LL/…</code>).
+              Google często wymaga poczekania od 1 do 5 minut, aż zmiana w domenach się rozpowszechni.
+            </p>
+          </div>
+        </section>
+
+        <section class="card" aria-labelledby="securityTitle">
+          <h2 id="securityTitle">Co jest bezpieczne, a co nie?</h2>
+          <p class="sub">Najczęstszy błąd na GitHub Pages.</p>
+
+          <div class="callout callout-ok" style="margin-top:0">
+            <strong>✅ Działa dobrze na GitHub Pages (statycznie):</strong>
+            <ul style="margin:8px 0 0; padding-left:20px">
+              <li>logowanie kontem Google i wyświetlanie profilu,</li>
+              <li>pobieranie/zapisywanie danych w <strong>Firebase</strong> (Firestore / Storage) chronione regułami <strong>Security Rules</strong>,</li>
+              <li>wysyłanie ID tokena do Twojego API, które sprawdza uprawnienia.</li>
+            </ul>
+          </div>
+
+          <div class="callout callout-warn">
+            <strong>❌ Nie chroni publicznych plików z repo:</strong><br>
+            Warunek <code class="inline">if (zalogowany) pokażLink()</code> nie ukryje filmu MP4 ani ZIP-a, które każdy może pobrać bezpośrednio z publicznego adresu URL lub z publicznego repozytorium.
+          </div>
+
+          <p style="font-size:14px; color:var(--muted); margin:14px 0 0">
+            <strong>Jeśli chcesz filmów tylko dla wybranych osób:</strong> najprościej jest przenieść pliki poza publiczny Pages
+            i postawić przed nimi <strong>Cloudflare Access z logowaniem Google</strong> (wskazujesz konkretne adresy e-mail) albo użyć prywatnego magazynu plików z dostępem po zalogowaniu w Firebase.
+          </p>
+        </section>
+
+        <section class="card" aria-labelledby="codeTitle">
+          <h2 id="codeTitle">Jak krótki jest kod?</h2>
+          <p class="sub">Sama integracja prawdziwego przycisku Google to kilkanaście linijek JavaScript.</p>
+          <details id="codeDetails">
+            <summary>Pokaż minimalny przykład kodu</summary>
+            <pre><code id="minimalSnippet"></code></pre>
+          </details>
+        </section>
+      </aside>
+    </div>
+
+    <p class="footer-note">
+      Plik: <code class="inline">logowanie-google.html</code> · czysty HTML + CSS + JavaScript · bez bibliotek i bez kroku budowania · gotowy do wrzucenia na GitHub Pages
+    </p>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // -----------------------------------------------------------------------
+      // Stałe i bezpieczny dostęp do pamięci (działa nawet, gdy iframe blokuje storage)
+      // -----------------------------------------------------------------------
+      var STORAGE_CLIENT_ID = 'll_google_example_client_id';
+      var STORAGE_SESSION = 'll_google_example_session';
+      var GSI_SCRIPT_URL = 'https://accounts.google.com/gsi/client';
+      var memoryStore = {};
+
+      function safeGet(key) {
+        try {
+          var v = window.sessionStorage.getItem(key);
+          return v !== null ? v : (memoryStore[key] || null);
+        } catch (e) {
+          return memoryStore[key] || null;
+        }
+      }
+      function safeSet(key, value) {
+        memoryStore[key] = value;
+        try { window.sessionStorage.setItem(key, value); } catch (e) { /* fallback w RAM */ }
+      }
+      function safeRemove(key) {
+        delete memoryStore[key];
+        try { window.sessionStorage.removeItem(key); } catch (e) { /* ignore */ }
+      }
+
+      function persistentGet(key) {
+        try { return window.localStorage.getItem(key); } catch (e) { return memoryStore['p:' + key] || null; }
+      }
+      function persistentSet(key, value) {
+        memoryStore['p:' + key] = value;
+        try { window.localStorage.setItem(key, value); } catch (e) { /* fallback w RAM */ }
+      }
+
+      // Avatarek liska jako lokalny SVG — zero zewnętrznych obrazków w trybie demo
+      var FOX_AVATAR_SVG = '<svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Awatar liska">' +
+        '<rect width="80" height="80" rx="40" fill="#eef3ff"/>' +
+        '<path d="M18 18 L30 34 L50 34 L62 18 L62 44 Q62 64 40 66 Q18 64 18 44 Z" fill="#f28c38"/>' +
+        '<path d="M21 22 L28 32 L21 35 Z" fill="#5b3a29"/><path d="M59 22 L52 32 L59 35 Z" fill="#5b3a29"/>' +
+        '<path d="M18 44 Q30 46 40 58 Q50 46 62 44 Q60 64 40 66 Q20 64 18 44 Z" fill="#fff7ed"/>' +
+        '<circle cx="31" cy="41" r="3" fill="#2b211b"/><circle cx="49" cy="41" r="3" fill="#2b211b"/>' +
+        '<ellipse cx="40" cy="55" rx="4.5" ry="3.5" fill="#2b211b"/>' +
+      '</svg>';
+
+      // -----------------------------------------------------------------------
+      // Stan aplikacji
+      // -----------------------------------------------------------------------
+      var currentSession = loadSession();
+      var savedClientId = persistentGet(STORAGE_CLIENT_ID) || '';
+      var gsiLoaded = false;
+      var gsiLoadPromise = null;
+      var activeClientId = null;
+      var toastTimer = null;
+
+      // Elementy DOM
+      var el = {
+        statusChip: document.getElementById('statusChip'),
+        statusChipText: document.getElementById('statusChipText'),
+        loginCard: document.getElementById('loginCard'),
+        profileCard: document.getElementById('profileCard'),
+        demoLoginBtn: document.getElementById('demoLoginBtn'),
+        demoLoginBtnText: document.getElementById('demoLoginBtnText'),
+        clientIdForm: document.getElementById('clientIdForm'),
+        clientIdInput: document.getElementById('clientIdInput'),
+        clientIdError: document.getElementById('clientIdError'),
+        realGoogleBox: document.getElementById('realGoogleBox'),
+        changeClientIdBtn: document.getElementById('changeClientIdBtn'),
+        gsiStatus: document.getElementById('gsiStatus'),
+        gsiButtonContainer: document.getElementById('gsiButtonContainer'),
+        openTopWindowLink: document.getElementById('openTopWindowLink'),
+        profileSubtitle: document.getElementById('profileSubtitle'),
+        modeBadge: document.getElementById('modeBadge'),
+        avatarWrap: document.getElementById('avatarWrap'),
+        profileName: document.getElementById('profileName'),
+        profileEmail: document.getElementById('profileEmail'),
+        metaSub: document.getElementById('metaSub'),
+        metaVerified: document.getElementById('metaVerified'),
+        metaLoginAt: document.getElementById('metaLoginAt'),
+        metaExpiry: document.getElementById('metaExpiry'),
+        expiredNotice: document.getElementById('expiredNotice'),
+        logoutBtn: document.getElementById('logoutBtn'),
+        downloadProfileBtn: document.getElementById('downloadProfileBtn'),
+        profileJson: document.getElementById('profileJson'),
+        tokenDetails: document.getElementById('tokenDetails'),
+        tokenText: document.getElementById('tokenText'),
+        protectedLocked: document.getElementById('protectedLocked'),
+        protectedContent: document.getElementById('protectedContent'),
+        welcomeText: document.getElementById('welcomeText'),
+        currentOriginValue: document.getElementById('currentOriginValue'),
+        copyCurrentOriginBtn: document.getElementById('copyCurrentOriginBtn'),
+        toast: document.getElementById('toast'),
+        minimalSnippet: document.getElementById('minimalSnippet')
+      };
+
+      el.clientIdInput.value = savedClientId;
+      el.currentOriginValue.textContent = window.location.origin;
+      el.openTopWindowLink.href = window.location.href;
+      // Jeśli strona działa w ramce podglądu, link otwiera ją w pełnej karcie (lepsza obsługa okienek logowania Google)
+      el.openTopWindowLink.addEventListener('click', function (e) {
+        e.preventDefault();
+        window.open(window.location.href, '_blank', 'noopener');
+      });
+
+      // Minimalny snippet pokazujemy przez textContent — bezpieczne i bez problemów z zamykającymi tagami w tekście
+      el.minimalSnippet.textContent = [
+        '<!-- 1. Wklej raz w <head> lub przed zamknięciem <body> -->',
+        '<scr' + 'ipt src="https://accounts.google.com/gsi/client" async defer></scr' + 'ipt>',
+        '',
+        '<!-- 2. Miejsce na oficjalny przycisk -->',
+        '<div id="przycisk-google"></div>',
+        '',
+        '<scr' + 'ipt>',
+        'window.addEventListener("load", function () {',
+        '  google.accounts.id.initialize({',
+        '    client_id: "TWOJ_CLIENT_ID.apps.googleusercontent.com",',
+        '    callback: function (response) {',
+        '      // response.credential to podpisany ID token (JWT)',
+        '      console.log("Zalogowano! ID token:", response.credential);',
+        '      // Tutaj np. wysyłka tokenu do Firebase lub własnego API',
+        '    }',
+        '  });',
+        '  google.accounts.id.renderButton(',
+        '    document.getElementById("przycisk-google"),',
+        '    { theme: "outline", size: "large", locale: "pl" }',
+        '  );',
+        '});',
+        '</scr' + 'ipt>'
+      ].join('\n');
+
+      // -----------------------------------------------------------------------
+      // Pomocnicze funkcje
+      // -----------------------------------------------------------------------
+      function showToast(message) {
+        el.toast.textContent = message;
+        el.toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.toast.classList.remove('show'); }, 3800);
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && window.isSecureContext) {
+          return navigator.clipboard.writeText(text).then(function () {
+            showToast('Skopiowano: ' + text);
+          }).catch(function () { fallbackCopy(text); });
+        }
+        fallbackCopy(text);
+        return Promise.resolve();
+      }
+      function fallbackCopy(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); showToast('Skopiowano: ' + text); }
+        catch (e) { showToast('Skopiuj ręcznie: ' + text); }
+        document.body.removeChild(ta);
+      }
+
+      function isPlausibleClientId(value) {
+        if (!value) return false;
+        // Standardowy format Client ID Google OAuth 2.0
+        return /^[0-9]+-[A-Za-z0-9_-]{10,}\.apps\.googleusercontent\.com$/.test(value.trim());
+      }
+
+      // Bezpieczne dekodowanie części payload z JWT (obsługa UTF-8, np. polskich znaków)
+      function decodeJwtPayload(token) {
+        var parts = token.split('.');
+        if (parts.length < 2) throw new Error('Nieprawidłowy format tokenu JWT.');
+        var base64 = parts[1].replace(/-/g, '+').replace(/_/g, '/');
+        while (base64.length % 4 !== 0) base64 += '=';
+        var binary = atob(base64);
+        var bytes = new Uint8Array(binary.length);
+        for (var i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+        var json;
+        if (typeof TextDecoder !== 'undefined') {
+          json = new TextDecoder('utf-8').decode(bytes);
+        } else {
+          var hex = '';
+          for (var j = 0; j < bytes.length; j++) hex += '%' + ('0' + bytes[j].toString(16)).slice(-2);
+          json = decodeURIComponent(hex);
+        }
+        return JSON.parse(json);
+      }
+
+      function loadSession() {
+        var raw = safeGet(STORAGE_SESSION);
+        if (!raw) return null;
+        try {
+          var parsed = JSON.parse(raw);
+          if (parsed && parsed.profile && (parsed.mode === 'demo' || parsed.mode === 'google')) {
+            return parsed;
+          }
+        } catch (e) { /* uszkodzony wpis — ignorujemy */ }
+        safeRemove(STORAGE_SESSION);
+        return null;
+      }
+
+      function saveSession(session) {
+        currentSession = session;
+        if (session) safeSet(STORAGE_SESSION, JSON.stringify(session));
+        else safeRemove(STORAGE_SESSION);
+        renderState();
+      }
+
+      // -----------------------------------------------------------------------
+      // Logowanie i wylogowanie
+      // -----------------------------------------------------------------------
+      function loginDemo() {
+        el.demoLoginBtn.disabled = true;
+        el.demoLoginBtnText.textContent = 'Uruchamianie sesji demo…';
+
+        setTimeout(function () {
+          el.demoLoginBtn.disabled = false;
+          el.demoLoginBtnText.textContent = 'Zaloguj przez Google (demo)';
+          saveSession({
+            mode: 'demo',
+            loginAt: Date.now(),
+            credential: null,
+            profile: {
+              sub: 'demo-lisek-001',
+              name: 'Lisek Demo (Anna Kowalska)',
+              given_name: 'Anna',
+              email: 'anna.kowalska@example.com',
+              email_verified: true,
+              picture: null,
+              iss: 'tryb-demo-bez-google'
+            }
+          });
+          showToast('Zalogowano w trybie demo — sprawdź profil poniżej!');
+        }, 550);
+      }
+
+      function handleGoogleCredential(response) {
+        try {
+          if (!response || !response.credential) throw new Error('Brak tokenu w odpowiedzi Google.');
+          var payload = decodeJwtPayload(response.credential);
+          saveSession({
+            mode: 'google',
+            loginAt: Date.now(),
+            credential: response.credential,
+            profile: payload
+          });
+          showToast('Zalogowano prawdziwym kontem Google!');
+          document.getElementById('profileCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } catch (err) {
+          showToast('Nie udało się odczytać odpowiedzi Google: ' + err.message);
+        }
+      }
+
+      function logout() {
+        var wasGoogle = currentSession && currentSession.mode === 'google';
+        saveSession(null);
+        if (wasGoogle && window.google && google.accounts && google.accounts.id) {
+          try { google.accounts.id.disableAutoSelect(); } catch (e) { /* ignore */ }
+          // Ponownie narysuj przycisk w kontenerze
+          if (activeClientId) renderOfficialButton(activeClientId);
+        }
+        showToast('Wylogowano ze strony.');
+      }
+
+      // Ładuje zewnętrzny skrypt Google tylko wtedy, gdy użytkownik naprawdę chce prawdziwego logowania
+      function loadGsiScript() {
+        if (window.google && google.accounts && google.accounts.id) {
+          gsiLoaded = true;
+          return Promise.resolve();
+        }
+        if (gsiLoadPromise) return gsiLoadPromise;
+
+        gsiLoadPromise = new Promise(function (resolve, reject) {
+          var script = document.createElement('script');
+          script.src = GSI_SCRIPT_URL;
+          script.async = true;
+          script.defer = true;
+          script.onload = function () {
+            gsiLoaded = true;
+            resolve();
+          };
+          script.onerror = function () {
+            gsiLoadPromise = null;
+            reject(new Error('Nie udało się pobrać skryptu Google Identity Services (accounts.google.com). Sprawdź połączenie sieciowe lub blokery reklam.'));
+          };
+          document.head.appendChild(script);
+        });
+
+        return gsiLoadPromise;
+      }
+
+      function renderOfficialButton(clientId) {
+        el.gsiButtonContainer.innerHTML = '';
+        try {
+          window.google.accounts.id.initialize({
+            client_id: clientId,
+            callback: handleGoogleCredential,
+            auto_select: false,
+            cancel_on_tap_outside: true
+          });
+          window.google.accounts.id.renderButton(el.gsiButtonContainer, {
+            type: 'standard',
+            theme: 'outline',
+            size: 'large',
+            text: 'signin_with',
+            shape: 'rectangular',
+            logo_alignment: 'left',
+            locale: 'pl',
+            width: 300
+          });
+          el.gsiStatus.innerHTML = 'Oficjalny przycisk Google jest gotowy. Origin do autoryzacji: <strong>' +
+            escapeHtml(window.location.origin) + '</strong>';
+        } catch (err) {
+          el.gsiStatus.textContent = 'Błąd inicjalizacji przycisku Google: ' + err.message;
+        }
+      }
+
+      function activateRealGoogle(clientId) {
+        activeClientId = clientId.trim();
+        persistentSet(STORAGE_CLIENT_ID, activeClientId);
+        el.clientIdError.classList.add('hidden');
+        el.clientIdForm.classList.add('hidden');
+        el.realGoogleBox.classList.remove('hidden');
+        el.gsiStatus.textContent = 'Ładowanie skryptu Google Identity Services…';
+        el.gsiButtonContainer.innerHTML = '';
+
+        loadGsiScript().then(function () {
+          renderOfficialButton(activeClientId);
+        }).catch(function (err) {
+          el.gsiStatus.textContent = err.message;
+        });
+      }
+
+      function escapeHtml(str) {
+        return String(str).replace(/[&<>"']/g, function (ch) {
+          return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+        });
+      }
+
+      // -----------------------------------------------------------------------
+      // Renderowanie stanu
+      // -----------------------------------------------------------------------
+      function renderState() {
+        var loggedIn = !!currentSession;
+        el.statusChip.classList.toggle('logged-in', loggedIn);
+        el.statusChipText.textContent = loggedIn
+          ? (currentSession.mode === 'demo' ? 'Zalogowany (tryb demo)' : 'Zalogowany przez Google')
+          : 'Niezalogowany';
+
+        el.loginCard.classList.toggle('hidden', loggedIn);
+        el.profileCard.classList.toggle('hidden', !loggedIn);
+        el.protectedLocked.classList.toggle('hidden', loggedIn);
+        el.protectedContent.classList.toggle('hidden', !loggedIn);
+
+        if (!loggedIn) return;
+
+        var p = currentSession.profile || {};
+        var firstName = p.given_name || (p.name ? p.name.split(' ')[0] : 'użytkowniku');
+
+        if (currentSession.mode === 'demo') {
+          el.modeBadge.textContent = 'DANE TESTOWE (SYMULACJA)';
+          el.modeBadge.className = 'pill pill-green';
+          el.modeBadge.style.margin = '0';
+        el.profileSubtitle.textContent = 'Ta sesja została utworzona lokalnie w przeglądarce — nie pochodzi z serwerów Google.';
+        el.avatarWrap.style.background = '';
+        el.avatarWrap.style.border = '';
+        el.avatarWrap.innerHTML = FOX_AVATAR_SVG;
+        } else {
+          el.modeBadge.textContent = 'PRAWDZIWE KONTO GOOGLE';
+          el.modeBadge.className = 'pill pill-blue';
+          el.modeBadge.style.margin = '0';
+          el.profileSubtitle.textContent = 'Dane poniżej pochodzą z podpisanego tokenu wydanego przez Google (accounts.google.com).';
+          el.avatarWrap.innerHTML = '';
+
+          var avatarEl;
+          if (p.picture) {
+            avatarEl = document.createElement('img');
+            avatarEl.className = 'avatar';
+            avatarEl.alt = '';
+            avatarEl.referrerPolicy = 'no-referrer';
+            avatarEl.src = p.picture;
+            avatarEl.style.width = '76px';
+            avatarEl.style.height = '76px';
+            avatarEl.onerror = function () {
+              el.avatarWrap.innerHTML = '';
+              var fallback = document.createElement('span');
+              fallback.textContent = (p.name || '?').charAt(0).toUpperCase();
+              fallback.style.fontSize = '30px';
+              fallback.style.fontWeight = '800';
+              fallback.style.color = '#1f4fd8';
+              el.avatarWrap.appendChild(fallback);
+            };
+            el.avatarWrap.appendChild(avatarEl);
+            el.avatarWrap.style.background = 'transparent';
+            el.avatarWrap.style.border = 'none';
+          } else {
+            el.avatarWrap.textContent = (p.name || 'G').charAt(0).toUpperCase();
+            el.avatarWrap.style.fontSize = '30px';
+            el.avatarWrap.style.fontWeight = '800';
+          }
+        }
+
+        el.profileName.textContent = p.name || 'Użytkownik Google';
+        el.profileEmail.textContent = p.email || 'Brak adresu e-mail w odpowiedzi';
+        el.metaSub.textContent = p.sub || '—';
+        el.metaVerified.textContent = (p.email_verified === true || p.email_verified === 'true') ? '✔ Tak' : 'Nie podano';
+        el.metaLoginAt.textContent = new Date(currentSession.loginAt).toLocaleTimeString('pl-PL');
+
+        var expired = false;
+        if (p.exp) {
+          var expDate = new Date(p.exp * 1000);
+          expired = expDate.getTime() < Date.now();
+          el.metaExpiry.textContent = expDate.toLocaleTimeString('pl-PL') + (expired ? ' (wygasł)' : '');
+        } else {
+          el.metaExpiry.textContent = 'Do wylogowania (demo)';
+        }
+
+        el.expiredNotice.classList.toggle('hidden', !expired);
+        if (expired) {
+          el.expiredNotice.textContent = 'Token Google wygasł (zwykle po 1 godzinie). Kliknij „Wyloguj się” i zaloguj ponownie, żeby otrzymać świeży token.';
+        }
+
+        el.welcomeText.textContent = 'Witaj, ' + firstName + '! Miło Cię widzieć.';
+        el.profileJson.textContent = JSON.stringify(p, null, 2);
+        el.tokenDetails.classList.toggle('hidden', !currentSession.credential);
+        el.tokenText.textContent = currentSession.credential || '';
+      }
+
+      // -----------------------------------------------------------------------
+      // Podpięcie zdarzeń
+      // -----------------------------------------------------------------------
+      el.demoLoginBtn.addEventListener('click', loginDemo);
+      el.logoutBtn.addEventListener('click', logout);
+
+      el.downloadProfileBtn.addEventListener('click', function () {
+        if (!currentSession) return;
+        var blob = new Blob([JSON.stringify(currentSession.profile, null, 2)], { type: 'application/json' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'profil-uzytkownika.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      });
+
+      el.clientIdForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var value = el.clientIdInput.value.trim();
+        if (!isPlausibleClientId(value)) {
+          el.clientIdError.textContent = 'Wklej pełny Client ID — powinien kończyć się na .apps.googleusercontent.com (nie Client Secret!).';
+          el.clientIdError.classList.remove('hidden');
+          el.clientIdInput.focus();
+          return;
+        }
+        activateRealGoogle(value);
+        showToast('Sprawdź oficjalny przycisk Google w panelu po lewej.');
+      });
+
+      el.changeClientIdBtn.addEventListener('click', function () {
+        el.realGoogleBox.classList.add('hidden');
+        el.clientIdForm.classList.remove('hidden');
+        el.clientIdInput.focus();
+      });
+
+      el.copyCurrentOriginBtn.addEventListener('click', function () {
+        copyText(window.location.origin);
+      });
+
+      document.querySelectorAll('.copy-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          copyText(btn.getAttribute('data-copy'));
+        });
+      });
+
+      // Start: przywróć sesję, a jeśli zapisano Client ID — od razu przygotuj prawdziwy przycisk na kolejną wizytę
+      renderState();
+      if (savedClientId && isPlausibleClientId(savedClientId) && !currentSession) {
+        activateRealGoogle(savedClientId);
+      }
+    })();
+  </script>
+</body>
+</html>
