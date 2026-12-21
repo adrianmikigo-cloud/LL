@@ -57,7 +57,14 @@ npm run build      # Produktions-Build nach dist/
   8 Bereichsseiten + **Kalender-Seite** (`/kalender`, Monatskalender mit Tagesdetails –
   echtes Veranstaltungsdatum farbig, nur Veröffentlichungsdatum gestrichelt) +
   Quellen-Status-Seite + Transparenz-Seite, Leaflet-Karte (OpenStreetMap),
-  Filter nach Stichwort/Region.
+  Filter nach Stichwort/Region/Quelle.
+  **Interne Detailseiten:** Jeder Eintrag hat seine eigene Seite (`/eintrag/<id>`) –
+  Titel- und Kalender-Links führen immer dorthin (funktioniert auch im
+  Preview-iframe, wo externe `_blank`-Links blockiert werden); von dort geht es
+  per Button zur Originalquelle. Einträge sind nach Quelle gruppiert:
+  Quellen-Detailseiten (`/quelle/<id>`), „Nach Quelle“-Kacheln auf der Startseite,
+  Gruppierung auf `/quellen` sowie Quellen-Filter in Kalender und Bereichen.
+  Aktuell 18 konfigurierte Quellen (davon 8 neue Kandidaten – siehe `docs/SOURCES.md`).
 - **Automatisierung:** Alle 15 Minuten prüft GitHub Actions, welche Quellen
   fällig sind (Intervalle in `config/sources.json`), aktualisiert die Daten
   per Bot-Commit (`[skip ci]`) und deployt die Seite.

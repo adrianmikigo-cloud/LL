@@ -3,7 +3,8 @@
 ## Phase 0 – Quellen verifizieren ✅ (Code) / ☐ (live)
 - [x] Pipeline gegen Fixture-Feeds getestet (inkl. absichtlich kaputtem Feed)
 - [ ] Alle 10 Start-URLs von GitHub Actions aus testen (HTTP-Status, XML, Daten)
-- [ ] Presseportal Dienststelle 6337 als „Polizei Hamburg“ bestätigen
+- [x] Presseportal Dienststelle 6337 als „Polizei Hamburg“ bestätigt (Recherche; Live-Check aus Actions noch offen)
+- [x] Weitere Kandidaten-Quellen angelegt (HSV, HOCHBAHN, hvv, Elbphilharmonie, SHZ, Altona Info, Hamburg.de) + FC-St.-Pauli-RSS bestätigt – Live-URLs in Phase 0 verifizieren
 - [ ] Elbe-Wochenblatt-URL prüfen, ggf. deaktivieren/ersetzen
 - [ ] Defekte Quellen in `config/sources.json` auf `enabled: false`
 

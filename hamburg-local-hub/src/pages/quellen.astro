@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { sources, statusBySourceId, status, formatDateTime, categoryLabel } from '../lib/data';
+import { sources, statusBySourceId, status, formatDateTime, formatDate, categoryLabel, itemsBySource, sourceCount } from '../lib/data';
 
 const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
 const generatedAt = status?.generated_at ?? null;
@@ -39,8 +39,10 @@ const mode = status?.mode ?? null;
               return (
                 <tr>
                   <td>
-                    <a href={s.url} target="_blank" rel="noopener noreferrer">{s.name}</a>
+                    <a href={`${base}/quelle/${s.id}`}><strong>{s.name}</strong></a>
+                    {' · '}<a href={s.url} target="_blank" rel="noopener noreferrer">Feed ↗</a>
                     <br /><span class="src-muted" style="font-size:.8rem">{s.url}</span>
+                    <br /><span class="src-muted" style="font-size:.8rem">{sourceCount(s.id)} Einträge im Portal</span>
                     {s.notes && <><br /><span class="src-muted" style="font-size:.8rem">{s.notes}</span></>}
                   </td>
                   <td>{categoryLabel(s.default_category)}</td>
@@ -57,6 +59,23 @@ const mode = status?.mode ?? null;
           </tbody>
         </table>
       </div>
+      <h2 style="margin-top:30px">Einträge nach Quelle sortiert</h2>
+      {sources.map((s: any) => {
+        const sItems = itemsBySource(s.id);
+        if (!sItems.length) return null;
+        return (
+          <section class="source-group">
+            <h3><a href={`${base}/quelle/${s.id}`}>{s.name}</a>
+              <span class="src-muted"> · {sItems.length} Einträge · {categoryLabel(s.default_category)}</span></h3>
+            <ul class="related-list">
+              {sItems.map((item) => (
+                <li><a href={`${base}/eintrag/${item.id}`}>{item.title}</a>
+                  <span class="src-muted"> · {formatDate(item.published_at)} · {item.location ?? 'Region nicht angegeben'}</span></li>
+              ))}
+            </ul>
+          </section>
+        );
+      })}
       <p style="color:var(--muted); margin-top:14px">
         Hinweis: GitHub Actions kann geplante Läufe verzögern; die angegebenen Intervalle sind Zielwerte,
         keine Garantie auf die Minute. <a href={`${base}/ueber`}>Mehr zur Funktionsweise →</a>

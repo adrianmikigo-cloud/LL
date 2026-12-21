@@ -6,10 +6,10 @@ import {
 } from '../src/scripts/calendar-logic.js';
 
 const items = [
-  { id: 'a', title: 'Event mit Datum', category: 'veranstaltungen', published_at: '2026-12-18T10:00:00Z', event_start: '2026-12-24T18:00:00Z' },
-  { id: 'b', title: 'Nur Publikation', category: 'nachrichten', published_at: '2026-12-21T09:30:00Z', event_start: null },
-  { id: 'c', title: 'Ohne Datum', category: 'kultur', published_at: null, event_start: null },
-  { id: 'd', title: 'Konzert', category: 'kultur', published_at: '2026-12-20T12:00:00Z', event_start: '2026-12-24T20:00:00Z' },
+  { id: 'a', title: 'Event mit Datum', category: 'veranstaltungen', source_id: 'kultur_hamburg_veranstaltungen', published_at: '2026-12-18T10:00:00Z', event_start: '2026-12-24T18:00:00Z' },
+  { id: 'b', title: 'Nur Publikation', category: 'nachrichten', source_id: 'mopo_hamburg', published_at: '2026-12-21T09:30:00Z', event_start: null },
+  { id: 'c', title: 'Ohne Datum', category: 'kultur', source_id: 'kultur_hamburg_kurse', published_at: null, event_start: null },
+  { id: 'd', title: 'Konzert', category: 'kultur', source_id: 'elbphilharmonie', published_at: '2026-12-20T12:00:00Z', event_start: '2026-12-24T20:00:00Z' },
 ];
 
 test('berlinDateKey wandelt UTC in Berliner Datum um', () => {
@@ -30,6 +30,8 @@ test('eventsByDay gruppiert, filtert Kategorie und nur Eventdatum', () => {
   assert.equal(all.get('2026-12-24').length, 2);
   assert.equal(all.get('2026-12-24')[0].id, 'a'); // Event zuerst, dann nach Zeit
   assert.equal(eventsByDay(items, { category: 'kultur' }).get('2026-12-24').length, 1);
+  assert.equal(eventsByDay(items, { source: 'mopo_hamburg' }).get('2026-12-21').length, 1);
+  assert.equal(eventsByDay(items, { source: 'elbphilharmonie' }).has('2026-12-21'), false);
   const onlyEvents = eventsByDay(items, { onlyEventDate: true });
   assert.equal(onlyEvents.has('2026-12-21'), false);
   assert.equal(onlyEvents.has('2026-12-24'), true);

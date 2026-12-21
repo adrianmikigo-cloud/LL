@@ -1,0 +1,80 @@
+---
+import Base from '../../layouts/Base.astro';
+import {
+  items, categoriesBySlug, sourceName, formatDateTime, formatDate, STATUS_LABELS,
+} from '../../lib/data';
+
+export function getStaticPaths() {
+  return items.map((item) => ({ params: { id: item.id }, props: { item } }));
+}
+
+const { item } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const withBase = (p: string) => `${base}/${p.replace(/^\/+/, '')}`;
+const cat = categoriesBySlug.get(item.category);
+const sameSource = items.filter((i) => i.source_id === item.source_id && i.id !== item.id).slice(0, 5);
+const isFixture = item.content_origin === 'fixture';
+---
+<Base title={item.title} description={item.description ?? undefined}>
+  <div class="container">
+    <p class="detail-back">
+      <a href={withBase('kalender')}>← Zum Kalender</a> ·
+      <a href={withBase(item.category)}>{cat?.label_de ?? item.category}</a> ·
+      <a href={withBase(`quelle/${item.source_id}`)}>Quelle: {sourceName(item.source_id)}</a>
+    </p>
+
+    <article class="card detail-card">
+      <div class="card-top">
+        <a class="badge badge-cat" href={withBase(item.category)}>{cat?.icon ?? '•'} {cat?.label_de ?? item.category}</a>
+        <span class={`badge badge-status-${item.status}`}>{STATUS_LABELS[item.status] ?? item.status}</span>
+        {isFixture && <span class="badge badge-status-incomplete">Demo-Daten</span>}
+      </div>
+      <h1 class="detail-title">{item.title}</h1>
+      {item.description && <p class="detail-desc">{item.description}</p>}
+      <div class="detail-actions">
+        <a
+          class="btn-primary"
+          href={item.source_url}
+          target="_blank"
+          rel="noopener noreferrer"
+        >Zur Originalquelle ↗</a>
+        <a href={withBase(item.category)}>Mehr aus {cat?.label_de ?? item.category}</a>
+        <a href={withBase(`quelle/${item.source_id}`)}>Mehr von {sourceName(item.source_id)}</a>
+      </div>
+      <p class="detail-note">
+        Der Button öffnet die externe Quelle in einem neuen Tab. Bei Demo-Daten kann die Zieladresse
+        ein Beispiel sein – diese Detailseite funktioniert immer.
+      </p>
+    </article>
+
+    <div class="table-wrap detail-table">
+      <table>
+        <tbody>
+          <tr><th>Quelle</th><td><a href={withBase(`quelle/${item.source_id}`)}>{item.source_name}</a></td></tr>
+          <tr><th>Kategorie</th><td>{cat?.label_de ?? item.category}{item.subcategory ? ` · ${item.subcategory}` : ''}</td></tr>
+          <tr><th>Region</th><td>{item.location ? `${item.location}${item.region ? ` (${item.region})` : ''}` : 'Nicht angegeben'}</td></tr>
+          <tr><th>Veröffentlicht</th><td>{formatDateTime(item.published_at)}</td></tr>
+          <tr><th>Veranstaltungsdatum</th><td>
+            {item.event_start ? `${formatDateTime(item.event_start)}${item.event_end ? ` – ${formatDateTime(item.event_end)}` : ''}` : 'Nicht angegeben'}
+          </td></tr>
+          <tr><th>Abgerufen</th><td>{formatDate(item.fetched_at)} (automatisch)</td></tr>
+          <tr><th>Datenstatus</th><td>{STATUS_LABELS[item.status] ?? item.status}</td></tr>
+          <tr><th>Herkunft</th><td>{item.content_origin === 'fixture' ? 'Lokale Testdatei (Demo)' : item.content_origin}</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    {sameSource.length > 0 && (
+      <section class="detail-related">
+        <h2>Weitere Einträge von {sourceName(item.source_id)}</h2>
+        <ul class="related-list">
+          {sameSource.map((rel) => (
+            <li><a href={withBase(`eintrag/${rel.id}`)}>{rel.title}</a>
+              <span class="src-muted"> · {formatDate(rel.published_at)}</span></li>
+          ))}
+        </ul>
+        <p><a href={withBase(`quelle/${item.source_id}`)}>Alle Einträge dieser Quelle →</a></p>
+      </section>
+    )}
+  </div>
+</Base>

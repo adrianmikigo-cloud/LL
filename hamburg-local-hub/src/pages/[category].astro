@@ -15,6 +15,10 @@ const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
 const withBase = (p: string) => `${base}/${p.replace(/^\/+/, '')}`;
 const catItems = byCategory(category.slug);
 const locations = [...new Set(catItems.map((i) => i.location).filter(Boolean))].sort();
+const catSources = [...new Set(catItems.map((i) => i.source_id))].map((id) => ({
+  id,
+  name: catItems.find((i) => i.source_id === id)?.source_name ?? id,
+}));
 const linkedSources = sources.filter((s) => s.default_category === category.slug);
 ---
 <Base title={category.label_de} description={category.description_de}>
@@ -36,6 +40,12 @@ const linkedSources = sources.filter((s) => s.default_category === category.slug
               <option value="">Alle</option>
               {locations.map((loc) => <option value={(loc ?? '').toLowerCase()}>{loc}</option>)}
               <option value="__unknown__">Nicht angegeben</option>
+            </select>
+          </label>
+          <label>Quelle
+            <select id="filter-source">
+              <option value="">Alle Quellen</option>
+              {catSources.map((s) => <option value={s.id}>{s.name}</option>)}
             </select>
           </label>
         </div>
@@ -71,23 +81,27 @@ const linkedSources = sources.filter((s) => s.default_category === category.slug
     (function () {
       var text = document.getElementById('filter-text');
       var loc = document.getElementById('filter-location');
+      var src = document.getElementById('filter-source');
       var grid = document.getElementById('cards-grid');
       var empty = document.getElementById('filter-empty');
       if (!grid) return;
       function apply() {
         var q = (text && text.value || '').toLowerCase();
         var l = (loc && loc.value || '').toLowerCase();
+        var s = (src && src.value || '');
         var visible = 0;
         grid.querySelectorAll('.card').forEach(function (card) {
           var okText = !q || (card.getAttribute('data-title') || '').includes(q);
           var okLoc = !l || (card.getAttribute('data-location') || '').toLowerCase() === l;
-          card.style.display = okText && okLoc ? '' : 'none';
-          if (okText && okLoc) visible++;
+          var okSrc = !s || (card.getAttribute('data-source') || '') === s;
+          card.style.display = okText && okLoc && okSrc ? '' : 'none';
+          if (okText && okLoc && okSrc) visible++;
         });
         if (empty) empty.hidden = visible !== 0;
       }
       text && text.addEventListener('input', apply);
       loc && loc.addEventListener('change', apply);
+      src && src.addEventListener('change', apply);
     })();
   </script>
 </Base>

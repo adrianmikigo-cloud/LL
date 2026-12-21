@@ -1,5 +1,5 @@
 ---
-import { items, categories } from '../lib/data';
+import { items, categories, sources, sourceName } from '../lib/data';
 
 interface Props {
   prefix: string;
@@ -9,12 +9,16 @@ const { prefix, showFilters = false } = Astro.props;
 // Nur Felder, die die Kalender-UI braucht (kleine Nutzlast)
 const slim = items.map((i) => ({
   id: i.id, title: i.title, category: i.category, location: i.location,
+  source_id: i.source_id,
   source_name: i.source_name, source_url: i.source_url,
   published_at: i.published_at, event_start: i.event_start, status: i.status,
 }));
 const safeJson = JSON.stringify(slim).replace(/</g, '\\u003c');
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const presentSourceIds = [...new Set(items.map((i) => i.source_id))];
+const presentSources = sources.filter((s: any) => presentSourceIds.includes(s.id));
 ---
-<div class="cal-wrap" data-hlh-calendar data-prefix={prefix}>
+<div class="cal-wrap" data-hlh-calendar data-prefix={prefix} data-base={base}>
   <div class="cal-head">
     <button type="button" class="cal-nav-btn" data-cal-prev aria-label="Vorheriger Monat">←</button>
     <h3 class="cal-title" data-cal-title>Kalender</h3>
@@ -28,6 +32,12 @@ const safeJson = JSON.stringify(slim).replace(/</g, '\\u003c');
         <select data-cal-category aria-label="Bereich filtern">
           <option value="alle">Alle Bereiche</option>
           {categories.map((c) => <option value={c.slug}>{c.icon} {c.label_de}</option>)}
+        </select>
+      </label>
+      <label>Quelle
+        <select data-cal-source aria-label="Quelle filtern">
+          <option value="alle">Alle Quellen</option>
+          {presentSources.map((s: any) => <option value={s.id}>{sourceName(s.id)}</option>)}
         </select>
       </label>
       <label class="cal-check">
@@ -76,6 +86,7 @@ const safeJson = JSON.stringify(slim).replace(/</g, '\\u003c');
     const detailList = root.querySelector('[data-cal-detail-list]') as HTMLElement;
     const detailEmpty = root.querySelector('[data-cal-detail-empty]') as HTMLElement;
     const catSel = root.querySelector('[data-cal-category]') as HTMLSelectElement | null;
+    const srcSel = root.querySelector('[data-cal-source]') as HTMLSelectElement | null;
     const onlyEventChk = root.querySelector('[data-cal-only-event]') as HTMLInputElement | null;
 
     const start = latestItemMonth(allItems);
@@ -89,6 +100,7 @@ const safeJson = JSON.stringify(slim).replace(/</g, '\\u003c');
     function currentMap() {
       return eventsByDay(allItems, {
         category: catSel?.value || 'alle',
+        source: srcSel?.value || 'alle',
         onlyEventDate: !!onlyEventChk?.checked,
       });
     }
@@ -113,9 +125,9 @@ const safeJson = JSON.stringify(slim).replace(/</g, '\\u003c');
           : `Nur veröffentlicht ${formatTimeBerlin(item._dateIso)}`;
 
         const link = document.createElement('a');
-        link.href = item.source_url;
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
+        // Interner Link zur Detailseite – funktioniert auch im Preview-iframe
+        // (externe _blank-Links werden dort oft blockiert).
+        link.href = `${(root as any).dataset.base || ''}/eintrag/${item.id}`;
         link.textContent = item.title;
         link.className = 'cal-detail-link';
 
@@ -198,6 +210,7 @@ const safeJson = JSON.stringify(slim).replace(/</g, '\\u003c');
       render();
     });
     catSel?.addEventListener('change', render);
+    srcSel?.addEventListener('change', render);
     onlyEventChk?.addEventListener('change', render);
 
     render();

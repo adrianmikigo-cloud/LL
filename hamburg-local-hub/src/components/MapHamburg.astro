@@ -1,10 +1,11 @@
 ---
 import { withCoords } from '../lib/data';
 
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
 const points = withCoords.map((i) => ({
   lat: i.lat, lng: i.lng, title: i.title,
   meta: `${i.location ?? ''} · ${i.source_name}`,
-  url: i.source_url,
+  url: `${base}/eintrag/${i.id}`,
 }));
 ---
 <div class="map-wrap">
@@ -34,7 +35,7 @@ const points = withCoords.map((i) => ({
       if (typeof p.lat !== 'number' || typeof p.lng !== 'number') continue;
       const marker = L.circleMarker([p.lat, p.lng], { radius: 8, weight: 2 }).addTo(map);
       const title = String(p.title ?? '').replace(/[<>&"]/g, '');
-      marker.bindPopup(`<strong>${title}</strong><br>${p.meta ?? ''}<br><a href="${p.url}" target="_blank" rel="noopener">Zur Quelle ↗</a>`);
+      marker.bindPopup(`<strong>${title}</strong><br>${p.meta ?? ''}<br><a href="${p.url}">Details ansehen →</a>`);
       bounds.push([p.lat, p.lng]);
     }
     if (bounds.length > 1) map.fitBounds(bounds as any, { padding: [24, 24] });

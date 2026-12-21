@@ -1,32 +1,291 @@
 {
   "places": [
-    { "name": "Hamburg-Mitte", "kind": "bezirk", "region": "Hamburg", "lat": 53.5511, "lng": 9.9937, "aliases": ["Hamburg-Mitte", "Mitte", "Innenstadt", "St. Pauli", "St.Pauli", "Altstadt", "Neustadt", "HafenCity", "Rothenburgsort"] },
-    { "name": "Altona", "kind": "bezirk", "region": "Hamburg", "lat": 53.5516, "lng": 9.9351, "aliases": ["Altona", "Ottensen", "Altona-Altstadt", "Bahrenfeld", "Othmarschen"] },
-    { "name": "Eimsbüttel", "kind": "bezirk", "region": "Hamburg", "lat": 53.5728, "lng": 9.9623, "aliases": ["Eimsbüttel", "Eimsbuettel", "Hoheluft", "Harvestehude", "Rotherbaum", "Stellingen", "Lokstedt"] },
-    { "name": "Hamburg-Nord", "kind": "bezirk", "region": "Hamburg", "lat": 53.6093, "lng": 10.0107, "aliases": ["Hamburg-Nord", "Winterhude", "Barmbek", "Dulsberg", "Uhlenhorst", "Ohlsdorf", "Fuhlsbüttel", "Alsterdorf", "Groß Borstel"] },
-    { "name": "Wandsbek", "kind": "bezirk", "region": "Hamburg", "lat": 53.6063, "lng": 10.1518, "aliases": ["Wandsbek", "Jenfeld", "Tonndorf", "Rahlstedt", "Farmsen", "Bramfeld", "Steilshoop", "Volksdorf"] },
-    { "name": "Bergedorf", "kind": "bezirk", "region": "Hamburg", "lat": 53.4871, "lng": 10.2084, "aliases": ["Bergedorf", "Lohbrügge", "Allermöhe", "Billwerder", "Neuallermöhe"] },
-    { "name": "Harburg", "kind": "bezirk", "region": "Hamburg", "lat": 53.4631, "lng": 9.9747, "aliases": ["Harburg", "Wilhelmsburg", "Heimfeld", "Neuland", "Moorburg", "Hausbruch"] },
-
-    { "name": "Norderstedt", "kind": "town", "region": "Nord", "lat": 53.683, "lng": 9.995, "aliases": ["Norderstedt"] },
-    { "name": "Quickborn", "kind": "town", "region": "Nord", "lat": 53.733, "lng": 9.897, "aliases": ["Quickborn"] },
-    { "name": "Henstedt-Ulzburg", "kind": "town", "region": "Nord", "lat": 53.783, "lng": 9.983, "aliases": ["Henstedt-Ulzburg", "Henstedt Ulzburg"] },
-
-    { "name": "Wedel", "kind": "town", "region": "West", "lat": 53.58, "lng": 9.704, "aliases": ["Wedel"] },
-    { "name": "Pinneberg", "kind": "town", "region": "West", "lat": 53.656, "lng": 9.801, "aliases": ["Pinneberg"] },
-    { "name": "Schenefeld", "kind": "town", "region": "West", "lat": 53.602, "lng": 9.819, "aliases": ["Schenefeld"] },
-
-    { "name": "Seevetal", "kind": "town", "region": "Süd", "lat": 53.398, "lng": 10.045, "aliases": ["Seevetal", "Meckelfeld", "Hittfeld"] },
-    { "name": "Buchholz in der Nordheide", "kind": "town", "region": "Süd", "lat": 53.328, "lng": 9.866, "aliases": ["Buchholz in der Nordheide", "Buchholz i.d.N."] },
-    { "name": "Winsen (Luhe)", "kind": "town", "region": "Süd", "lat": 53.364, "lng": 10.216, "aliases": ["Winsen (Luhe)", "Winsen/Luhe", "Winsen"] },
-    { "name": "Neu Wulmstorf", "kind": "town", "region": "Süd", "lat": 53.465, "lng": 9.798, "aliases": ["Neu Wulmstorf"] },
-
-    { "name": "Reinbek", "kind": "town", "region": "Ost", "lat": 53.508, "lng": 10.252, "aliases": ["Reinbek"] },
-    { "name": "Ahrensburg", "kind": "town", "region": "Ost", "lat": 53.678, "lng": 10.242, "aliases": ["Ahrensburg"] },
-    { "name": "Barsbüttel", "kind": "town", "region": "Ost", "lat": 53.565, "lng": 10.162, "aliases": ["Barsbüttel", "Barsbuettel"] },
-    { "name": "Glinde", "kind": "town", "region": "Ost", "lat": 53.538, "lng": 10.208, "aliases": ["Glinde"] },
-
-    { "name": "Stade", "kind": "town", "region": "Weiteres Umland", "lat": 53.598, "lng": 9.476, "aliases": ["Stade"] },
-    { "name": "Buxtehude", "kind": "town", "region": "Weiteres Umland", "lat": 53.474, "lng": 9.7, "aliases": ["Buxtehude"] }
+    {
+      "name": "Hamburg-Mitte",
+      "kind": "bezirk",
+      "region": "Hamburg",
+      "lat": 53.5511,
+      "lng": 9.9937,
+      "aliases": [
+        "Hamburg-Mitte",
+        "Mitte",
+        "Innenstadt",
+        "St. Pauli",
+        "St.Pauli",
+        "Altstadt",
+        "Neustadt",
+        "HafenCity",
+        "Rothenburgsort",
+        "Billstedt",
+        "Sternschanze",
+        "St. Georg",
+        "Hamm",
+        "Horn"
+      ]
+    },
+    {
+      "name": "Altona",
+      "kind": "bezirk",
+      "region": "Hamburg",
+      "lat": 53.5516,
+      "lng": 9.9351,
+      "aliases": [
+        "Altona",
+        "Ottensen",
+        "Altona-Altstadt",
+        "Bahrenfeld",
+        "Othmarschen",
+        "Blankenese"
+      ]
+    },
+    {
+      "name": "Eimsbüttel",
+      "kind": "bezirk",
+      "region": "Hamburg",
+      "lat": 53.5728,
+      "lng": 9.9623,
+      "aliases": [
+        "Eimsbüttel",
+        "Eimsbuettel",
+        "Hoheluft",
+        "Harvestehude",
+        "Rotherbaum",
+        "Stellingen",
+        "Lokstedt",
+        "Schnelsen",
+        "Niendorf"
+      ]
+    },
+    {
+      "name": "Hamburg-Nord",
+      "kind": "bezirk",
+      "region": "Hamburg",
+      "lat": 53.6093,
+      "lng": 10.0107,
+      "aliases": [
+        "Hamburg-Nord",
+        "Winterhude",
+        "Barmbek",
+        "Dulsberg",
+        "Uhlenhorst",
+        "Ohlsdorf",
+        "Fuhlsbüttel",
+        "Alsterdorf",
+        "Groß Borstel"
+      ]
+    },
+    {
+      "name": "Wandsbek",
+      "kind": "bezirk",
+      "region": "Hamburg",
+      "lat": 53.6063,
+      "lng": 10.1518,
+      "aliases": [
+        "Wandsbek",
+        "Jenfeld",
+        "Tonndorf",
+        "Rahlstedt",
+        "Farmsen",
+        "Bramfeld",
+        "Steilshoop",
+        "Volksdorf"
+      ]
+    },
+    {
+      "name": "Bergedorf",
+      "kind": "bezirk",
+      "region": "Hamburg",
+      "lat": 53.4871,
+      "lng": 10.2084,
+      "aliases": [
+        "Bergedorf",
+        "Lohbrügge",
+        "Allermöhe",
+        "Billwerder",
+        "Neuallermöhe"
+      ]
+    },
+    {
+      "name": "Harburg",
+      "kind": "bezirk",
+      "region": "Hamburg",
+      "lat": 53.4631,
+      "lng": 9.9747,
+      "aliases": [
+        "Harburg",
+        "Wilhelmsburg",
+        "Heimfeld",
+        "Neuland",
+        "Moorburg",
+        "Hausbruch"
+      ]
+    },
+    {
+      "name": "Norderstedt",
+      "kind": "town",
+      "region": "Nord",
+      "lat": 53.683,
+      "lng": 9.995,
+      "aliases": [
+        "Norderstedt"
+      ]
+    },
+    {
+      "name": "Quickborn",
+      "kind": "town",
+      "region": "Nord",
+      "lat": 53.733,
+      "lng": 9.897,
+      "aliases": [
+        "Quickborn"
+      ]
+    },
+    {
+      "name": "Henstedt-Ulzburg",
+      "kind": "town",
+      "region": "Nord",
+      "lat": 53.783,
+      "lng": 9.983,
+      "aliases": [
+        "Henstedt-Ulzburg",
+        "Henstedt Ulzburg"
+      ]
+    },
+    {
+      "name": "Wedel",
+      "kind": "town",
+      "region": "West",
+      "lat": 53.58,
+      "lng": 9.704,
+      "aliases": [
+        "Wedel"
+      ]
+    },
+    {
+      "name": "Pinneberg",
+      "kind": "town",
+      "region": "West",
+      "lat": 53.656,
+      "lng": 9.801,
+      "aliases": [
+        "Pinneberg"
+      ]
+    },
+    {
+      "name": "Schenefeld",
+      "kind": "town",
+      "region": "West",
+      "lat": 53.602,
+      "lng": 9.819,
+      "aliases": [
+        "Schenefeld"
+      ]
+    },
+    {
+      "name": "Seevetal",
+      "kind": "town",
+      "region": "Süd",
+      "lat": 53.398,
+      "lng": 10.045,
+      "aliases": [
+        "Seevetal",
+        "Meckelfeld",
+        "Hittfeld"
+      ]
+    },
+    {
+      "name": "Buchholz in der Nordheide",
+      "kind": "town",
+      "region": "Süd",
+      "lat": 53.328,
+      "lng": 9.866,
+      "aliases": [
+        "Buchholz in der Nordheide",
+        "Buchholz i.d.N."
+      ]
+    },
+    {
+      "name": "Winsen (Luhe)",
+      "kind": "town",
+      "region": "Süd",
+      "lat": 53.364,
+      "lng": 10.216,
+      "aliases": [
+        "Winsen (Luhe)",
+        "Winsen/Luhe",
+        "Winsen"
+      ]
+    },
+    {
+      "name": "Neu Wulmstorf",
+      "kind": "town",
+      "region": "Süd",
+      "lat": 53.465,
+      "lng": 9.798,
+      "aliases": [
+        "Neu Wulmstorf"
+      ]
+    },
+    {
+      "name": "Reinbek",
+      "kind": "town",
+      "region": "Ost",
+      "lat": 53.508,
+      "lng": 10.252,
+      "aliases": [
+        "Reinbek"
+      ]
+    },
+    {
+      "name": "Ahrensburg",
+      "kind": "town",
+      "region": "Ost",
+      "lat": 53.678,
+      "lng": 10.242,
+      "aliases": [
+        "Ahrensburg"
+      ]
+    },
+    {
+      "name": "Barsbüttel",
+      "kind": "town",
+      "region": "Ost",
+      "lat": 53.565,
+      "lng": 10.162,
+      "aliases": [
+        "Barsbüttel",
+        "Barsbuettel"
+      ]
+    },
+    {
+      "name": "Glinde",
+      "kind": "town",
+      "region": "Ost",
+      "lat": 53.538,
+      "lng": 10.208,
+      "aliases": [
+        "Glinde"
+      ]
+    },
+    {
+      "name": "Stade",
+      "kind": "town",
+      "region": "Weiteres Umland",
+      "lat": 53.598,
+      "lng": 9.476,
+      "aliases": [
+        "Stade"
+      ]
+    },
+    {
+      "name": "Buxtehude",
+      "kind": "town",
+      "region": "Weiteres Umland",
+      "lat": 53.474,
+      "lng": 9.7,
+      "aliases": [
+        "Buxtehude"
+      ]
+    }
   ]
 }

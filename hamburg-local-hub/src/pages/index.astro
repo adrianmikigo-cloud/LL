@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import ItemCard from '../components/ItemCard.astro';
 import MapHamburg from '../components/MapHamburg.astro';
 import Calendar from '../components/Calendar.astro';
-import { items, categories, byCategory, places, status, formatDate } from '../lib/data';
+import { items, categories, byCategory, places, status, formatDate, sources, sourceCount } from '../lib/data';
 
 const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
 const withBase = (p: string) => `${base}/${p.replace(/^\/+/, '')}`;
@@ -129,6 +129,16 @@ const countFor = (slug: string) => byCategory(slug).length;
           <strong>🔎 Quellen &amp; Status</strong>
           <span>{sourcesOk} von {sourcesTotal} Quellen erreichbar</span>
         </a>
+      </div>
+
+      <h3 style="margin:22px 0 10px">🔎 Nach Quelle</h3>
+      <div class="directory-grid">
+        {sources.map((s: any) => (
+          <a class="directory-tile" href={withBase(`quelle/${s.id}`)}>
+            <strong>{s.name}</strong>
+            <span>{sourceCount(s.id)} Einträge · {s.interval_minutes} Min.</span>
+          </a>
+        ))}
       </div>
       <p style="color:var(--muted); font-size:.9rem; margin-top:14px">
         Abgedeckte Region: Hamburg (7 Bezirke) sowie Norderstedt, Pinneberg, Stade, Winsen, Ahrensburg u. a.

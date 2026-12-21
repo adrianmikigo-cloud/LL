@@ -30,10 +30,11 @@ export function itemDateInfo(item) {
   return { key: null, type: null, iso: null };
 }
 
-export function eventsByDay(items, { category = 'alle', onlyEventDate = false } = {}) {
+export function eventsByDay(items, { category = 'alle', source = 'alle', onlyEventDate = false } = {}) {
   const map = new Map();
   for (const item of items || []) {
     if (category !== 'alle' && item.category !== category) continue;
+    if (source !== 'alle' && item.source_id !== source) continue;
     const info = itemDateInfo(item);
     if (!info.key) continue;
     if (onlyEventDate && info.type !== 'event') continue;

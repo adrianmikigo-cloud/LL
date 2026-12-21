@@ -61,6 +61,13 @@ export const statusBySourceId = new Map<string, any>(
   (status?.sources ?? []).map((s: any) => [s.id, s]),
 );
 
+export const sourcesById = new Map<string, any>(sources.map((s: any) => [s.id, s]));
+export const itemsBySource = (sourceId: string) =>
+  items.filter((i) => i.source_id === sourceId);
+export const sourceCount = (sourceId: string) => itemsBySource(sourceId).length;
+export const sourceName = (sourceId: string) =>
+  sourcesById.get(sourceId)?.name ?? items.find((i) => i.source_id === sourceId)?.source_name ?? sourceId;
+
 export function formatDateTime(iso: string | null): string {
   if (!iso) return 'Datum nicht angegeben';
   try {

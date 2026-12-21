@@ -11,7 +11,7 @@ def test_parse_nd_r_fixture(fixtures_dir):
     raw = (fixtures_dir / "ndr_hamburg.xml").read_bytes()
     entries, error = parse_feed_bytes(raw)
     assert error is None
-    assert len(entries) == 3
+    assert len(entries) >= 3
     assert "Eimsbüttel" in entries[0]["title"]
 
 

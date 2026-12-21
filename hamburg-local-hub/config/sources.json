@@ -59,7 +59,7 @@
       "official": true,
       "enabled": true,
       "interval_minutes": 15,
-      "notes": "Zu verifizieren: Dienststelle 6337 = Polizei Hamburg. Presseportal enthält oft Duplikate desselben Vorfalls – Deduplizierung aktiv."
+      "notes": "Dienststelle 6337 = Polizei Hamburg (per Recherche bestätigt). Presseportal enthält oft Duplikate desselben Vorfalls – Deduplizierung aktiv."
     },
     {
       "id": "mopo_hamburg",
@@ -121,6 +121,102 @@
       "enabled": true,
       "interval_minutes": 60,
       "notes": "Soziales Magazin – Leben in der Region."
+    },
+    {
+      "id": "fc_st_pauli",
+      "name": "FC St. Pauli – News",
+      "url": "https://www.fcstpauli.com/rss",
+      "type": "rss",
+      "language": "de",
+      "default_category": "sport",
+      "official": false,
+      "enabled": true,
+      "interval_minutes": 60,
+      "notes": "Offizieller RSS-Feed des FC St. Pauli (per RSS-Katalog bestätigt). HTTPS-Variante der katalogisierten http-URL."
+    },
+    {
+      "id": "hsv_hamburg",
+      "name": "HSV – Hamburger SV News",
+      "url": "https://www.hsv.de/news/",
+      "type": "rss",
+      "language": "de",
+      "default_category": "sport",
+      "official": false,
+      "enabled": true,
+      "interval_minutes": 60,
+      "notes": "KANDIDAT: Kein bestätigter RSS-URL gefunden – News-Seite als Platzhalter. Echten Feed in Phase 0 finden/ersetzen; bis dahin zeigt die Status-Seite einen Fehler statt zu brechen."
+    },
+    {
+      "id": "hochbahn_presse",
+      "name": "HOCHBAHN – Pressemitteilungen",
+      "url": "https://www.hochbahn.de/de/presse/pressemitteilungen/",
+      "type": "rss",
+      "language": "de",
+      "default_category": "verkehr",
+      "official": false,
+      "enabled": true,
+      "interval_minutes": 60,
+      "notes": "KANDIDAT: Presseseite der HOCHBAHN (per Recherche existiert). RSS-URL in Phase 0 verifizieren/ersetzen."
+    },
+    {
+      "id": "hvv_meldungen",
+      "name": "hvv – Aktuelle Meldungen",
+      "url": "https://www.hvv.de/de/fahrplanauskunft/fahrplan-meldungen/",
+      "type": "rss",
+      "language": "de",
+      "default_category": "verkehr",
+      "official": false,
+      "enabled": true,
+      "interval_minutes": 30,
+      "notes": "KANDIDAT: Seite mit Fahrplan-/Störungsmeldungen des hvv. RSS in Phase 0 verifizieren; ggf. durch Geofox/hvv-API ersetzen."
+    },
+    {
+      "id": "elbphilharmonie",
+      "name": "Elbphilharmonie & Laeiszhalle",
+      "url": "https://www.elbphilharmonie.de/de/programm/",
+      "type": "rss",
+      "language": "de",
+      "default_category": "kultur",
+      "official": false,
+      "enabled": true,
+      "interval_minutes": 60,
+      "notes": "KANDIDAT: Programmseiten der Elbphilharmonie/Laeiszhalle. RSS/ICS in Phase 0 verifizieren."
+    },
+    {
+      "id": "shz_pinneberg",
+      "name": "SHZ – Pinneberg/Schenefeld",
+      "url": "https://www.shz.de/lokales/pinneberg-schenefeld",
+      "type": "rss",
+      "language": "de",
+      "default_category": "nachrichten",
+      "official": false,
+      "enabled": true,
+      "interval_minutes": 60,
+      "notes": "KANDIDAT: SHZ bietet RSS-Feed an (laut Recherche), konkrete URL in Phase 0 verifizieren. Deckt Pinneberg, Schenefeld, Quickborn, Norderstedt, Wedel ab."
+    },
+    {
+      "id": "altona_info",
+      "name": "Altona Info",
+      "url": "https://www.altona-info.de/feed/",
+      "type": "rss",
+      "language": "de",
+      "default_category": "leben",
+      "official": false,
+      "enabled": true,
+      "interval_minutes": 60,
+      "notes": "KANDIDAT: Stadtteilportal Altona, WordPress-typischer /feed/-Pfad – in Phase 0 verifizieren."
+    },
+    {
+      "id": "hamburg_de_presse",
+      "name": "Hamburg.de – Pressemitteilungen",
+      "url": "https://www.hamburg.de/pressemitteilungen/",
+      "type": "rss",
+      "language": "de",
+      "default_category": "stadtentwicklung",
+      "official": true,
+      "enabled": true,
+      "interval_minutes": 60,
+      "notes": "KANDIDAT: Pressemitteilungen der Freien und Hansestadt Hamburg. RSS-URL in Phase 0 verifizieren/ersetzen."
     }
   ]
 }
