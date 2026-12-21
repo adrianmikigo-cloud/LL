@@ -1,0 +1,36 @@
+---
+import { categoriesBySlug, formatDateTime, STATUS_LABELS, type Item } from '../lib/data';
+
+interface Props {
+  item: Item;
+}
+const { item } = Astro.props;
+const cat = categoriesBySlug.get(item.category);
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+---
+<article
+  class="card"
+  data-title={(item.title + ' ' + (item.description ?? '')).toLowerCase()}
+  data-location={item.location ?? '__unknown__'}
+  data-category={item.category}
+  data-source={item.source_id}
+>
+  <div class="card-top">
+    <a class="badge badge-cat" href={`${base}/${item.category}`}>
+      {cat?.icon ?? '•'} {cat?.label_de ?? item.category}
+    </a>
+    <span class={`badge badge-status-${item.status}`}>{STATUS_LABELS[item.status] ?? item.status}</span>
+  </div>
+  <h3 class="card-title">
+    <a href={`${base}/eintrag/${item.id}`}>{item.title}</a>
+  </h3>
+  {item.description && <p class="card-desc">{item.description}</p>}
+  <ul class="card-meta">
+    <li>📍 {item.location ? item.location : 'Region nicht angegeben'}</li>
+    <li>🕒 {formatDateTime(item.published_at)}</li>
+    <li>Quelle: <a href={`${base}/quelle/${item.source_id}`}>{item.source_name}</a></li>
+  </ul>
+  <a class="card-link" href={item.source_url} target="_blank" rel="noopener noreferrer">
+    Zur Quelle ↗
+  </a>
+</article>

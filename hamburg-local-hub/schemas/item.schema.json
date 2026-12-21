@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/hamburg-local-hub/item.schema.json",
+  "title": "HamburgLocalHubItem",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "title", "category", "source_name", "source_url", "fetched_at", "content_origin", "status"],
+  "properties": {
+    "id": { "type": "string", "minLength": 3, "description": "Stabiler Eintrags-ID: <source_id>-<hash16>" },
+    "title": { "type": "string", "minLength": 1, "maxLength": 300 },
+    "description": { "type": ["string", "null"], "maxLength": 600, "description": "Bereinigt (kein HTML), gekürzt. Nur Teaser – kein Volltext-Republishing." },
+    "category": { "type": "string", "enum": ["nachrichten", "veranstaltungen", "polizei", "verkehr", "kultur", "sport", "leben", "stadtentwicklung"] },
+    "subcategory": { "type": ["string", "null"] },
+    "location": { "type": ["string", "null"], "description": "Ortsname aus districts.json oder null = nicht angegeben (wird nicht erfunden)." },
+    "region": { "type": ["string", "null"] },
+    "lat": { "type": ["number", "null"] },
+    "lng": { "type": ["number", "null"] },
+    "published_at": { "type": ["string", "null"], "format": "date-time" },
+    "event_start": { "type": ["string", "null"], "format": "date-time" },
+    "event_end": { "type": ["string", "null"], "format": "date-time" },
+    "address": { "type": ["string", "null"] },
+    "price": { "type": ["string", "null"] },
+    "image_url": { "type": ["string", "null"], "format": "uri", "description": "Wird gespeichert, aber im MVP nicht hot-linked (Rechte)." },
+    "language": { "type": "string", "default": "de" },
+    "source_id": { "type": "string" },
+    "source_name": { "type": "string", "minLength": 1 },
+    "source_url": { "type": "string", "format": "uri" },
+    "fetched_at": { "type": "string", "format": "date-time" },
+    "expires_at": { "type": ["string", "null"], "format": "date-time" },
+    "content_origin": { "type": "string", "enum": ["rss", "api", "manual", "fixture"] },
+    "content_hash": { "type": "string", "description": "SHA1 aus Titel+kanonischer URL, für Deduplizierung." },
+    "status": {
+      "type": "string",
+      "enum": ["official", "source_only", "incomplete", "expired"],
+      "description": "official = amtliche Quelle (Polizei/Stadt). verified wird bewusst NICHT automatisch vergeben."
+    }
+  }
+}

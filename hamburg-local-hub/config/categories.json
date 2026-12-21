@@ -1,0 +1,76 @@
+{
+  "categories": [
+    {
+      "slug": "nachrichten",
+      "label_de": "Nachrichten",
+      "label_pl": "Wiadomości",
+      "description_de": "Lokale Nachrichten, Stadtpolitik und Gesellschaftliches aus Hamburg und der Region.",
+      "icon": "📰",
+      "retention_key": "nachrichten",
+      "keywords_de": ["stadtpolitik", "bezirksversammlung", "bürgerschaft"]
+    },
+    {
+      "slug": "veranstaltungen",
+      "label_de": "Veranstaltungen",
+      "label_pl": "Wydarzenia",
+      "description_de": "Konzerte, Feste, Messen, Workshops und Familienveranstaltungen.",
+      "icon": "🎉",
+      "retention_key": "veranstaltungen",
+      "keywords_de": ["konzert", "festival", "workshop", "markt", "vorstellung"]
+    },
+    {
+      "slug": "polizei",
+      "label_de": "Polizei & Warnungen",
+      "label_pl": "Alerty i policja",
+      "description_de": "Polizeimeldungen, Warnungen und öffentliche Hinweise. Kein Notfalldienst – im Notfall 110 / 112 wählen.",
+      "icon": "🚨",
+      "retention_key": "polizei",
+      "keywords_de": []
+    },
+    {
+      "slug": "verkehr",
+      "label_de": "Verkehr",
+      "label_pl": "Transport",
+      "description_de": "Öffentlicher Nahverkehr, Straßen, Baustellen und Sperrungen.",
+      "icon": "🚌",
+      "retention_key": "verkehr",
+      "keywords_de": ["stau", "baustelle", "sperrung", "hvv", "umbau", "umleitung", "fahrplan"]
+    },
+    {
+      "slug": "kultur",
+      "label_de": "Kultur",
+      "label_pl": "Kultura",
+      "description_de": "Theater, Ausstellungen, Museen, Kino, Musik und Kurse.",
+      "icon": "🎭",
+      "retention_key": "kultur",
+      "keywords_de": ["ausstellung", "theater", "museum", "kino", "lesung", "kurs"]
+    },
+    {
+      "slug": "sport",
+      "label_de": "Sport",
+      "label_pl": "Sport",
+      "description_de": "Lokale Vereine, Wettkämpfe, Turniere und Sportveranstaltungen.",
+      "icon": "⚽",
+      "retention_key": "sport",
+      "keywords_de": ["turnier", "meisterschaft", "fußball", "handball", "lauf", "wettkampf"]
+    },
+    {
+      "slug": "leben",
+      "label_de": "Leben in der Region",
+      "label_pl": "Życie lokalne",
+      "description_de": "Familie, Bildung, Nachbarschaft und lokale Initiativen.",
+      "icon": "🏡",
+      "retention_key": "leben",
+      "keywords_de": ["familie", "kinder", "schule", "nachbarschaft", "ehrenamt"]
+    },
+    {
+      "slug": "stadtentwicklung",
+      "label_de": "Stadtentwicklung",
+      "label_pl": "Rozwój miasta",
+      "description_de": "Bauvorhaben, Investitionen, Stadtplanung, Infrastruktur und Umwelt.",
+      "icon": "🏗️",
+      "retention_key": "stadtentwicklung",
+      "keywords_de": ["bauprojekt", "stadtplanung", "bebauungsplan", "investition", "infrastruktur"]
+    }
+  ]
+}

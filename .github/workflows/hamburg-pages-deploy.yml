@@ -1,0 +1,51 @@
+name: "Hamburg Local Hub – Pages Deploy (nur Build)"
+
+# Manuelles Deployment des aktuellen Datenstands (ohne Feed-Abruf).
+# ACHTUNG: Wird als gesamte Pages-Site des Repos LL veroeffentlicht.
+# Siehe hamburg-local-hub/docs/DEPLOYMENT.md.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: hamburg-pages-deploy
+  cancel-in-progress: false
+
+env:
+  ASTRO_BASE: "/LL/"
+
+jobs:
+  deploy:
+    name: Bauen & deployen (nur main)
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Nur auf main deployen
+        if: github.ref_name != 'main'
+        run: |
+          echo "::error::Pages-Deploy ist nur vom main-Branch erlaubt (aktueller Branch: ${{ github.ref_name }})."
+          exit 1
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: hamburg-local-hub/package-lock.json
+      - name: Build Astro site
+        working-directory: hamburg-local-hub
+        run: |
+          npm ci
+          npm run build
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: hamburg-local-hub/dist
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

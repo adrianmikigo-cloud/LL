@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import { sources, places, categories } from '../lib/data';
+---
+<Base title="Über uns & Transparenz" description="Wie der Hamburg Local Hub arbeitet: Quellen, Datenqualität, Grenzen.">
+  <div class="container page-body prose">
+    <h1>Über uns &amp; Transparenz</h1>
+    <p>
+      Der Hamburg Local Hub sammelt automatisch lokale Informationen für Hamburg (7 Bezirke) und
+      umliegende Orte – von Norderstedt bis Stade, von Wedel bis Ahrensburg. Er ist ein
+      privates Community-Projekt und <strong>keine amtliche Seite</strong> der Stadt Hamburg oder der Polizei.
+    </p>
+
+    <h2>So funktioniert es</h2>
+    <ol>
+      <li>Ein automatischer Prozess (GitHub Actions) ruft die konfigurierten RSS-Quellen in festen Intervallen ab – jede Quelle nur, wenn ihr Intervall fällig ist.</li>
+      <li>Die Einträge werden in ein einheitliches Format gebracht: Titel, kurzer Teaser, Kategorie, Region (nur wenn die Quelle einen Ort nennt), Datum und Link zum Original.</li>
+      <li>Doppelte Einträge werden entfernt, ungültige verworfen, abgelaufene (z. B. alte Polizeimeldungen) automatisch aussortiert.</li>
+      <li>Die Website wird statisch gebaut und über GitHub Pages veröffentlicht – ganz ohne Serverkosten.</li>
+    </ol>
+
+    <h2>Datenqualität – ehrlich statt schön</h2>
+    <ul>
+      <li><strong>Amtliche Quelle</strong> – Eintrag stammt direkt von einer offiziellen Stelle (z. B. Polizei).</li>
+      <li><strong>Nur Quelle</strong> – Daten wurden unverändert aus dem RSS-Feed übernommen und nicht redaktionell geprüft.</li>
+      <li><strong>Unvollständig</strong> – der Quelle fehlen Angaben (z. B. Region oder Datum). Wir erfinden nichts hinzu.</li>
+      <li><strong>Region nicht angegeben</strong> – wenn ein Feed keinen Ort nennt, bleibt das Feld leer und der Eintrag erscheint nicht auf der Karte.</li>
+    </ul>
+    <p>Ein automatisches System kann nichts „verifizieren“ – deshalb gibt es kein irreführendes Geprüft-Siegel.</p>
+
+    <h2>Quellen &amp; Rechte</h2>
+    <p>
+      Wir zeigen nur Titel und kurze Teaser und verlinken immer auf das Original. Bilder aus den
+      Feeds werden (noch) nicht eingebunden. Aktuell konfiguriert:
+    </p>
+    <ul>
+      {sources.map((s: any) => (
+        <li><a href={s.url} target="_blank" rel="noopener noreferrer">{s.name}</a> ({s.interval_minutes} Min.)</li>
+      ))}
+    </ul>
+
+    <h2>Region</h2>
+    <p>Konfigurierte Orte ({places.length}): {places.map((p: any) => p.name).join(', ')}.</p>
+    <p>Neue Orte lassen sich per Konfiguration ergänzen, ohne Code zu ändern.</p>
+
+    <h2>Bereiche</h2>
+    <ul>
+      {categories.map((c) => <li><strong>{c.label_de}</strong> – {c.description_de}</li>)}
+    </ul>
+
+    <h2>Grenzen</h2>
+    <ul>
+      <li>Kein Notfalldienst: Im Ernstfall immer <strong>110</strong> (Polizei) oder <strong>112</strong> (Feuerwehr/Rettungsdienst) wählen.</li>
+      <li>Geplante Aktualisierungen laufen über GitHub Actions und können sich verzögern.</li>
+      <li>GitHub Pages ist statisch – keine Benutzerkonten, keine Kommentare, keine serverseitigen Favoriten in dieser Version.</li>
+    </ul>
+  </div>
+</Base>

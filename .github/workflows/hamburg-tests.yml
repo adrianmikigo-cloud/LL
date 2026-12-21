@@ -1,0 +1,63 @@
+name: "Hamburg Local Hub – Tests"
+
+# Workflows muessen im Repo-Root (.github/) liegen; das Projekt ist ein Unterordner von LL.
+on:
+  push:
+    paths:
+      - "hamburg-local-hub/**"
+      - ".github/workflows/hamburg-*.yml"
+  pull_request:
+    paths:
+      - "hamburg-local-hub/**"
+      - ".github/workflows/hamburg-*.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: hamburg-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    name: Python (pytest + Schema)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: hamburg-local-hub
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: hamburg-local-hub/requirements.txt
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pytest
+      - name: Run tests
+        run: python -m pytest -q
+      - name: Validate committed data
+        run: python scripts/validate.py --strict
+
+  frontend:
+    name: Astro build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: hamburg-local-hub
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: hamburg-local-hub/package-lock.json
+      - name: Calendar logic tests
+        run: node --test tests/calendar.test.mjs
+      - name: Install & build
+        run: |
+          npm ci
+          npm run build

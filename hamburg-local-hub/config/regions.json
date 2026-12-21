@@ -1,0 +1,11 @@
+{
+  "regions": [
+    { "slug": "hamburg", "label_de": "Hamburg", "description_de": "Die Stadt Hamburg und ihre sieben Bezirke." },
+    { "slug": "nord", "label_de": "Nord", "description_de": "Norderstedt, Quickborn, Henstedt-Ulzburg und Umgebung (Schleswig-Holstein)." },
+    { "slug": "west", "label_de": "West", "description_de": "Wedel, Pinneberg, Schenefeld und Umgebung." },
+    { "slug": "sued", "label_de": "Süd", "description_de": "Seevetal, Buchholz, Winsen und Neu Wulmstorf (Niedersachsen südlich der Elbe)." },
+    { "slug": "ost", "label_de": "Ost", "description_de": "Reinbek, Ahrensburg, Barsbüttel, Glinde und Umgebung." },
+    { "slug": "umland", "label_de": "Weiteres Umland", "description_de": "Stade, Buxtehude und weitere Orte nach Konfiguration." }
+  ],
+  "note": "Orte werden in districts.json gepflegt. Neue Orte hinzufügen heißt: Eintrag mit Koordinaten und Aliassen ergänzen – kein Code nötig."
+}

@@ -1,0 +1,202 @@
+"""Normalisierung von RSS-Einträgen in das einheitliche Item-Schema.
+
+Ließt bewusst sparsam: nur Titel + kurzer, bereinigter Teaser werden gespeichert
+(kein Volltext-Republishing). Fehlende Angaben bleiben null – es wird nichts erfunden.
+"""
+from __future__ import annotations
+
+import hashlib
+import html
+import re
+import time
+from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
+from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
+
+from geocode import PlaceIndex
+
+_TRACKING_PARAMS = {"utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "fbclid", "gclid"}
+
+# Kategorien, die Nachrichten-Quellen per Stichwort überschreiben dürfen (Reihenfolge = Priorität)
+_KEYWORD_CATEGORIES = ["verkehr", "sport", "stadtentwicklung", "veranstaltungen", "kultur", "leben"]
+
+_EVENT_CATEGORIES = {"veranstaltungen", "kultur", "sport"}
+
+
+def strip_html(text: str | None, max_chars: int = 500) -> str | None:
+    if not text:
+        return None
+    text = re.sub(r"(?is)<(script|style).*?>.*?</\1>", " ", text)
+    text = re.sub(r"<[^>]+>", " ", text)
+    text = html.unescape(text)
+    text = re.sub(r"\s+", " ", text).strip()
+    if not text:
+        return None
+    if len(text) > max_chars:
+        text = text[: max_chars - 1].rstrip() + "…"
+    return text
+
+
+def canonicalize_url(url: str) -> str:
+    if not url:
+        return url
+    parsed = urlparse(url.strip())
+    query = [(k, v) for k, v in parse_qsl(parsed.query, keep_blank_values=True)
+             if k.lower() not in _TRACKING_PARAMS]
+    query.sort(key=lambda kv: kv[0])
+    path = parsed.path.rstrip("/") or "/"
+    return urlunparse((
+        parsed.scheme.lower() or "https",
+        (parsed.hostname or "").lower(),
+        path,
+        "",
+        urlencode(query),
+        "",  # Fragment entfernen
+    ))
+
+
+def _sha1(text: str) -> str:
+    return hashlib.sha1(text.encode("utf-8")).hexdigest()
+
+
+def _struct_time_to_iso(st) -> str | None:
+    if not st:
+        return None
+    try:
+        dt = datetime.fromtimestamp(time.mktime(st), tz=timezone.utc)
+    except (ValueError, OverflowError, OSError):
+        return None
+    return dt.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
+
+
+def _parse_date_string(raw: str | None) -> str | None:
+    if not raw:
+        return None
+    try:
+        dt = parsedate_to_datetime(raw)
+    except (TypeError, ValueError):
+        return None
+    if dt is None:
+        return None
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return dt.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
+
+
+def parse_entry_date(entry: dict) -> str | None:
+    for key in ("published_parsed", "updated_parsed"):
+        iso = _struct_time_to_iso(entry.get(key))
+        if iso:
+            return iso
+    for key in ("published", "updated"):
+        iso = _parse_date_string(entry.get(key))
+        if iso:
+            return iso
+    return None
+
+
+def _extract_image_url(entry: dict) -> str | None:
+    for media in entry.get("media_content") or []:
+        url = media.get("url")
+        if url:
+            return url
+    for enc in entry.get("enclosures") or []:
+        if str(enc.get("type", "")).startswith("image/") and enc.get("href"):
+            return enc["href"]
+    return None
+
+
+def assign_category(default_category: str, title: str, description: str | None,
+                    categories: list[dict]) -> str:
+    """Quellen-Standardkategorie ist Primärsignal. Nur bei Nachrichten-Quellen
+    dürfen starke Titel-Stichworte die Kategorie überschreiben."""
+    if default_category != "nachrichten":
+        return default_category
+    by_slug = {c["slug"]: c for c in categories}
+    haystack = (title or "").lower()
+    for slug in _KEYWORD_CATEGORIES:
+        cfg = by_slug.get(slug)
+        if not cfg:
+            continue
+        for kw in cfg.get("keywords_de", []):
+            if kw.lower() in haystack:
+                return slug
+    return default_category
+
+
+def determine_status(*, official: bool, description, published_at, location) -> str:
+    if official:
+        return "official"
+    if not description or not published_at or not location:
+        return "incomplete"
+    return "source_only"
+
+
+def normalize_entry(entry: dict, source: dict, *, fetched_at: datetime,
+                    places: PlaceIndex, categories: list[dict],
+                    retention_days: int, content_origin: str = "rss") -> dict | None:
+    """Gibt ein schema-konformes Item zurück oder None, wenn Titel/Link fehlen (rejected)."""
+    title = strip_html(entry.get("title"), max_chars=300)
+    link = (entry.get("link") or "").strip()
+    if not title or not link:
+        return None
+
+    description = strip_html(entry.get("summary") or entry.get("description"))
+    published_at = parse_entry_date(entry)
+    canonical_url = canonicalize_url(link)
+
+    match = places.match(f"{title}. {description or ''}")
+    location = match["location"] if match else None
+    region = match["region"] if match else None
+    lat = match["lat"] if match else None
+    lng = match["lng"] if match else None
+
+    category = assign_category(source.get("default_category", "nachrichten"), title, description, categories)
+
+    # Event-Zeit nur übernehmen, wenn der Feed sie strukturiert liefert – nichts raten.
+    event_start = _parse_date_string(str(entry["event_start"])) if entry.get("event_start") else None
+    event_end = _parse_date_string(str(entry["event_end"])) if entry.get("event_end") else None
+
+    expires_at_dt = fetched_at + timedelta(days=retention_days)
+    if event_end:
+        try:
+            end_dt = datetime.fromisoformat(event_end.replace("Z", "+00:00"))
+            if end_dt > fetched_at:
+                expires_at_dt = end_dt
+        except ValueError:
+            pass
+
+    content_hash = _sha1(f"{title.lower()}|{canonical_url}")
+    item_id = f"{source['id']}-{_sha1(canonical_url)[:16]}"
+
+    return {
+        "id": item_id,
+        "title": title,
+        "description": description,
+        "category": category,
+        "subcategory": source.get("subcategory"),
+        "location": location,
+        "region": region,
+        "lat": lat,
+        "lng": lng,
+        "published_at": published_at,
+        "event_start": event_start,
+        "event_end": event_end,
+        "address": None,
+        "price": None,
+        "image_url": _extract_image_url(entry),
+        "language": source.get("language", "de"),
+        "source_id": source["id"],
+        "source_name": source.get("name", source["id"]),
+        "source_url": canonical_url,
+        "fetched_at": fetched_at.astimezone(timezone.utc).isoformat().replace("+00:00", "Z"),
+        "expires_at": expires_at_dt.astimezone(timezone.utc).isoformat().replace("+00:00", "Z"),
+        "content_origin": content_origin,
+        "content_hash": content_hash,
+        "status": determine_status(
+            official=bool(source.get("official")),
+            description=description,
+            published_at=published_at,
+            location=location,
+        ),
+    }

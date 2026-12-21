@@ -1,0 +1,244 @@
+#!/usr/bin/env python3
+"""RSS-Pipeline: fällige Quellen abrufen -> normalisieren -> deduplizieren ->
+validieren -> data/items.json + data/source-status.json schreiben.
+
+Ein defekter Feed stoppt nie die ganze Pipeline (Fehler landen im Status).
+Der Scheduler (GitHub Actions, alle 15 Min.) ruft dieses Skript auf; abgerufen
+wird nur, was laut config/sources.json (interval_minutes) fällig ist.
+
+Beispiele:
+  python3 scripts/fetch_rss.py                 # nur fällige Quellen, live
+  python3 scripts/fetch_rss.py --force         # alle aktivierten Quellen, live
+  python3 scripts/fetch_rss.py --use-fixtures  # lokale Test-Feeds (tests/fixtures/*.xml)
+  python3 scripts/fetch_rss.py --source ndr_hamburg --force
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+import urllib.error
+import urllib.request
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import feedparser  # noqa: E402
+
+from build_database import build  # noqa: E402
+from geocode import load_place_index  # noqa: E402
+from normalize import normalize_entry  # noqa: E402
+from validate import load_json, make_validator  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+USER_AGENT = "HamburgLocalHub/0.1 (+https://github.com/adrianmikigo-cloud/LL; lokaler Nachrichten-Aggregator)"
+
+
+def _now() -> datetime:
+    return datetime.now(timezone.utc)
+
+
+def _iso(dt: datetime) -> str:
+    return dt.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
+
+
+def _parse_iso(value):
+    if not value:
+        return None
+    try:
+        return datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+
+
+def is_due(source: dict, status_by_id: dict, now: datetime, force: bool) -> bool:
+    if force:
+        return True
+    last = status_by_id.get(source["id"], {})
+    last_success = _parse_iso(last.get("last_success_at"))
+    if last_success is None:
+        return True
+    interval = int(source.get("interval_minutes", 30))
+    return now >= last_success + timedelta(minutes=interval)
+
+
+def parse_feed_bytes(raw: bytes) -> tuple[list, str | None]:
+    """Gibt (entries, error) zurück. error=None bei Erfolg."""
+    feed = feedparser.parse(raw)
+    if getattr(feed, "bozo", False) and not feed.entries:
+        return [], f"Feed nicht parsebar: {getattr(feed, 'bozo_exception', 'unbekannt')}"
+    return list(feed.entries), None
+
+
+def fetch_live(source: dict) -> tuple[list, str | None]:
+    request = urllib.request.Request(
+        source["url"],
+        headers={"User-Agent": USER_AGENT, "Accept": "application/rss+xml, application/atom+xml, application/xml, */*"},
+    )
+    with urllib.request.urlopen(request, timeout=20) as response:  # noqa: S310 (Quelle aus eigener Config)
+        raw = response.read(2_000_000)
+    return parse_feed_bytes(raw)
+
+
+def fetch_fixture(source: dict, fixtures_dir: Path) -> tuple[list, str | None]:
+    path = fixtures_dir / f"{source['id']}.xml"
+    if not path.exists():
+        return [], f"Fixture fehlt: {path.name}"
+    return parse_feed_bytes(path.read_bytes())
+
+
+def run(args) -> int:
+    config_dir: Path = args.config_dir
+    data_dir: Path = args.data_dir
+    now = _now()
+
+    sources_cfg = load_json(config_dir / "sources.json")
+    sources = sources_cfg["sources"]
+    categories = load_json(config_dir / "categories.json")["categories"]
+    places_cfg = load_json(config_dir / "districts.json")
+    retention = load_json(config_dir / "retention.json")
+    retention_days_map = retention.get("retention_days_by_category", {})
+    places = load_place_index(places_cfg["places"])
+
+    status_path = data_dir / "source-status.json"
+    previous_status = load_json(status_path) if status_path.exists() else {"sources": []}
+    status_by_id = {s["id"]: s for s in previous_status.get("sources", [])}
+
+    items_path = data_dir / "items.json"
+    existing_items = load_json(items_path) if items_path.exists() else []
+    manual_path = data_dir / "manual.json"
+    manual_items = load_json(manual_path) if manual_path.exists() else []
+    archive_path = data_dir / "archive.json"
+    existing_archive = load_json(archive_path) if archive_path.exists() else []
+
+    new_items: list[dict] = []
+    status_rows: list[dict] = []
+    live_successes = 0
+    any_error = False
+
+    selected = [s for s in sources if s.get("enabled", True)]
+    if args.source:
+        selected = [s for s in selected if s["id"] == args.source]
+        if not selected:
+            print(f"Unbekannte/deaktivierte Quelle: {args.source}", file=sys.stderr)
+            return 2
+
+    for source in selected:
+        sid = source["id"]
+        interval = int(source.get("interval_minutes", 30))
+        due = is_due(source, status_by_id, now, force=args.force or args.use_fixtures)
+        row = {
+            "id": sid,
+            "name": source.get("name", sid),
+            "url": source.get("url"),
+            "category": source.get("default_category"),
+            "interval_minutes": interval,
+            "last_attempt_at": None,
+            "last_success_at": status_by_id.get(sid, {}).get("last_success_at"),
+            "last_error": None,
+            "items_fetched": 0,
+            "status": "ok",
+        }
+        if not due:
+            row["status"] = "skipped_not_due"
+            print(f"– {sid}: nicht fällig (zuletzt {row['last_success_at']})")
+            status_rows.append(row)
+            continue
+
+        row["last_attempt_at"] = _iso(now)
+        print(f"→ {sid}: {source['url']}")
+        try:
+            if args.use_fixtures:
+                entries, error = fetch_fixture(source, args.fixtures_dir)
+            else:
+                entries, error = fetch_live(source)
+        except (urllib.error.URLError, urllib.error.HTTPError, TimeoutError, OSError) as exc:
+            entries, error = [], f"{type(exc).__name__}: {exc}"
+
+        if error:
+            any_error = True
+            row["status"] = "error"
+            row["last_error"] = error
+            print(f"  ! Fehler: {error}")
+            status_rows.append(row)
+            continue
+
+        row["last_success_at"] = _iso(now)
+        row["items_fetched"] = len(entries)
+        if not args.use_fixtures:
+            live_successes += 1
+        retention_days = int(retention_days_map.get(source.get("default_category", ""), retention.get("default_days", 14)))
+        origin = "fixture" if args.use_fixtures else "rss"
+        accepted = 0
+        for entry in entries:
+            item = normalize_entry(
+                entry, source, fetched_at=now, places=places, categories=categories,
+                retention_days=retention_days, content_origin=origin,
+            )
+            if item is not None:
+                new_items.append(item)
+                accepted += 1
+        print(f"  ✓ {len(entries)} Einträge, {accepted} übernommen")
+        status_rows.append(row)
+
+    # Deaktivierte Quellen in den Status übernehmen (transparent), ohne sie abzurufen.
+    known_ids = {r["id"] for r in status_rows}
+    for source in sources:
+        if source["id"] not in known_ids:
+            status_rows.append({
+                "id": source["id"], "name": source.get("name", source["id"]), "url": source.get("url"),
+                "category": source.get("default_category"),
+                "interval_minutes": int(source.get("interval_minutes", 30)),
+                "last_attempt_at": None,
+                "last_success_at": status_by_id.get(source["id"], {}).get("last_success_at"),
+                "last_error": None, "items_fetched": 0, "status": "disabled",
+            })
+
+    base_items = existing_items
+    if live_successes > 0:
+        # Sobald echte Daten fließen, verschwinden Demo-Fixtures aus dem Bestand.
+        base_items = [i for i in base_items if i.get("content_origin") != "fixture"]
+
+    validator = make_validator(load_json(args.schema))
+    built, stats, archive_list = build(base_items + new_items, manual_items, now=now,
+                                       retention=retention, validator=validator,
+                                       archive=existing_archive)
+    print(f"fetch_rss: neu={len(new_items)} {stats}")
+
+    data_dir.mkdir(parents=True, exist_ok=True)
+    with items_path.open("w", encoding="utf-8") as fh:
+        json.dump(built, fh, ensure_ascii=False, indent=2)
+        fh.write("\n")
+    # Aus der Live-Liste gefallene Einträge landen im Archiv statt im Nichts.
+    with archive_path.open("w", encoding="utf-8") as fh:
+        json.dump(archive_list, fh, ensure_ascii=False, indent=2)
+        fh.write("\n")
+
+    status_doc = {"generated_at": _iso(now), "mode": "fixtures" if args.use_fixtures else "live",
+                  "archive_items": len(archive_list), "sources": status_rows}
+    with status_path.open("w", encoding="utf-8") as fh:
+        json.dump(status_doc, fh, ensure_ascii=False, indent=2)
+        fh.write("\n")
+
+    if args.strict_feeds and any_error:
+        return 1
+    return 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description="RSS-Feeds abrufen und Items-Datenbank aktualisieren")
+    parser.add_argument("--config-dir", type=Path, default=ROOT / "config")
+    parser.add_argument("--data-dir", type=Path, default=ROOT / "data")
+    parser.add_argument("--fixtures-dir", type=Path, default=ROOT / "tests" / "fixtures")
+    parser.add_argument("--schema", type=Path, default=ROOT / "schemas" / "item.schema.json")
+    parser.add_argument("--use-fixtures", action="store_true", help="Lokale Fixture-Feeds statt Live-URLs nutzen (Demo/Test)")
+    parser.add_argument("--force", action="store_true", help="Interval ignorieren, alle aktivierten Quellen abrufen")
+    parser.add_argument("--source", help="Nur diese source_id abrufen")
+    parser.add_argument("--strict-feeds", action="store_true", help="Exit 1, wenn irgendein fälliger Feed fehlschlägt")
+    args = parser.parse_args(argv)
+    return run(args)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

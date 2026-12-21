@@ -1,0 +1,107 @@
+---
+import Base from '../layouts/Base.astro';
+import ItemCard from '../components/ItemCard.astro';
+import { categories, byCategory, sources } from '../lib/data';
+
+export function getStaticPaths() {
+  return categories.map((category) => ({
+    params: { category: category.slug },
+    props: { category },
+  }));
+}
+
+const { category } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const withBase = (p: string) => `${base}/${p.replace(/^\/+/, '')}`;
+const catItems = byCategory(category.slug);
+const locations = [...new Set(catItems.map((i) => i.location).filter(Boolean))].sort();
+const catSources = [...new Set(catItems.map((i) => i.source_id))].map((id) => ({
+  id,
+  name: catItems.find((i) => i.source_id === id)?.source_name ?? id,
+}));
+const linkedSources = sources.filter((s) => s.default_category === category.slug);
+---
+<Base title={category.label_de} description={category.description_de}>
+  <div class="container">
+    <header class="page-head">
+      <h1>{category.icon} {category.label_de}</h1>
+      <p>{category.description_de}</p>
+      <p style="margin-top:8px">{catItems.length} aktuelle Einträge{category.label_pl ? ` · PL: ${category.label_pl}` : ''}</p>
+    </header>
+
+    {catItems.length > 0 && (
+      <>
+        <div class="filters" role="search">
+          <label>Suche
+            <input id="filter-text" type="search" placeholder="Stichwort …" />
+          </label>
+          <label>Region / Stadtteil
+            <select id="filter-location">
+              <option value="">Alle</option>
+              {locations.map((loc) => <option value={(loc ?? '').toLowerCase()}>{loc}</option>)}
+              <option value="__unknown__">Nicht angegeben</option>
+            </select>
+          </label>
+          <label>Quelle
+            <select id="filter-source">
+              <option value="">Alle Quellen</option>
+              {catSources.map((s) => <option value={s.id}>{s.name}</option>)}
+            </select>
+          </label>
+        </div>
+        <div class="grid" id="cards-grid">
+          {catItems.map((item) => <ItemCard item={item} />)}
+        </div>
+        <p id="filter-empty" class="empty-state" hidden>Keine Einträge für diese Auswahl.</p>
+      </>
+    )}
+
+    {catItems.length === 0 && (
+      <div class="page-body">
+        <div class="empty-state">
+          <p><strong>Dieser Bereich wird vorbereitet.</strong></p>
+          <p>
+            Aktuell liefert noch keine aktive Quelle Einträge für „{category.label_de}“.
+            Der Bereich erscheint nicht leer, weil es nichts gibt – sondern weil die passende
+            Quelle noch fehlt oder noch keine Live-Daten vorliegen.
+          </p>
+          {linkedSources.length > 0 ? (
+            <p>Geplante Quellen: {linkedSources.map((s: any) => s.name).join(', ')} –
+              Status auf der <a href={withBase('quellen')}>Quellen-Seite</a>.</p>
+          ) : (
+            <p>Für diesen Bereich ist noch keine Quelle konfiguriert. Siehe <a href={withBase('quellen')}>Quellen</a>
+            und die <a href={withBase('ueber')}>Transparenz-Seite</a>.</p>
+          )}
+        </div>
+      </div>
+    )}
+  </div>
+
+  <script is:inline>
+    (function () {
+      var text = document.getElementById('filter-text');
+      var loc = document.getElementById('filter-location');
+      var src = document.getElementById('filter-source');
+      var grid = document.getElementById('cards-grid');
+      var empty = document.getElementById('filter-empty');
+      if (!grid) return;
+      function apply() {
+        var q = (text && text.value || '').toLowerCase();
+        var l = (loc && loc.value || '').toLowerCase();
+        var s = (src && src.value || '');
+        var visible = 0;
+        grid.querySelectorAll('.card').forEach(function (card) {
+          var okText = !q || (card.getAttribute('data-title') || '').includes(q);
+          var okLoc = !l || (card.getAttribute('data-location') || '').toLowerCase() === l;
+          var okSrc = !s || (card.getAttribute('data-source') || '') === s;
+          card.style.display = okText && okLoc && okSrc ? '' : 'none';
+          if (okText && okLoc && okSrc) visible++;
+        });
+        if (empty) empty.hidden = visible !== 0;
+      }
+      text && text.addEventListener('input', apply);
+      loc && loc.addEventListener('change', apply);
+      src && src.addEventListener('change', apply);
+    })();
+  </script>
+</Base>

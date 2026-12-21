@@ -1,0 +1,17 @@
+{
+  "retention_days_by_category": {
+    "nachrichten": 14,
+    "veranstaltungen": 60,
+    "polizei": 3,
+    "verkehr": 3,
+    "kultur": 60,
+    "sport": 30,
+    "leben": 30,
+    "stadtentwicklung": 90
+  },
+  "default_days": 14,
+  "max_total_items": 600,
+  "archive_max_items": 2000,
+  "archive_file": "data/archive.json",
+  "note": "expires_at wird beim Abruf gesetzt (fetched_at + retention_days), bei Events mit bekanntem event_end gilt der spätere/meistens event_end-basierte Termin. Zusätzlich entscheidet das published_at-Alter (retention_days je Kategorie, Events mit zukünftigem event_start ausgenommen). Einträge, die aus der Live-Liste fallen, werden NICHT gelöscht, sondern nach data/archive.json archiviert (max. archive_max_items, neueste zuerst)."
+}

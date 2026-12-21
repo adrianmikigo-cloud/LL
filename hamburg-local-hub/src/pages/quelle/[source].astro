@@ -1,0 +1,65 @@
+---
+import Base from '../../layouts/Base.astro';
+import ItemCard from '../../components/ItemCard.astro';
+import {
+  sources, itemsBySource, statusBySourceId, categoryLabel, formatDateTime,
+} from '../../lib/data';
+
+export function getStaticPaths() {
+  return sources.map((source: any) => ({
+    params: { source: source.id },
+    props: { source },
+  }));
+}
+
+const { source } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const withBase = (p: string) => `${base}/${p.replace(/^\/+/, '')}`;
+const st = statusBySourceId.get(source.id);
+const sourceItems = itemsBySource(source.id);
+const stateLabel =
+  !source.enabled ? 'Deaktiviert' :
+  st?.status === 'ok' ? 'Erreichbar' :
+  st?.status === 'error' ? 'Fehler beim Abruf' :
+  st?.status === 'skipped_not_due' ? 'Wartet (Intervall)' :
+  st ? (st.status ?? 'Unbekannt') : 'Noch nicht abgerufen';
+---
+<Base title={`Quelle: ${source.name}`} description={`Alle Einträge von ${source.name} im Hamburg Local Hub.`}>
+  <div class="container">
+    <p class="detail-back">
+      <a href={withBase('quellen')}>← Alle Quellen</a> ·
+      <a href={withBase(source.default_category)}>{categoryLabel(source.default_category)}</a>
+    </p>
+    <header class="page-head">
+      <h1>🔎 {source.name}</h1>
+      <p>
+        <a href={source.url} target="_blank" rel="noopener noreferrer">{source.url} ↗</a><br />
+        Bereich: {categoryLabel(source.default_category)}
+        {source.subcategory ? ` · ${source.subcategory}` : ''}
+        · Abruf alle {source.interval_minutes} Min.
+        {source.official ? ' · Amtliche Quelle' : ''}
+      </p>
+      <p style="margin-top:8px">
+        Status: <strong>{stateLabel}</strong>
+        {st?.last_success_at ? ` · letzter Erfolg ${formatDateTime(st.last_success_at)}` : ''}
+        {st?.last_error ? ` · Fehler: ${st.last_error}` : ''}
+      </p>
+      {source.notes && <p style="margin-top:6px">{source.notes}</p>}
+      <p style="margin-top:8px"><strong>{sourceItems.length}</strong> aktuelle Einträge dieser Quelle</p>
+    </header>
+
+    <div class="page-body">
+      {sourceItems.length ? (
+        <div class="grid">
+          {sourceItems.map((item) => <ItemCard item={item} />)}
+        </div>
+      ) : (
+        <div class="empty-state">
+          Diese Quelle hat aktuell keine Einträge im Portal. Möglich ist, dass der Feed noch nicht
+          erfolgreich abgerufen wurde – der Status oben und auf der
+          <a href={withBase('quellen')}>Quellen-Seite</a> zeigt Details.
+        </div>
+      )}
+    </div>
+  </div>
+</Base>
