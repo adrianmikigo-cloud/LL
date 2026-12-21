@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-21T23:34:31.734329Z",
+  "generated_at": "2026-12-21T23:49:01.572512Z",
   "mode": "fixtures",
-  "archive_items": 13,
+  "archive_items": 31,
   "sources": [
     {
       "id": "ndr_hamburg",
@@ -9,10 +9,10 @@
       "url": "https://www.ndr.de/nachrichten/hamburg/index~rss2.xml",
       "category": "nachrichten",
       "interval_minutes": 30,
-      "last_attempt_at": "2026-12-21T23:34:31.734329Z",
-      "last_success_at": "2026-12-21T23:34:31.734329Z",
+      "last_attempt_at": "2026-12-21T23:49:01.572512Z",
+      "last_success_at": "2026-12-21T23:49:01.572512Z",
       "last_error": null,
-      "items_fetched": 23,
+      "items_fetched": 28,
       "status": "ok"
     },
     {
@@ -21,10 +21,10 @@
       "url": "https://www.abendblatt.de/hamburg/rss",
       "category": "nachrichten",
       "interval_minutes": 30,
-      "last_attempt_at": "2026-12-21T23:34:31.734329Z",
-      "last_success_at": "2026-12-21T23:34:31.734329Z",
+      "last_attempt_at": "2026-12-21T23:49:01.572512Z",
+      "last_success_at": "2026-12-21T23:49:01.572512Z",
       "last_error": null,
-      "items_fetched": 17,
+      "items_fetched": 22,
       "status": "ok"
     },
     {
@@ -33,10 +33,10 @@
       "url": "https://www.kultur-hamburg.de/rss/veranstaltung/",
       "category": "veranstaltungen",
       "interval_minutes": 60,
-      "last_attempt_at": "2026-12-21T23:34:31.734329Z",
-      "last_success_at": "2026-12-21T23:34:31.734329Z",
+      "last_attempt_at": "2026-12-21T23:49:01.572512Z",
+      "last_success_at": "2026-12-21T23:49:01.572512Z",
       "last_error": null,
-      "items_fetched": 20,
+      "items_fetched": 25,
       "status": "ok"
     },
     {
@@ -45,10 +45,10 @@
       "url": "https://www.kultur-hamburg.de/rss/kurs/",
       "category": "kultur",
       "interval_minutes": 60,
-      "last_attempt_at": "2026-12-21T23:34:31.734329Z",
-      "last_success_at": "2026-12-21T23:34:31.734329Z",
+      "last_attempt_at": "2026-12-21T23:49:01.572512Z",
+      "last_success_at": "2026-12-21T23:49:01.572512Z",
       "last_error": null,
-      "items_fetched": 16,
+      "items_fetched": 21,
       "status": "ok"
     },
     {
@@ -57,10 +57,10 @@
       "url": "https://www.presseportal.de/rss/dienststelle_6337.rss2",
       "category": "polizei",
       "interval_minutes": 15,
-      "last_attempt_at": "2026-12-21T23:34:31.734329Z",
-      "last_success_at": "2026-12-21T23:34:31.734329Z",
+      "last_attempt_at": "2026-12-21T23:49:01.572512Z",
+      "last_success_at": "2026-12-21T23:49:01.572512Z",
       "last_error": null,
-      "items_fetched": 21,
+      "items_fetched": 26,
       "status": "ok"
     },
     {
@@ -69,10 +69,10 @@
       "url": "https://www.mopo.de/feed/index.rss",
       "category": "nachrichten",
       "interval_minutes": 30,
-      "last_attempt_at": "2026-12-21T23:34:31.734329Z",
-      "last_success_at": "2026-12-21T23:34:31.734329Z",
+      "last_attempt_at": "2026-12-21T23:49:01.572512Z",
+      "last_success_at": "2026-12-21T23:49:01.572512Z",
       "last_error": null,
-      "items_fetched": 19,
+      "items_fetched": 24,
       "status": "ok"
     },
     {
@@ -81,10 +81,10 @@
       "url": "https://www.hamburg1.de/feed.rss",
       "category": "nachrichten",
       "interval_minutes": 30,
-      "last_attempt_at": "2026-12-21T23:34:31.734329Z",
-      "last_success_at": "2026-12-21T23:34:31.734329Z",
+      "last_attempt_at": "2026-12-21T23:49:01.572512Z",
+      "last_success_at": "2026-12-21T23:49:01.572512Z",
       "last_error": null,
-      "items_fetched": 16,
+      "items_fetched": 21,
       "status": "ok"
     },
     {
@@ -93,10 +93,10 @@
       "url": "https://www.eimsbuetteler-nachrichten.de/feed/",
       "category": "nachrichten",
       "interval_minutes": 60,
-      "last_attempt_at": "2026-12-21T23:34:31.734329Z",
-      "last_success_at": "2026-12-21T23:34:31.734329Z",
+      "last_attempt_at": "2026-12-21T23:49:01.572512Z",
+      "last_success_at": "2026-12-21T23:49:01.572512Z",
       "last_error": null,
-      "items_fetched": 16,
+      "items_fetched": 21,
       "status": "ok"
     },
     {
@@ -105,7 +105,7 @@
       "url": "https://www.elbe-wochenblatt.de/feed/action/mode/realm/ID/0/",
       "category": "nachrichten",
       "interval_minutes": 60,
-      "last_attempt_at": "2026-12-21T23:34:31.734329Z",
+      "last_attempt_at": "2026-12-21T23:49:01.572512Z",
       "last_success_at": null,
       "last_error": "Feed nicht parsebar: <unknown>:2:0: syntax error",
       "items_fetched": 0,
@@ -117,10 +117,10 @@
       "url": "https://www.hinzundkunzt.de/feed/",
       "category": "leben",
       "interval_minutes": 60,
-      "last_attempt_at": "2026-12-21T23:34:31.734329Z",
-      "last_success_at": "2026-12-21T23:34:31.734329Z",
+      "last_attempt_at": "2026-12-21T23:49:01.572512Z",
+      "last_success_at": "2026-12-21T23:49:01.572512Z",
       "last_error": null,
-      "items_fetched": 16,
+      "items_fetched": 21,
       "status": "ok"
     },
     {
@@ -129,10 +129,10 @@
       "url": "https://www.fcstpauli.com/rss",
       "category": "sport",
       "interval_minutes": 60,
-      "last_attempt_at": "2026-12-21T23:34:31.734329Z",
-      "last_success_at": "2026-12-21T23:34:31.734329Z",
+      "last_attempt_at": "2026-12-21T23:49:01.572512Z",
+      "last_success_at": "2026-12-21T23:49:01.572512Z",
       "last_error": null,
-      "items_fetched": 15,
+      "items_fetched": 20,
       "status": "ok"
     },
     {
@@ -141,10 +141,10 @@
       "url": "https://www.hsv.de/news/",
       "category": "sport",
       "interval_minutes": 60,
-      "last_attempt_at": "2026-12-21T23:34:31.734329Z",
-      "last_success_at": "2026-12-21T23:34:31.734329Z",
+      "last_attempt_at": "2026-12-21T23:49:01.572512Z",
+      "last_success_at": "2026-12-21T23:49:01.572512Z",
       "last_error": null,
-      "items_fetched": 15,
+      "items_fetched": 20,
       "status": "ok"
     },
     {
@@ -153,10 +153,10 @@
       "url": "https://www.hochbahn.de/de/presse/pressemitteilungen/",
       "category": "verkehr",
       "interval_minutes": 60,
-      "last_attempt_at": "2026-12-21T23:34:31.734329Z",
-      "last_success_at": "2026-12-21T23:34:31.734329Z",
+      "last_attempt_at": "2026-12-21T23:49:01.572512Z",
+      "last_success_at": "2026-12-21T23:49:01.572512Z",
       "last_error": null,
-      "items_fetched": 15,
+      "items_fetched": 20,
       "status": "ok"
     },
     {
@@ -165,10 +165,10 @@
       "url": "https://www.hvv.de/de/fahrplanauskunft/fahrplan-meldungen/",
       "category": "verkehr",
       "interval_minutes": 30,
-      "last_attempt_at": "2026-12-21T23:34:31.734329Z",
-      "last_success_at": "2026-12-21T23:34:31.734329Z",
+      "last_attempt_at": "2026-12-21T23:49:01.572512Z",
+      "last_success_at": "2026-12-21T23:49:01.572512Z",
       "last_error": null,
-      "items_fetched": 15,
+      "items_fetched": 20,
       "status": "ok"
     },
     {
@@ -177,10 +177,10 @@
       "url": "https://www.elbphilharmonie.de/de/programm/",
       "category": "kultur",
       "interval_minutes": 60,
-      "last_attempt_at": "2026-12-21T23:34:31.734329Z",
-      "last_success_at": "2026-12-21T23:34:31.734329Z",
+      "last_attempt_at": "2026-12-21T23:49:01.572512Z",
+      "last_success_at": "2026-12-21T23:49:01.572512Z",
       "last_error": null,
-      "items_fetched": 15,
+      "items_fetched": 20,
       "status": "ok"
     },
     {
@@ -189,10 +189,10 @@
       "url": "https://www.shz.de/lokales/pinneberg-schenefeld",
       "category": "nachrichten",
       "interval_minutes": 60,
-      "last_attempt_at": "2026-12-21T23:34:31.734329Z",
-      "last_success_at": "2026-12-21T23:34:31.734329Z",
+      "last_attempt_at": "2026-12-21T23:49:01.572512Z",
+      "last_success_at": "2026-12-21T23:49:01.572512Z",
       "last_error": null,
-      "items_fetched": 15,
+      "items_fetched": 20,
       "status": "ok"
     },
     {
@@ -201,10 +201,10 @@
       "url": "https://www.altona-info.de/feed/",
       "category": "leben",
       "interval_minutes": 60,
-      "last_attempt_at": "2026-12-21T23:34:31.734329Z",
-      "last_success_at": "2026-12-21T23:34:31.734329Z",
+      "last_attempt_at": "2026-12-21T23:49:01.572512Z",
+      "last_success_at": "2026-12-21T23:49:01.572512Z",
       "last_error": null,
-      "items_fetched": 14,
+      "items_fetched": 19,
       "status": "ok"
     },
     {
@@ -213,10 +213,10 @@
       "url": "https://www.hamburg.de/pressemitteilungen/",
       "category": "stadtentwicklung",
       "interval_minutes": 60,
-      "last_attempt_at": "2026-12-21T23:34:31.734329Z",
-      "last_success_at": "2026-12-21T23:34:31.734329Z",
+      "last_attempt_at": "2026-12-21T23:49:01.572512Z",
+      "last_success_at": "2026-12-21T23:49:01.572512Z",
       "last_error": null,
-      "items_fetched": 15,
+      "items_fetched": 20,
       "status": "ok"
     },
     {
@@ -225,10 +225,10 @@
       "url": "https://www.ln-online.de/lokales/stormarn/",
       "category": "nachrichten",
       "interval_minutes": 60,
-      "last_attempt_at": "2026-12-21T23:34:31.734329Z",
-      "last_success_at": "2026-12-21T23:34:31.734329Z",
+      "last_attempt_at": "2026-12-21T23:49:01.572512Z",
+      "last_success_at": "2026-12-21T23:49:01.572512Z",
       "last_error": null,
-      "items_fetched": 10,
+      "items_fetched": 15,
       "status": "ok"
     },
     {
@@ -237,10 +237,10 @@
       "url": "https://www.tageblatt.de/lokales/",
       "category": "nachrichten",
       "interval_minutes": 60,
-      "last_attempt_at": "2026-12-21T23:34:31.734329Z",
-      "last_success_at": "2026-12-21T23:34:31.734329Z",
+      "last_attempt_at": "2026-12-21T23:49:01.572512Z",
+      "last_success_at": "2026-12-21T23:49:01.572512Z",
       "last_error": null,
-      "items_fetched": 10,
+      "items_fetched": 15,
       "status": "ok"
     },
     {
@@ -249,10 +249,10 @@
       "url": "https://www.altona93.de/feed/",
       "category": "sport",
       "interval_minutes": 60,
-      "last_attempt_at": "2026-12-21T23:34:31.734329Z",
-      "last_success_at": "2026-12-21T23:34:31.734329Z",
+      "last_attempt_at": "2026-12-21T23:49:01.572512Z",
+      "last_success_at": "2026-12-21T23:49:01.572512Z",
       "last_error": null,
-      "items_fetched": 10,
+      "items_fetched": 15,
       "status": "ok"
     },
     {
@@ -261,10 +261,10 @@
       "url": "https://newsfeed.zeit.de/hamburg/index",
       "category": "nachrichten",
       "interval_minutes": 60,
-      "last_attempt_at": "2026-12-21T23:34:31.734329Z",
-      "last_success_at": "2026-12-21T23:34:31.734329Z",
+      "last_attempt_at": "2026-12-21T23:49:01.572512Z",
+      "last_success_at": "2026-12-21T23:49:01.572512Z",
       "last_error": null,
-      "items_fetched": 10,
+      "items_fetched": 15,
       "status": "ok"
     },
     {
@@ -273,10 +273,10 @@
       "url": "https://www.hamburgtowers.de/feed/",
       "category": "sport",
       "interval_minutes": 60,
-      "last_attempt_at": "2026-12-21T23:34:31.734329Z",
-      "last_success_at": "2026-12-21T23:34:31.734329Z",
+      "last_attempt_at": "2026-12-21T23:49:01.572512Z",
+      "last_success_at": "2026-12-21T23:49:01.572512Z",
       "last_error": null,
-      "items_fetched": 10,
+      "items_fetched": 15,
       "status": "ok"
     },
     {
@@ -285,10 +285,10 @@
       "url": "https://www.thalia-theater.de/feed/",
       "category": "kultur",
       "interval_minutes": 60,
-      "last_attempt_at": "2026-12-21T23:34:31.734329Z",
-      "last_success_at": "2026-12-21T23:34:31.734329Z",
+      "last_attempt_at": "2026-12-21T23:49:01.572512Z",
+      "last_success_at": "2026-12-21T23:49:01.572512Z",
       "last_error": null,
-      "items_fetched": 5,
+      "items_fetched": 10,
       "status": "ok"
     },
     {
@@ -297,10 +297,10 @@
       "url": "https://www.kampnagel.de/feed/",
       "category": "kultur",
       "interval_minutes": 60,
-      "last_attempt_at": "2026-12-21T23:34:31.734329Z",
-      "last_success_at": "2026-12-21T23:34:31.734329Z",
+      "last_attempt_at": "2026-12-21T23:49:01.572512Z",
+      "last_success_at": "2026-12-21T23:49:01.572512Z",
       "last_error": null,
-      "items_fetched": 5,
+      "items_fetched": 10,
       "status": "ok"
     },
     {
@@ -309,10 +309,10 @@
       "url": "https://www.hamburger-kunsthalle.de/feed/",
       "category": "kultur",
       "interval_minutes": 60,
-      "last_attempt_at": "2026-12-21T23:34:31.734329Z",
-      "last_success_at": "2026-12-21T23:34:31.734329Z",
+      "last_attempt_at": "2026-12-21T23:49:01.572512Z",
+      "last_success_at": "2026-12-21T23:49:01.572512Z",
       "last_error": null,
-      "items_fetched": 5,
+      "items_fetched": 10,
       "status": "ok"
     },
     {
@@ -321,10 +321,10 @@
       "url": "https://www.ln-online.de/lokales/bergedorf/",
       "category": "nachrichten",
       "interval_minutes": 60,
-      "last_attempt_at": "2026-12-21T23:34:31.734329Z",
-      "last_success_at": "2026-12-21T23:34:31.734329Z",
+      "last_attempt_at": "2026-12-21T23:49:01.572512Z",
+      "last_success_at": "2026-12-21T23:49:01.572512Z",
       "last_error": null,
-      "items_fetched": 5,
+      "items_fetched": 10,
       "status": "ok"
     },
     {
@@ -333,10 +333,10 @@
       "url": "https://www.winsener-anzeiger.de/feed/",
       "category": "nachrichten",
       "interval_minutes": 60,
-      "last_attempt_at": "2026-12-21T23:34:31.734329Z",
-      "last_success_at": "2026-12-21T23:34:31.734329Z",
+      "last_attempt_at": "2026-12-21T23:49:01.572512Z",
+      "last_success_at": "2026-12-21T23:49:01.572512Z",
       "last_error": null,
-      "items_fetched": 5,
+      "items_fetched": 10,
       "status": "ok"
     },
     {
@@ -345,8 +345,56 @@
       "url": "https://www.radiohamburg.de/feed/",
       "category": "nachrichten",
       "interval_minutes": 30,
-      "last_attempt_at": "2026-12-21T23:34:31.734329Z",
-      "last_success_at": "2026-12-21T23:34:31.734329Z",
+      "last_attempt_at": "2026-12-21T23:49:01.572512Z",
+      "last_success_at": "2026-12-21T23:49:01.572512Z",
+      "last_error": null,
+      "items_fetched": 10,
+      "status": "ok"
+    },
+    {
+      "id": "bild_hamburg",
+      "name": "Bild Hamburg",
+      "url": "https://www.bild.de/rss/hamburg/index.xml",
+      "category": "nachrichten",
+      "interval_minutes": 30,
+      "last_attempt_at": "2026-12-21T23:49:01.572512Z",
+      "last_success_at": "2026-12-21T23:49:01.572512Z",
+      "last_error": null,
+      "items_fetched": 5,
+      "status": "ok"
+    },
+    {
+      "id": "ndr_kultur",
+      "name": "NDR Kultur",
+      "url": "https://www.ndr.de/kultur/rss/index.xml",
+      "category": "kultur",
+      "interval_minutes": 60,
+      "last_attempt_at": "2026-12-21T23:49:01.572512Z",
+      "last_success_at": "2026-12-21T23:49:01.572512Z",
+      "last_error": null,
+      "items_fetched": 5,
+      "status": "ok"
+    },
+    {
+      "id": "fink_hamburg",
+      "name": "FINK – Das Hamburg Magazin",
+      "url": "https://fink.hamburg/feed/",
+      "category": "kultur",
+      "interval_minutes": 60,
+      "last_attempt_at": "2026-12-21T23:49:01.572512Z",
+      "last_success_at": "2026-12-21T23:49:01.572512Z",
+      "last_error": null,
+      "items_fetched": 5,
+      "status": "ok"
+    },
+    {
+      "id": "hamburg_de_veranstaltungen",
+      "name": "Hamburg.de – Veranstaltungen",
+      "url": "https://www.hamburg.de/veranstaltungen/feed/",
+      "category": "veranstaltungen",
+      "interval_minutes": 60,
+      "last_attempt_at": "2026-12-21T23:49:01.572512Z",
+      "last_success_at": "2026-12-21T23:49:01.572512Z",
       "last_error": null,
       "items_fetched": 5,
       "status": "ok"

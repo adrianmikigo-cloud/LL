@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+<title>Hamburg.de – Veranstaltungen</title><link>https://www.hamburg.de/</link><description>Hamburg.de – Veranstaltungen – Kandidat (Phase 0)</description>
+<item>
+<title>Weihnachtsmarkt in Barmbek mit Eisbahn</title>
+<link>https://www.hamburg.de/news/b4-hamburg_de_veranstaltungen-1</link>
+<guid>hamburg_de_veranstaltungen-b4-1</guid>
+<pubDate>Mon, 15 Dec 2026 08:15:00 GMT</pubDate>
+<description>Der Weihnachtsmarkt in Barmbek öffnet mit Eisbahn, Glühwein und Kunsthandwerk. Täglich ab 11 Uhr.</description>
+<author>Redaktion (Demo)</author>
+<category>Barmbek</category><category>Batch4</category>
+<enclosure url="https://www.hamburg.de/img/b4-hamburg_de_veranstaltungen-1.jpg" type="image/jpeg" length="0"/>
+</item>
+<item>
+<title>Familiennachmittag in Hamm</title>
+<link>https://www.hamburg.de/news/b4-hamburg_de_veranstaltungen-2</link>
+<guid>hamburg_de_veranstaltungen-b4-2</guid>
+<pubDate>Tue, 16 Dec 2026 11:40:00 GMT</pubDate>
+<description>In Hamm gibt es einen Familiennachmittag mit Bastelaktionen und Kinderprogramm.</description>
+<category>Hamm</category><category>Batch4</category>
+</item>
+<item>
+<title>Flohmarkt in Pinneberg: Stände noch verfügbar</title>
+<link>https://www.hamburg.de/news/b4-hamburg_de_veranstaltungen-3</link>
+<guid>hamburg_de_veranstaltungen-b4-3</guid>
+<pubDate>Wed, 17 Dec 2026 09:05:00 GMT</pubDate>
+<description>Für den Flohmarkt in Pinneberg sind noch Stände frei. Verkäuferinnen und Verkäufer können sich anmelden.</description>
+<author>Redaktion (Demo)</author>
+<category>Pinneberg</category><category>Batch4</category>
+</item>
+<item>
+<title>Laternenumzug in Wandsbek am Wochenende</title>
+<link>https://www.hamburg.de/news/b4-hamburg_de_veranstaltungen-4</link>
+<guid>hamburg_de_veranstaltungen-b4-4</guid>
+<pubDate>Thu, 18 Dec 2026 16:20:00 GMT</pubDate>
+<description>In Wandsbek startet der Laternenumzug am Wochenende. Start ist am Marktplatz, Ende an der Schule.</description>
+<category>Wandsbek</category><category>Batch4</category>
+</item>
+<item>
+<title>Winterfest in Langenhorn: Programm veröffentlicht</title>
+<link>https://www.hamburg.de/news/b4-hamburg_de_veranstaltungen-5</link>
+<guid>hamburg_de_veranstaltungen-b4-5</guid>
+<pubDate>Sun, 08 Nov 2026 10:00:00 GMT</pubDate>
+<description>Das Winterfest in Langenhorn hat sein Programm veröffentlicht: Musik, Markt und Mitmachstationen.</description>
+<author>Redaktion (Demo)</author>
+<category>Langenhorn</category><category>Batch4</category>
+</item>
+</channel></rss>

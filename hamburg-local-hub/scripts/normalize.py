@@ -103,7 +103,52 @@ def _extract_image_url(entry: dict) -> str | None:
     for enc in entry.get("enclosures") or []:
         if str(enc.get("type", "")).startswith("image/") and enc.get("href"):
             return enc["href"]
+    for thumb in entry.get("media_thumbnail") or []:
+        if thumb.get("url"):
+            return thumb["url"]
     return None
+
+
+def _extract_author(entry: dict) -> str | None:
+    """Autor/Creator aus dem Feed (RSS <author>/<dc:creator>, Atom <author>) – falls vorhanden."""
+    author = (entry.get("author") or "").strip()
+    if author:
+        return author[:200]
+    detail = entry.get("author_detail") or {}
+    if isinstance(detail, dict):
+        name = (detail.get("name") or detail.get("email") or "").strip()
+        if name:
+            return name[:200]
+    return None
+
+
+def _extract_tags(entry: dict) -> list[str]:
+    """Kategorien/Schlagworte des Eintrags aus dem Kanal (<category> / Atom <category>)."""
+    tags: list[str] = []
+    for tag in entry.get("tags") or []:
+        if isinstance(tag, dict):
+            term = (tag.get("term") or tag.get("label") or "").strip()
+        else:
+            term = str(tag).strip()
+        if term and term not in tags:
+            tags.append(term[:80])
+    return tags[:10]
+
+
+def _extract_guid(entry: dict) -> str | None:
+    """GUID/id des Eintrags aus dem Feed, wie ihn die Quelle vergibt."""
+    for key in ("id", "guid"):
+        val = entry.get(key)
+        if val:
+            return str(val)[:500]
+    return None
+
+
+def _extract_updated_at(entry: dict) -> str | None:
+    iso = _struct_time_to_iso(entry.get("updated_parsed"))
+    if iso:
+        return iso
+    return _parse_date_string(entry.get("updated"))
 
 
 def assign_category(default_category: str, title: str, description: str | None,
@@ -180,11 +225,15 @@ def normalize_entry(entry: dict, source: dict, *, fetched_at: datetime,
         "lat": lat,
         "lng": lng,
         "published_at": published_at,
+        "updated_at": _extract_updated_at(entry),
         "event_start": event_start,
         "event_end": event_end,
         "address": None,
         "price": None,
         "image_url": _extract_image_url(entry),
+        "author": _extract_author(entry),
+        "guid": _extract_guid(entry),
+        "tags": _extract_tags(entry),
         "language": source.get("language", "de"),
         "source_id": source["id"],
         "source_name": source.get("name", source["id"]),

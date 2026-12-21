@@ -14,12 +14,14 @@ const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
   data-location={item.location ?? '__unknown__'}
   data-category={item.category}
   data-source={item.source_id}
+  data-archived={item.archived ? 'true' : 'false'}
 >
   <div class="card-top">
     <a class="badge badge-cat" href={`${base}/${item.category}`}>
       {cat?.icon ?? '•'} {cat?.label_de ?? item.category}
     </a>
     <span class={`badge badge-status-${item.status}`}>{STATUS_LABELS[item.status] ?? item.status}</span>
+    {item.archived && <span class="badge badge-archived">🗄️ Archiv</span>}
   </div>
   <h3 class="card-title">
     <a href={`${base}/eintrag/${item.id}`}>{item.title}</a>

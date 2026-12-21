@@ -6,4 +6,48 @@
 <item><title>Lesung im Nachtasyl des Thalia Theaters in Altona</title><link>https://www.thalia-theater.de/lesung-nachtasyl</link><guid>thalia_theater-b3-3</guid><pubDate>19 Dec 2026 19:00:00 GMT</pubDate><description>Lesung im Nachtasyl des Thalia Theaters in Altona.</description></item>
 <item><title>Schauspieler-Gespräch im Thalia Theater in Hamburg-Mitte</title><link>https://www.thalia-theater.de/gespraech-thalia</link><guid>thalia_theater-b3-4</guid><pubDate>18 Dec 2026 15:00:00 GMT</pubDate><description>Schauspieler-Gespräch im Thalia Theater in Hamburg-Mitte.</description></item>
 <item><title>Weihnachtsgastspiel im Thalia Theater in Hamburg-Mitte</title><link>https://www.thalia-theater.de/weihnachtsgastspiel-thalia</link><guid>thalia_theater-b3-5</guid><pubDate>17 Dec 2026 18:00:00 GMT</pubDate><description>Weihnachtsgastspiel im Thalia Theater in Hamburg-Mitte.</description></item>
+<item>
+<title>Premiere in Winterhude: Neues Stück begeistert Publikum</title>
+<link>https://www.thalia-theater.de/news/b4-thalia_theater-1</link>
+<guid>thalia_theater-b4-1</guid>
+<pubDate>Mon, 15 Dec 2026 08:15:00 GMT</pubDate>
+<description>In Winterhude feierte ein neues Stück Premiere. Das Publikum applaudierte lange, Kritiken erscheinen morgen.</description>
+<author>Redaktion (Demo)</author>
+<category>Winterhude</category><category>Batch4</category>
+<enclosure url="https://www.thalia-theater.de/img/b4-thalia_theater-1.jpg" type="image/jpeg" length="0"/>
+</item>
+<item>
+<title>Konzertabend in Veddel: Junge Talente auf der Bühne</title>
+<link>https://www.thalia-theater.de/news/b4-thalia_theater-2</link>
+<guid>thalia_theater-b4-2</guid>
+<pubDate>Tue, 16 Dec 2026 11:40:00 GMT</pubDate>
+<description>In Veddel spielen junge Talente ein Konzert mit Werken von Klassik bis Moderne.</description>
+<category>Veddel</category><category>Batch4</category>
+</item>
+<item>
+<title>Ausstellung in Stade wird bis Februar verlängert</title>
+<link>https://www.thalia-theater.de/news/b4-thalia_theater-3</link>
+<guid>thalia_theater-b4-3</guid>
+<pubDate>Wed, 17 Dec 2026 09:05:00 GMT</pubDate>
+<description>Die Ausstellung in Stade wird wegen großer Nachfrage bis Februar verlängert. Eintritt frei mittwochs.</description>
+<author>Redaktion (Demo)</author>
+<category>Stade</category><category>Batch4</category>
+</item>
+<item>
+<title>Lesung in Bergedorf: Autorin stellt neuen Roman vor</title>
+<link>https://www.thalia-theater.de/news/b4-thalia_theater-4</link>
+<guid>thalia_theater-b4-4</guid>
+<pubDate>Thu, 18 Dec 2026 16:20:00 GMT</pubDate>
+<description>In Bergedorf liest eine Hamburger Autorin aus ihrem neuen Roman. Im Anschluss signiert sie Bücher.</description>
+<category>Bergedorf</category><category>Batch4</category>
+</item>
+<item>
+<title>Open-Air-Kino in Rahlstedt: Saisonabschluss mit Klassiker</title>
+<link>https://www.thalia-theater.de/news/b4-thalia_theater-5</link>
+<guid>thalia_theater-b4-5</guid>
+<pubDate>Sun, 08 Nov 2026 10:00:00 GMT</pubDate>
+<description>Das Open-Air-Kino in Rahlstedt schließt die Saison mit einem Filmklassiker unter freiem Himmel.</description>
+<author>Redaktion (Demo)</author>
+<category>Rahlstedt</category><category>Batch4</category>
+</item>
 </channel></rss>

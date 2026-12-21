@@ -26,7 +26,7 @@ const linkedSources = sources.filter((s) => s.default_category === category.slug
     <header class="page-head">
       <h1>{category.icon} {category.label_de}</h1>
       <p>{category.description_de}</p>
-      <p style="margin-top:8px">{catItems.length} aktuelle Einträge{category.label_pl ? ` · PL: ${category.label_pl}` : ''}</p>
+      <p style="margin-top:8px">{catItems.length} Einträge gesamt ({catItems.filter((i) => !i.archived).length} aktuell, {catItems.filter((i) => i.archived).length} im Archiv){category.label_pl ? ` · PL: ${category.label_pl}` : ''}</p>
     </header>
 
     {catItems.length > 0 && (
@@ -46,6 +46,13 @@ const linkedSources = sources.filter((s) => s.default_category === category.slug
             <select id="filter-source">
               <option value="">Alle Quellen</option>
               {catSources.map((s) => <option value={s.id}>{s.name}</option>)}
+            </select>
+          </label>
+          <label>Zeitraum
+            <select id="filter-period">
+              <option value="">Alle (auch Archiv)</option>
+              <option value="current">Nur aktuelle</option>
+              <option value="archived">Nur Archiv</option>
             </select>
           </label>
         </div>
@@ -82,6 +89,7 @@ const linkedSources = sources.filter((s) => s.default_category === category.slug
       var text = document.getElementById('filter-text');
       var loc = document.getElementById('filter-location');
       var src = document.getElementById('filter-source');
+      var period = document.getElementById('filter-period');
       var grid = document.getElementById('cards-grid');
       var empty = document.getElementById('filter-empty');
       if (!grid) return;
@@ -89,19 +97,23 @@ const linkedSources = sources.filter((s) => s.default_category === category.slug
         var q = (text && text.value || '').toLowerCase();
         var l = (loc && loc.value || '').toLowerCase();
         var s = (src && src.value || '');
+        var p = (period && period.value || '');
         var visible = 0;
         grid.querySelectorAll('.card').forEach(function (card) {
           var okText = !q || (card.getAttribute('data-title') || '').includes(q);
           var okLoc = !l || (card.getAttribute('data-location') || '').toLowerCase() === l;
           var okSrc = !s || (card.getAttribute('data-source') || '') === s;
-          card.style.display = okText && okLoc && okSrc ? '' : 'none';
-          if (okText && okLoc && okSrc) visible++;
+          var isArch = (card.getAttribute('data-archived') || '') === 'true';
+          var okPeriod = !p || (p === 'archived' ? isArch : !isArch);
+          card.style.display = okText && okLoc && okSrc && okPeriod ? '' : 'none';
+          if (okText && okLoc && okSrc && okPeriod) visible++;
         });
         if (empty) empty.hidden = visible !== 0;
       }
       text && text.addEventListener('input', apply);
       loc && loc.addEventListener('change', apply);
       src && src.addEventListener('change', apply);
+      period && period.addEventListener('change', apply);
     })();
   </script>
 </Base>

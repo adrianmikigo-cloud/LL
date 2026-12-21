@@ -32,7 +32,7 @@ const maxSourceCount = Math.max(1, ...sources.map((s: any) => sourceCount(s.id))
         <a class="btn-primary" href={withBase('kalender')}>📅 Zum Kalender</a>
       </p>
       <div class="stat-tiles">
-        <div class="stat-tile"><strong>{items.length}</strong><span>Aktuelle Einträge</span></div>
+        <div class="stat-tile"><strong>{items.length}</strong><span>Einträge gesamt (inkl. Archiv: {items.filter((i) => i.archived).length})</span></div>
         <div class="stat-tile"><strong>{sourcesOk}/{sourcesTotal}</strong><span>Quellen erreichbar</span></div>
         <div class="stat-tile"><strong>{locationsKnown}</strong><span>Regionen mit Einträgen</span></div>
         <div class="stat-tile"><strong>{formatDate(status?.generated_at ?? null)}</strong><span>Letzte Aktualisierung</span></div>
@@ -123,7 +123,7 @@ const maxSourceCount = Math.max(1, ...sources.map((s: any) => sourceCount(s.id))
         {categories.map((c) => (
           <a class="directory-tile" href={withBase(c.slug)}>
             <strong>{c.icon} {c.label_de}</strong>
-            <span>{countFor(c.slug)} aktuelle Einträge</span>
+            <span>{countFor(c.slug)} Einträge (inkl. Archiv)</span>
           </a>
         ))}
         <a class="directory-tile" href={withBase('quellen')}>

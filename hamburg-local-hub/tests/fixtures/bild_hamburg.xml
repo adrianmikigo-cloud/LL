@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+<title>Bild Hamburg</title><link>https://www.bild.de/</link><description>Bild Hamburg – Kandidat (Phase 0)</description>
+<item>
+<title>Neue Initiative für Eimsbüttel: Bürgerbeteiligung startet</title>
+<link>https://www.bild.de/news/b4-bild_hamburg-1</link>
+<guid>bild_hamburg-b4-1</guid>
+<pubDate>Mon, 15 Dec 2026 08:15:00 GMT</pubDate>
+<description>In Eimsbüttel startet eine neue Beteiligungsrunde. Anwohnerinnen und Anwohner können sich ab sofort einbringen.</description>
+<author>Redaktion (Demo)</author>
+<category>Eimsbüttel</category><category>Batch4</category>
+<enclosure url="https://www.bild.de/img/b4-bild_hamburg-1.jpg" type="image/jpeg" length="0"/>
+</item>
+<item>
+<title>Stadtteilfest in Winterhude mit großem Programm</title>
+<link>https://www.bild.de/news/b4-bild_hamburg-2</link>
+<guid>bild_hamburg-b4-2</guid>
+<pubDate>Tue, 16 Dec 2026 11:40:00 GMT</pubDate>
+<description>Das Stadtteilfest in Winterhude lockt mit Musik, Essen und Mitmach-Aktionen für Familien.</description>
+<category>Winterhude</category><category>Batch4</category>
+</item>
+<item>
+<title>Veddel: Neue Bücherzelle und Nachbarschaftsprojekt</title>
+<link>https://www.bild.de/news/b4-bild_hamburg-3</link>
+<guid>bild_hamburg-b4-3</guid>
+<pubDate>Wed, 17 Dec 2026 09:05:00 GMT</pubDate>
+<description>In Veddel gibt es ab sofort eine neue Bücherzelle – ein Projekt von Anwohnerinnen und Anwohnern.</description>
+<author>Redaktion (Demo)</author>
+<category>Veddel</category><category>Batch4</category>
+</item>
+<item>
+<title>Wetter in Stade: Frischer Wind und Schmuddelwetter</title>
+<link>https://www.bild.de/news/b4-bild_hamburg-4</link>
+<guid>bild_hamburg-b4-4</guid>
+<pubDate>Thu, 18 Dec 2026 16:20:00 GMT</pubDate>
+<description>In Stade bleibt es wechselhaft. Der Wetterdienst meldet Schauer und später klarere Abschnitte.</description>
+<category>Stade</category><category>Batch4</category>
+</item>
+<item>
+<title>Kleine Meldung aus Bergedorf: Baumschnitt und Winterdienst</title>
+<link>https://www.bild.de/news/b4-bild_hamburg-5</link>
+<guid>bild_hamburg-b4-5</guid>
+<pubDate>Sun, 08 Nov 2026 10:00:00 GMT</pubDate>
+<description>In Bergedorf wurden letzte Baumschnitte abgeschlossen, der Winterdienst ist für die kommenden Nächte bereit.</description>
+<author>Redaktion (Demo)</author>
+<category>Bergedorf</category><category>Batch4</category>
+</item>
+</channel></rss>

@@ -26,8 +26,8 @@ const sourcesWithItems = sources.filter((s: any) => sourceCount(s.id) > 0).lengt
       <div class="stat-tile"><strong>{sources.length}</strong><span>Quellen konfiguriert</span></div>
       <div class="stat-tile"><strong>{enabledCount}</strong><span>davon aktiv abgerufen</span></div>
       <div class="stat-tile"><strong>{sourcesWithItems}</strong><span>Quellen mit Einträgen</span></div>
-      <div class="stat-tile"><strong>{items.length}</strong><span>Einträge aktuell im Portal</span></div>
-      <div class="stat-tile"><strong>{archivedItems.length}</strong><span>ältere Einträge im <a href={`${base}/archiv`}>Archiv</a></span></div>
+      <div class="stat-tile"><strong>{items.length}</strong><span>Einträge im Portal gesamt (Verlauf)</span></div>
+      <div class="stat-tile"><strong>{archivedItems.length}</strong><span>davon älter &amp; im <a href={`${base}/archiv`}>Archiv</a> (bleiben sichtbar)</span></div>
     </div>
 
     <div class="page-body">

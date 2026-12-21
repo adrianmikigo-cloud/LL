@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { categories, isDemo, lastUpdated, formatDateTime } from '../lib/data';
+import { categories, categoriesBySlug, sources, sourceCount, isDemo, lastUpdated, formatDateTime } from '../lib/data';
 
 interface Props {
   title?: string;
@@ -54,6 +54,26 @@ const themes = [
           <a href={withBase('ueber')}>Über uns</a>
         </nav>
         <div class="appearance" aria-label="Darstellungseinstellungen">
+          <label>📰 Quelle
+            <select id="hlh-source-select" aria-label="Quelle auswählen – öffnet alle Einträge dieser Zeitung">
+              <option value="">Quelle wählen …</option>
+              {categories.map((c) => {
+                const group = sources
+                  .filter((s: any) => s.default_category === c.slug)
+                  .sort((a: any, b: any) => sourceCount(b.id) - sourceCount(a.id));
+                return group.length ? (
+                  <optgroup label={`${c.icon ?? ''} ${c.label_de}`}>
+                    {group.map((s: any) => (
+                      <option value={withBase(`quelle/${s.id}`)}>
+                        {s.name} ({sourceCount(s.id)})
+                      </option>
+                    ))}
+                  </optgroup>
+                ) : null;
+              })}
+              <option value={withBase('quellen')}>🔎 Alle Quellen &amp; Status …</option>
+            </select>
+          </label>
           <label>Layout
             <select id="hlh-layout-select" aria-label="Layout wählen">
               {layouts.map(([v, l]) => <option value={v}>{l}</option>)}
@@ -106,6 +126,10 @@ const themes = [
         themeSel && themeSel.addEventListener('change', function () {
           document.documentElement.dataset.theme = themeSel.value;
           try { localStorage.setItem('hlh-theme', themeSel.value); } catch (e) {}
+        });
+        var sourceSel = document.getElementById('hlh-source-select');
+        sourceSel && sourceSel.addEventListener('change', function () {
+          if (sourceSel.value) window.location.href = sourceSel.value;
         });
       })();
     </script>
