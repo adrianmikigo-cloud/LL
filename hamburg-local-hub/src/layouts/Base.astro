@@ -1,0 +1,111 @@
+---
+import '../styles/global.css';
+import { categories, isDemo, lastUpdated, formatDateTime } from '../lib/data';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+const { title = 'Hamburg Local Hub', description = 'Lokale Informationen für Hamburg und die Region – automatisch aus öffentlichen Quellen gesammelt.' } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const withBase = (p: string) => `${base}/${p.replace(/^\/+/, '')}`;
+
+const layouts = [
+  ['newsroom', 'Newsroom'], ['dashboard', 'Dashboard'], ['magazine', 'Magazine'],
+  ['community', 'Community'], ['mapfirst', 'Map First'], ['timeline', 'Timeline'],
+  ['directory', 'Directory'], ['compact', 'Compact Feed'],
+] as const;
+const themes = [
+  ['hamburg-classic', 'Hamburg Classic'], ['nordic-light', 'Nordic Light'],
+  ['harbor-dark', 'Harbor Dark'], ['elbe-blue', 'Elbe Blue'],
+  ['urban-graphite', 'Urban Graphite'], ['forest-green', 'Forest Green'],
+  ['warm-editorial', 'Warm Editorial'], ['high-contrast', 'High Contrast'],
+] as const;
+---
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+    <title>{title} – Hamburg Local Hub</title>
+    <script is:inline>
+      try {
+        document.documentElement.dataset.theme = localStorage.getItem('hlh-theme') || 'hamburg-classic';
+        document.documentElement.dataset.layout = localStorage.getItem('hlh-layout') || 'newsroom';
+      } catch (e) {
+        document.documentElement.dataset.theme = 'hamburg-classic';
+        document.documentElement.dataset.layout = 'newsroom';
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Zum Inhalt springen</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="logo" href={withBase('')}>⚓ Hamburg Local Hub
+          <small>Ein Portal für Hamburg und die Region</small>
+        </a>
+        <nav class="main-nav" aria-label="Bereiche">
+          {categories.map((c) => <a href={withBase(c.slug)}>{c.label_de}</a>)}
+          <a href={withBase('quellen')}>Quellen</a>
+          <a href={withBase('ueber')}>Über uns</a>
+        </nav>
+        <div class="appearance" aria-label="Darstellungseinstellungen">
+          <label>Layout
+            <select id="hlh-layout-select" aria-label="Layout wählen">
+              {layouts.map(([v, l]) => <option value={v}>{l}</option>)}
+            </select>
+          </label>
+          <label>Motiv
+            <select id="hlh-theme-select" aria-label="Farbmotiv wählen">
+              {themes.map(([v, l]) => <option value={v}>{l}</option>)}
+            </select>
+          </label>
+        </div>
+      </div>
+    </header>
+
+    {isDemo && (
+      <div class="demo-banner" role="note">
+        ⚠️ Demo-Daten: Noch keine Live-Feeds verbunden – Inhalte stammen aus lokalen Testdateien.
+        Live-Abruf startet mit GitHub Actions nach dem Merge.
+      </div>
+    )}
+
+    <main id="main"><slot /></main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div><strong>Hamburg Local Hub</strong> – automatisiert gesammelte lokale Informationen aus öffentlichen RSS-Quellen.</div>
+        <div>
+          Keine amtliche Seite. Alle Angaben ohne Gewähr, Inhalte stammen von den verlinkten Quellen.
+          <strong>Im Notfall: Polizei 110, Feuerwehr/Rettungsdienst 112.</strong>
+        </div>
+        <div>
+          Zuletzt aktualisiert: {lastUpdated ? formatDateTime(lastUpdated) : 'noch keine Aktualisierung'} ·
+          <a href={withBase('quellen')}>Quellen &amp; Status</a> ·
+          <a href={withBase('ueber')}>Transparenz</a>
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline>
+      (function () {
+        var layoutSel = document.getElementById('hlh-layout-select');
+        var themeSel = document.getElementById('hlh-theme-select');
+        if (layoutSel) layoutSel.value = document.documentElement.dataset.layout || 'newsroom';
+        if (themeSel) themeSel.value = document.documentElement.dataset.theme || 'hamburg-classic';
+        layoutSel && layoutSel.addEventListener('change', function () {
+          document.documentElement.dataset.layout = layoutSel.value;
+          try { localStorage.setItem('hlh-layout', layoutSel.value); } catch (e) {}
+        });
+        themeSel && themeSel.addEventListener('change', function () {
+          document.documentElement.dataset.theme = themeSel.value;
+          try { localStorage.setItem('hlh-theme', themeSel.value); } catch (e) {}
+        });
+      })();
+    </script>
+  </body>
+</html>

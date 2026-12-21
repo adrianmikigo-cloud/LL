@@ -1,0 +1,16 @@
+{
+  "checker_cron": "*/15 * * * *",
+  "note": "Ein einziger GitHub-Actions-Lauf alle 15 Minuten (cron in .github/workflows/hamburg-collect.yml). Bei jedem Lauf werden NUR Quellen abgerufen, deren interval_minutes (siehe sources.json) seit dem letzten erfolgreichen Abruf vergangen sind. GitHub kann Schedule-Läufe verzögern – keine exakte Minute garantiert.",
+  "source_intervals_minutes": {
+    "presseportal_polizei_hamburg": 15,
+    "ndr_hamburg": 30,
+    "abendblatt_hamburg": 30,
+    "mopo_hamburg": 30,
+    "hamburg1": 30,
+    "kultur_hamburg_veranstaltungen": 60,
+    "kultur_hamburg_kurse": 60,
+    "eimsbuetteler_nachrichten": 60,
+    "elbe_wochenblatt": 60,
+    "hinz_und_kunzt": 60
+  }
+}

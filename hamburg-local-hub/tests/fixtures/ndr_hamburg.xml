@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+<title>NDR Hamburg</title><link>https://www.ndr.de/nachrichten/hamburg/</link><description>Nachrichten aus Hamburg</description>
+<item>
+<title>Neue Fahrradstraße in Eimsbüttel eröffnet</title>
+<link>https://www.ndr.de/nachrichten/hamburg/fahrradstrasse-eimsbuettel-100.html?utm_source=test</link>
+<guid>ndr-fixture-1</guid>
+<pubDate>21 Dec 2026 09:30:00 GMT</pubDate>
+<description>Die neue Fahrradstraße in Eimsbüttel ist ab sofort für den Radverkehr freigegeben. Anwohnerinnen und Anwohner begrüßen die Maßnahme.</description>
+</item>
+<item>
+<title>Hamburgs Haushalt 2027: Debatte in der Bürgerschaft</title>
+<link>https://www.ndr.de/nachrichten/hamburg/haushalt-2027-100.html</link>
+<guid>ndr-fixture-2</guid>
+<pubDate>20 Dec 2026 17:00:00 GMT</pubDate>
+<description>Die Bürgerschaft hat über den Haushaltsentwurf beraten. Die Debatte drehte sich vor allem um Investitionen und Sozialausgaben.</description>
+</item>
+<item>
+<title>Baustelle auf der A7: Sperrung am Wochenende</title>
+<link>https://www.ndr.de/nachrichten/hamburg/a7-sperrung-100.html</link>
+<guid>ndr-fixture-3</guid>
+<pubDate>19 Dec 2026 08:00:00 GMT</pubDate>
+<description>Die Autobahnpolizei empfiehlt, den Bereich am Wochenende weiträumig zu umfahren.</description>
+</item>
+</channel></rss>

@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import { sources, statusBySourceId, status, formatDateTime, categoryLabel } from '../lib/data';
+
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const generatedAt = status?.generated_at ?? null;
+const mode = status?.mode ?? null;
+---
+<Base title="Quellen & Status" description="Alle verwendeten Quellen und ihr Abrufstatus – transparent und nachprüfbar.">
+  <div class="container">
+    <header class="page-head">
+      <h1>🔎 Quellen &amp; Status</h1>
+      <p>
+        Jede Information auf diesem Portal stammt aus einer der unten gelisteten öffentlichen Quellen
+        und wird mit Link zum Original angezeigt. Fällt eine Quelle aus, bleibt das Portal lauffähig –
+        hier sieht man den Fehler, statt ihn zu verstecken.
+      </p>
+      {generatedAt && (
+        <p style="margin-top:8px">Letzter Abruf-Lauf: {formatDateTime(generatedAt)}{mode === 'fixtures' ? ' · Modus: lokale Testdaten (Demo)' : ''}</p>
+      )}
+    </header>
+
+    <div class="page-body">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Quelle</th><th>Bereich</th><th>Intervall</th><th>Status</th><th>Letzter Erfolg</th><th>Neueste Einträge (Lauf)</th></tr>
+          </thead>
+          <tbody>
+            {sources.map((s: any) => {
+              const st = statusBySourceId.get(s.id);
+              const state = st?.status ?? (s.enabled ? 'not_fetched_yet' : 'disabled');
+              const label =
+                state === 'ok' ? 'Erreichbar' :
+                state === 'error' ? 'Fehler' :
+                state === 'disabled' ? 'Deaktiviert' :
+                state === 'skipped_not_due' ? 'Wartet (Intervall)' : 'Noch nicht abgerufen';
+              const cls = state === 'ok' ? 'src-ok' : state === 'error' ? 'src-error' : 'src-muted';
+              return (
+                <tr>
+                  <td>
+                    <a href={s.url} target="_blank" rel="noopener noreferrer">{s.name}</a>
+                    <br /><span class="src-muted" style="font-size:.8rem">{s.url}</span>
+                    {s.notes && <><br /><span class="src-muted" style="font-size:.8rem">{s.notes}</span></>}
+                  </td>
+                  <td>{categoryLabel(s.default_category)}</td>
+                  <td>alle {s.interval_minutes} Min.</td>
+                  <td>
+                    <span class={cls}>{label}</span>
+                    {st?.last_error && <><br /><span class="src-error" style="font-size:.8rem">{st.last_error}</span></>}
+                  </td>
+                  <td>{st?.last_success_at ? formatDateTime(st.last_success_at) : '—'}</td>
+                  <td>{st?.items_fetched ?? '—'}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <p style="color:var(--muted); margin-top:14px">
+        Hinweis: GitHub Actions kann geplante Läufe verzögern; die angegebenen Intervalle sind Zielwerte,
+        keine Garantie auf die Minute. <a href={`${base}/ueber`}>Mehr zur Funktionsweise →</a>
+      </p>
+    </div>
+  </div>
+</Base>

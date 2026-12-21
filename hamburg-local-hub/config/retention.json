@@ -1,0 +1,15 @@
+{
+  "retention_days_by_category": {
+    "nachrichten": 14,
+    "veranstaltungen": 60,
+    "polizei": 3,
+    "verkehr": 3,
+    "kultur": 60,
+    "sport": 30,
+    "leben": 30,
+    "stadtentwicklung": 90
+  },
+  "default_days": 14,
+  "max_total_items": 600,
+  "note": "expires_at wird beim Abruf gesetzt (fetched_at + retention_days), bei Events mit bekanntem event_end gilt der spätere/meistens event_end-basierte Termin. Abgelaufene Einträge werden bei jedem Build entfernt."
+}

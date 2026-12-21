@@ -1,0 +1,126 @@
+{
+  "generated_at": "2026-12-21T23:03:13.038207Z",
+  "mode": "fixtures",
+  "sources": [
+    {
+      "id": "ndr_hamburg",
+      "name": "NDR Hamburg",
+      "url": "https://www.ndr.de/nachrichten/hamburg/index~rss2.xml",
+      "category": "nachrichten",
+      "interval_minutes": 30,
+      "last_attempt_at": "2026-12-21T23:03:13.038207Z",
+      "last_success_at": "2026-12-21T23:03:13.038207Z",
+      "last_error": null,
+      "items_fetched": 3,
+      "status": "ok"
+    },
+    {
+      "id": "abendblatt_hamburg",
+      "name": "Hamburger Abendblatt",
+      "url": "https://www.abendblatt.de/hamburg/rss",
+      "category": "nachrichten",
+      "interval_minutes": 30,
+      "last_attempt_at": "2026-12-21T23:03:13.038207Z",
+      "last_success_at": "2026-12-21T23:03:13.038207Z",
+      "last_error": null,
+      "items_fetched": 1,
+      "status": "ok"
+    },
+    {
+      "id": "kultur_hamburg_veranstaltungen",
+      "name": "Kultur-Hamburg – Veranstaltungen",
+      "url": "https://www.kultur-hamburg.de/rss/veranstaltung/",
+      "category": "veranstaltungen",
+      "interval_minutes": 60,
+      "last_attempt_at": "2026-12-21T23:03:13.038207Z",
+      "last_success_at": "2026-12-21T23:03:13.038207Z",
+      "last_error": null,
+      "items_fetched": 2,
+      "status": "ok"
+    },
+    {
+      "id": "kultur_hamburg_kurse",
+      "name": "Kultur-Hamburg – Kurse",
+      "url": "https://www.kultur-hamburg.de/rss/kurs/",
+      "category": "kultur",
+      "interval_minutes": 60,
+      "last_attempt_at": "2026-12-21T23:03:13.038207Z",
+      "last_success_at": "2026-12-21T23:03:13.038207Z",
+      "last_error": null,
+      "items_fetched": 1,
+      "status": "ok"
+    },
+    {
+      "id": "presseportal_polizei_hamburg",
+      "name": "Polizei Hamburg (Presseportal)",
+      "url": "https://www.presseportal.de/rss/dienststelle_6337.rss2",
+      "category": "polizei",
+      "interval_minutes": 15,
+      "last_attempt_at": "2026-12-21T23:03:13.038207Z",
+      "last_success_at": "2026-12-21T23:03:13.038207Z",
+      "last_error": null,
+      "items_fetched": 2,
+      "status": "ok"
+    },
+    {
+      "id": "mopo_hamburg",
+      "name": "MOPO – Hamburger Morgenpost",
+      "url": "https://www.mopo.de/feed/index.rss",
+      "category": "nachrichten",
+      "interval_minutes": 30,
+      "last_attempt_at": "2026-12-21T23:03:13.038207Z",
+      "last_success_at": "2026-12-21T23:03:13.038207Z",
+      "last_error": null,
+      "items_fetched": 2,
+      "status": "ok"
+    },
+    {
+      "id": "hamburg1",
+      "name": "HAMBURG1",
+      "url": "https://www.hamburg1.de/feed.rss",
+      "category": "nachrichten",
+      "interval_minutes": 30,
+      "last_attempt_at": "2026-12-21T23:03:13.038207Z",
+      "last_success_at": "2026-12-21T23:03:13.038207Z",
+      "last_error": null,
+      "items_fetched": 1,
+      "status": "ok"
+    },
+    {
+      "id": "eimsbuetteler_nachrichten",
+      "name": "Eimsbütteler Nachrichten",
+      "url": "https://www.eimsbuetteler-nachrichten.de/feed/",
+      "category": "nachrichten",
+      "interval_minutes": 60,
+      "last_attempt_at": "2026-12-21T23:03:13.038207Z",
+      "last_success_at": "2026-12-21T23:03:13.038207Z",
+      "last_error": null,
+      "items_fetched": 1,
+      "status": "ok"
+    },
+    {
+      "id": "elbe_wochenblatt",
+      "name": "Elbe Wochenblatt",
+      "url": "https://www.elbe-wochenblatt.de/feed/action/mode/realm/ID/0/",
+      "category": "nachrichten",
+      "interval_minutes": 60,
+      "last_attempt_at": "2026-12-21T23:03:13.038207Z",
+      "last_success_at": null,
+      "last_error": "Feed nicht parsebar: <unknown>:2:0: syntax error",
+      "items_fetched": 0,
+      "status": "error"
+    },
+    {
+      "id": "hinz_und_kunzt",
+      "name": "Hinz & Kunzt",
+      "url": "https://www.hinzundkunzt.de/feed/",
+      "category": "leben",
+      "interval_minutes": 60,
+      "last_attempt_at": "2026-12-21T23:03:13.038207Z",
+      "last_success_at": "2026-12-21T23:03:13.038207Z",
+      "last_error": null,
+      "items_fetched": 1,
+      "status": "ok"
+    }
+  ]
+}

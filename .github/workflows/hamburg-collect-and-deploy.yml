@@ -1,0 +1,112 @@
+name: "Hamburg Local Hub – Collect & Deploy"
+
+# Einzelner Scheduler-Lauf alle 15 Minuten: fetch_rss.py ruft nur die Quellen ab,
+# deren Intervall (config/sources.json) faellig ist. Der Zeitplan laeuft nur auf dem
+# Default-Branch (main). Manuell kann auf jedem Branch getestet werden; das Deploy
+# passiert nur auf main, damit kein Branch die Live-Site ueberschreibt.
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Alle aktivierten Quellen sofort abrufen (Intervalle ignorieren)"
+        type: boolean
+        default: false
+      use_fixtures:
+        description: "Nur lokale Fixture-Feeds nutzen (Demo/Test, kein Live-Abruf)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write          # Daten-Commit (items.json/source-status.json)
+  pages: write
+  id-token: write
+
+concurrency:
+  group: hamburg-collect
+  cancel-in-progress: false
+
+env:
+  # Site des Repos "LL" wird unter /LL/ ausgeliefert. In einem eigenen Repo
+  # "hamburg-local-hub" stattdessen: /hamburg-local-hub/
+  ASTRO_BASE: "/LL/"
+
+jobs:
+  collect-build-deploy:
+    name: Feeds abrufen, bauen, veroeffentlichen
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    defaults:
+      run:
+        working-directory: hamburg-local-hub
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: hamburg-local-hub/requirements.txt
+
+      - name: Install Python dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Fetch feeds (due sources only)
+        run: |
+          if [ "${{ inputs.use_fixtures }}" = "true" ]; then
+            python scripts/fetch_rss.py --use-fixtures --force
+          elif [ "${{ inputs.force }}" = "true" ]; then
+            python scripts/fetch_rss.py --force
+          else
+            python scripts/fetch_rss.py
+          fi
+
+      - name: Rebuild database (prune/dedupe/validate)
+        run: python scripts/build_database.py
+
+      - name: Commit updated data (only if changed)
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/items.json data/source-status.json
+          if git diff --cached --quiet; then
+            echo "Keine Daten-Aenderungen – kein Commit."
+          else
+            git commit -m "data: Feed-Aktualisierung [skip ci]"
+            git push
+          fi
+
+      - name: Nur auf main deployen
+        if: github.ref_name != 'main'
+        run: echo "Deploy uebersprungen (kein main-Branch)."
+
+      - uses: actions/setup-node@v4
+        if: github.ref_name == 'main'
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: hamburg-local-hub/package-lock.json
+
+      - name: Build Astro site
+        if: github.ref_name == 'main'
+        run: |
+          npm ci
+          npm run build
+
+      - uses: actions/configure-pages@v5
+        if: github.ref_name == 'main'
+
+      - uses: actions/upload-pages-artifact@v3
+        if: github.ref_name == 'main'
+        with:
+          path: hamburg-local-hub/dist
+
+      - name: Deploy to GitHub Pages
+        if: github.ref_name == 'main'
+        id: deployment
+        uses: actions/deploy-pages@v4

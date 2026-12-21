@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+<title>MOPO Hamburg</title><link>https://www.mopo.de/</link><description>Hamburger Morgenpost</description>
+<item>
+<title>Neue Fahrradstraße in Eimsbüttel eröffnet</title>
+<link>https://www.mopo.de/hamburg/fahrradstrasse-eimsbuettel/</link>
+<guid>mopo-fixture-1</guid>
+<pubDate>21 Dec 2026 10:05:00 GMT</pubDate>
+<description>Das berichtet auch die MOPO: Die Fahrradstraße ist geöffnet.</description>
+</item>
+<item>
+<title>Stimmungsvoller Weihnachtsmarkt in Bergedorf</title>
+<link>https://www.mopo.de/hamburg/weihnachtsmarkt-bergedorf/</link>
+<guid>mopo-fixture-2</guid>
+<pubDate>20 Dec 2026 15:30:00 GMT</pubDate>
+<description>Zwischen Buden und Lichterketten herrscht in Bergedorf festliche Stimmung.</description>
+</item>
+</channel></rss>

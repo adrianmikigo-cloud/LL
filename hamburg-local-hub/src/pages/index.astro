@@ -1,0 +1,127 @@
+---
+import Base from '../layouts/Base.astro';
+import ItemCard from '../components/ItemCard.astro';
+import MapHamburg from '../components/MapHamburg.astro';
+import { items, categories, byCategory, places, status, formatDate } from '../lib/data';
+
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const withBase = (p: string) => `${base}/${p.replace(/^\/+/, '')}`;
+
+const alerts = byCategory('polizei');
+const news = byCategory('nachrichten');
+const events = byCategory('veranstaltungen');
+const culture = byCategory('kultur');
+const sourcesOk = (status?.sources ?? []).filter((s: any) => s.status === 'ok').length;
+const sourcesTotal = (status?.sources ?? []).length;
+const locationsKnown = new Set(items.map((i) => i.location).filter(Boolean)).size;
+const countFor = (slug: string) => byCategory(slug).length;
+---
+<Base title="Start">
+  <div class="container home-layout">
+
+    <section class="hero sec-hero">
+      <h1>Ein Portal für Hamburg<br />und die Region ⚓</h1>
+      <p class="lead">
+        Nachrichten, Veranstaltungen, Polizei- und Verkehrsmeldungen, Kultur und Nachrichten aus
+        den Stadtteilen – automatisch aus öffentlichen Quellen gesammelt, mit Link zum Original.
+        Was eine Quelle nicht hergibt, zeigen wir ehrlich als „nicht angegeben“.
+      </p>
+      <div class="stat-tiles">
+        <div class="stat-tile"><strong>{items.length}</strong><span>Aktuelle Einträge</span></div>
+        <div class="stat-tile"><strong>{sourcesOk}/{sourcesTotal}</strong><span>Quellen erreichbar</span></div>
+        <div class="stat-tile"><strong>{locationsKnown}</strong><span>Regionen mit Einträgen</span></div>
+        <div class="stat-tile"><strong>{formatDate(status?.generated_at ?? null)}</strong><span>Letzte Aktualisierung</span></div>
+      </div>
+    </section>
+
+    {alerts.length > 0 && (
+      <section class="sec-alerts" aria-labelledby="alerts-h">
+        <div class="section-head">
+          <h2 id="alerts-h">🚨 Polizei &amp; Warnungen</h2>
+          <a href={withBase('polizei')}>Alle Hinweise →</a>
+        </div>
+        <div class="alert-strip">
+          <p style="margin:0 0 10px">
+            Amtliche Meldungen der Polizei. <strong>Kein Notfallkanal</strong> – im Notfall 110 / 112 wählen.
+            Aktualisierung kann verzögert sein.
+          </p>
+          <div class="list-stack">
+            {alerts.slice(0, 3).map((item) => <ItemCard item={item} />)}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <section class="sec-news" aria-labelledby="news-h">
+      <div class="section-head">
+        <h2 id="news-h">📰 Nachrichten</h2>
+        <a href={withBase('nachrichten')}>Alle Nachrichten →</a>
+      </div>
+      {news.length ? (
+        <div class="grid">{news.slice(0, 6).map((item) => <ItemCard item={item} />)}</div>
+      ) : (
+        <div class="empty-state">Noch keine Nachrichten. Sobald die Live-Abrufe laufen, erscheinen hier die aktuellen Meldungen.</div>
+      )}
+    </section>
+
+    <section class="sec-events" aria-labelledby="events-h">
+      <div class="section-head">
+        <h2 id="events-h">🎉 Veranstaltungen &amp; Kultur</h2>
+        <a href={withBase('veranstaltungen')}>Alle Veranstaltungen →</a>
+      </div>
+      {(events.length || culture.length) ? (
+        <div class="grid">
+          {[...events, ...culture].slice(0, 6).map((item) => <ItemCard item={item} />)}
+        </div>
+      ) : (
+        <div class="empty-state">Noch keine Veranstaltungen eingetragen.</div>
+      )}
+    </section>
+
+    <section class="sec-map" aria-labelledby="map-h">
+      <div class="section-head">
+        <h2 id="map-h">🗺️ Auf der Karte</h2>
+      </div>
+      <MapHamburg />
+    </section>
+
+    <section class="sec-latest" aria-labelledby="latest-h">
+      <div class="section-head">
+        <h2 id="latest-h">🕒 Neueste Einträge</h2>
+        <p>Chronologisch absteigend – aus allen Bereichen.</p>
+      </div>
+      {items.length ? (
+        <div class="list-stack">{items.slice(0, 10).map((item) => <ItemCard item={item} />)}</div>
+      ) : (
+        <div class="empty-state">
+          Noch keine Einträge vorhanden. Die Portal-Pipeline ruft die Quellen regelmäßig ab –
+          der Status ist unter <a href={withBase('quellen')}>Quellen</a> einsehbar.
+        </div>
+      )}
+    </section>
+
+    <section class="sec-directory" aria-labelledby="dir-h">
+      <div class="section-head">
+        <h2 id="dir-h">🧭 Bereiche &amp; Orte</h2>
+        <p>Stöbere nach Bereich oder entdecke die abgedeckten Stadtteile und Orte.</p>
+      </div>
+      <div class="directory-grid">
+        {categories.map((c) => (
+          <a class="directory-tile" href={withBase(c.slug)}>
+            <strong>{c.icon} {c.label_de}</strong>
+            <span>{countFor(c.slug)} aktuelle Einträge</span>
+          </a>
+        ))}
+        <a class="directory-tile" href={withBase('quellen')}>
+          <strong>🔎 Quellen &amp; Status</strong>
+          <span>{sourcesOk} von {sourcesTotal} Quellen erreichbar</span>
+        </a>
+      </div>
+      <p style="color:var(--muted); font-size:.9rem; margin-top:14px">
+        Abgedeckte Region: Hamburg (7 Bezirke) sowie Norderstedt, Pinneberg, Stade, Winsen, Ahrensburg u. a.
+        ({places.length} Orte konfiguriert).
+      </p>
+    </section>
+
+  </div>
+</Base>
