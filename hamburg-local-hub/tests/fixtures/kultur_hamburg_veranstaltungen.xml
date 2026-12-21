@@ -77,4 +77,54 @@
 <author>Redaktion (Demo)</author>
 <category>Wilhelmsburg</category><category>Batch4</category>
 </item>
+<item>
+<title>Lichtergang in Winterhude: Laternen und Musik</title>
+<link>https://www.kultur-hamburg.de/news/b5-kultur_hamburg_veranstaltungen-1</link>
+<guid>kultur_hamburg_veranstaltungen-b5-1</guid>
+<pubDate>Wed, 16 Dec 2026 09:20:00 GMT</pubDate>
+<description>In Winterhude führt ein Lichtergang mit Laternen und Musik durch die Straßen. Start am Kirchplatz.</description>
+<author>Redaktion (Demo)</author>
+<category>Winterhude</category><category>Veranstaltungen</category>
+<enclosure url="https://placehold.co/640x400/553c9a/ffffff/png?text=Winterhude" type="image/png" length="0"/>
+</item>
+<item>
+<title>Kreativmarkt in Sasel mit Holzarbeiten und Schmuck</title>
+<link>https://www.kultur-hamburg.de/news/b5-kultur_hamburg_veranstaltungen-2</link>
+<guid>kultur_hamburg_veranstaltungen-b5-2</guid>
+<pubDate>Thu, 17 Dec 2026 13:45:00 GMT</pubDate>
+<description>Auf dem Kreativmarkt in Sasel gibt es Holzarbeiten, Schmuck und Karten von lokalen Makerinnen und Makern.</description>
+<author>Lokalredaktion (Demo)</author>
+<category>Sasel</category><category>Veranstaltungen</category>
+<enclosure url="https://placehold.co/640x400/2c5282/ffffff/png?text=Sasel" type="image/png" length="0"/>
+</item>
+<item>
+<title>Eisstockschießen in Dulsberg mit Teamwertung</title>
+<link>https://www.kultur-hamburg.de/news/b5-kultur_hamburg_veranstaltungen-3</link>
+<guid>kultur_hamburg_veranstaltungen-b5-3</guid>
+<pubDate>Fri, 18 Dec 2026 18:10:00 GMT</pubDate>
+<description>In Dulsberg kann man Eisstockschießen – mit Teamwertung und kleinen Preisen für die Besten.</description>
+<author>Nachrichtenredaktion (Demo)</author>
+<category>Dulsberg</category><category>Veranstaltungen</category>
+<enclosure url="https://placehold.co/640x400/975a16/ffffff/png?text=Dulsberg" type="image/png" length="0"/>
+</item>
+<item>
+<title>Weihnachtssingen in Langenhorn auf dem Marktplatz</title>
+<link>https://www.kultur-hamburg.de/news/b5-kultur_hamburg_veranstaltungen-4</link>
+<guid>kultur_hamburg_veranstaltungen-b5-4</guid>
+<pubDate>Sat, 19 Dec 2026 11:30:00 GMT</pubDate>
+<description>In Langenhorn wird auf dem Marktplatz gemeinsam gesungen. Liederzettel gibt es vor Ort, Punsch inklusive.</description>
+<author>Presse- und Öffentlichkeitsarbeit (Demo)</author>
+<category>Langenhorn</category><category>Veranstaltungen</category>
+<enclosure url="https://placehold.co/640x400/285e61/ffffff/png?text=Langenhorn" type="image/png" length="0"/>
+</item>
+<item>
+<title>Silvesterlauf in Stade: Anmeldung bis Freitag</title>
+<link>https://www.kultur-hamburg.de/news/b5-kultur_hamburg_veranstaltungen-5</link>
+<guid>kultur_hamburg_veranstaltungen-b5-5</guid>
+<pubDate>Thu, 05 Nov 2026 10:00:00 GMT</pubDate>
+<description>Für den Silvesterlauf in Stade ist die Anmeldung bis Freitag geöffnet. Start ist um 14 Uhr am Sportplatz.</description>
+<author>Sportredaktion (Demo)</author>
+<category>Stade</category><category>Veranstaltungen</category>
+<enclosure url="https://placehold.co/640x400/2b6cb0/ffffff/png?text=Stade" type="image/png" length="0"/>
+</item>
 </channel></rss>

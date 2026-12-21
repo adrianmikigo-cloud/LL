@@ -60,4 +60,54 @@
 <author>Redaktion (Demo)</author>
 <category>Harburg</category><category>Batch4</category>
 </item>
+<item>
+<title>Handball-Derbysieg in Winterhude: Halle bebt</title>
+<link>https://www.hsv.de/news/b5-hsv_hamburg-1</link>
+<guid>hsv_hamburg-b5-1</guid>
+<pubDate>Wed, 16 Dec 2026 09:20:00 GMT</pubDate>
+<description>In Winterhude gewann die Handballmannschaft das Derby in einer packenden Schlussphase vor ausverkaufter Halle.</description>
+<author>Redaktion (Demo)</author>
+<category>Winterhude</category><category>Sport</category>
+<enclosure url="https://placehold.co/640x400/975a16/ffffff/png?text=Winterhude" type="image/png" length="0"/>
+</item>
+<item>
+<title>Schwimmkurs in Sasel startet nach den Ferien</title>
+<link>https://www.hsv.de/news/b5-hsv_hamburg-2</link>
+<guid>hsv_hamburg-b5-2</guid>
+<pubDate>Thu, 17 Dec 2026 13:45:00 GMT</pubDate>
+<description>In Sasel startet nach den Ferien ein neuer Schwimmkurs für Kinder. Anmeldungen sind ab sofort möglich.</description>
+<author>Lokalredaktion (Demo)</author>
+<category>Sasel</category><category>Sport</category>
+<enclosure url="https://placehold.co/640x400/285e61/ffffff/png?text=Sasel" type="image/png" length="0"/>
+</item>
+<item>
+<title>Tischtennis in Dulsberg: Doppel-Team steigt auf</title>
+<link>https://www.hsv.de/news/b5-hsv_hamburg-3</link>
+<guid>hsv_hamburg-b5-3</guid>
+<pubDate>Fri, 18 Dec 2026 18:10:00 GMT</pubDate>
+<description>Das Tischtennis-Doppel aus Dulsberg steigt nach einer starken Saison in die nächste Liga auf.</description>
+<author>Nachrichtenredaktion (Demo)</author>
+<category>Dulsberg</category><category>Sport</category>
+<enclosure url="https://placehold.co/640x400/2b6cb0/ffffff/png?text=Dulsberg" type="image/png" length="0"/>
+</item>
+<item>
+<title>Winterlauf in Langenhorn: Strecke durch den Park</title>
+<link>https://www.hsv.de/news/b5-hsv_hamburg-4</link>
+<guid>hsv_hamburg-b5-4</guid>
+<pubDate>Sat, 19 Dec 2026 11:30:00 GMT</pubDate>
+<description>Der Winterlauf in Langenhorn führt durch den Park. Neben der Hauptstrecke gibt es einen Bambinilauf.</description>
+<author>Presse- und Öffentlichkeitsarbeit (Demo)</author>
+<category>Langenhorn</category><category>Sport</category>
+<enclosure url="https://placehold.co/640x400/b7791f/ffffff/png?text=Langenhorn" type="image/png" length="0"/>
+</item>
+<item>
+<title>Turnverein in Stade feiert 125-jähriges Bestehen</title>
+<link>https://www.hsv.de/news/b5-hsv_hamburg-5</link>
+<guid>hsv_hamburg-b5-5</guid>
+<pubDate>Thu, 05 Nov 2026 10:00:00 GMT</pubDate>
+<description>Der Turnverein in Stade feiert 125 Jahre Bestehen mit Festakt, Vorführungen und offenem Training.</description>
+<author>Sportredaktion (Demo)</author>
+<category>Stade</category><category>Sport</category>
+<enclosure url="https://placehold.co/640x400/276749/ffffff/png?text=Stade" type="image/png" length="0"/>
+</item>
 </channel></rss>

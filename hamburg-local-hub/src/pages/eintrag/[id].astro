@@ -69,6 +69,23 @@ if (source) {
       </div>
       <h1 class="detail-title">{item.title}</h1>
       {item.description && <p class="detail-desc">{item.description}</p>}
+      {item.image_url && (
+        <figure class="detail-figure">
+          <img
+            class="detail-img"
+            src={item.image_url}
+            alt={item.title}
+            loading="lazy"
+            referrerpolicy="no-referrer"
+            onerror="this.closest('figure')?.remove()"
+          />
+          <figcaption>
+            Bild aus dem Feed von {sourceName(item.source_id)} ·{' '}
+            <a href={item.image_url} target="_blank" rel="noopener noreferrer">Original öffnen ↗</a>
+            <br /><span class="src-muted" style="font-size:.8rem">Das Bild wird direkt vom Server der Quelle geladen (nicht kopiert) – die Rechte bleiben bei der Quelle. Wird es blockiert, bleibt der Eintrag ohne Bild.</span>
+          </figcaption>
+        </figure>
+      )}
       {tags.length > 0 && (
         <p class="detail-tags">
           {tags.map((t) => <span class="badge">{t}</span>)}
@@ -115,9 +132,8 @@ if (source) {
             </tr>
             {item.image_url && (
               <tr>
-                <th>Bild aus dem Feed (URL)</th>
-                <td><a href={item.image_url} target="_blank" rel="noopener noreferrer">{item.image_url} ↗</a>
-                  <br /><span class="src-muted" style="font-size:.8rem">Wird nicht eingebettet (Rechte beim Original) – nur verlinkt.</span></td>
+                <th>Bild-URL aus dem Feed</th>
+                <td><a href={item.image_url} target="_blank" rel="noopener noreferrer">{item.image_url} ↗</a></td>
               </tr>
             )}
             <tr>
