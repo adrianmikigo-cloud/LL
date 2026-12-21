@@ -64,7 +64,7 @@ npm run build      # Produktions-Build nach dist/
   per Button zur Originalquelle. Einträge sind nach Quelle gruppiert:
   Quellen-Detailseiten (`/quelle/<id>`), „Nach Quelle“-Kacheln auf der Startseite,
   Gruppierung auf `/quellen` sowie Quellen-Filter in Kalender und Bereichen.
-  Aktuell 18 konfigurierte Quellen (davon 8 neue Kandidaten – siehe `docs/SOURCES.md`).
+  Aktuell 29 konfigurierte Quellen (davon 28 mit Demo-Einträgen; Kandidaten siehe `docs/SOURCES.md`).
 - **Automatisierung:** Alle 15 Minuten prüft GitHub Actions, welche Quellen
   fällig sind (Intervalle in `config/sources.json`), aktualisiert die Daten
   per Bot-Commit (`[skip ci]`) und deployt die Seite.

@@ -277,6 +277,78 @@
       "enabled": true,
       "interval_minutes": 60,
       "notes": "KANDIDAT: Basketballclub Hamburg Towers, WordPress-typischer /feed/-Pfad – in Phase 0 verifizieren."
+    },
+    {
+      "id": "thalia_theater",
+      "name": "Thalia Theater",
+      "url": "https://www.thalia-theater.de/feed/",
+      "type": "rss",
+      "language": "de",
+      "default_category": "kultur",
+      "official": false,
+      "enabled": true,
+      "interval_minutes": 60,
+      "notes": "KANDIDAT: Spielplan/News des Thalia Theaters – /feed/ in Phase 0 verifizieren."
+    },
+    {
+      "id": "kampnagel",
+      "name": "Kampnagel",
+      "url": "https://www.kampnagel.de/feed/",
+      "type": "rss",
+      "language": "de",
+      "default_category": "kultur",
+      "official": false,
+      "enabled": true,
+      "interval_minutes": 60,
+      "notes": "KANDIDAT: Programm von Kampnagel (Winterhude) – /feed/ in Phase 0 verifizieren."
+    },
+    {
+      "id": "hamburger_kunsthalle",
+      "name": "Hamburger Kunsthalle",
+      "url": "https://www.hamburger-kunsthalle.de/feed/",
+      "type": "rss",
+      "language": "de",
+      "default_category": "kultur",
+      "official": false,
+      "enabled": true,
+      "interval_minutes": 60,
+      "notes": "KANDIDAT: News der Hamburger Kunsthalle – /feed/ in Phase 0 verifizieren."
+    },
+    {
+      "id": "ln_bergedorf",
+      "name": "Lübecker Nachrichten – Bergedorf",
+      "url": "https://www.ln-online.de/lokales/bergedorf/",
+      "type": "rss",
+      "language": "de",
+      "default_category": "nachrichten",
+      "official": false,
+      "enabled": true,
+      "interval_minutes": 60,
+      "notes": "KANDIDAT: LN-Lokalausgabe Bergedorf – RSS-URL in Phase 0 verifizieren."
+    },
+    {
+      "id": "winsener_anzeiger",
+      "name": "Winsener Anzeiger",
+      "url": "https://www.winsener-anzeiger.de/feed/",
+      "type": "rss",
+      "language": "de",
+      "default_category": "nachrichten",
+      "official": false,
+      "enabled": true,
+      "interval_minutes": 60,
+      "notes": "KANDIDAT: Lokalnachrichten für Winsen (Luhe) und Südregion – /feed/ in Phase 0 verifizieren."
+    },
+    {
+      "id": "radio_hamburg",
+      "name": "Radio Hamburg",
+      "url": "https://www.radiohamburg.de/feed/",
+      "type": "rss",
+      "language": "de",
+      "default_category": "nachrichten",
+      "official": false,
+      "enabled": true,
+      "interval_minutes": 30,
+      "notes": "KANDIDAT: Nachrichten von Radio Hamburg – /feed/ in Phase 0 verifizieren."
     }
   ]
 }

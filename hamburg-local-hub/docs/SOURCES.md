@@ -36,6 +36,17 @@ bis Phase 0 sie bestätigt – bis dahin zeigt der Status ehrlich „Fehler“.
 | `shz_pinneberg` | SHZ Pinneberg/Schenefeld | Nachrichten | 60 Min. | Kandidat (RSS-Angebot bekannt, URL offen) |
 | `altona_info` | Altona Info | Leben | 60 Min. | Kandidat (`/feed/`) |
 | `hamburg_de_presse` | Hamburg.de Pressemitteilungen | Stadtentwicklung | 60 Min. | Kandidat (amtlich) |
+| `ln_stormarn` | Lübecker Nachrichten – Stormarn | Nachrichten | 60 Min. | Kandidat (Lokalseite) |
+| `stader_tageblatt` | Stader Tageblatt | Nachrichten | 60 Min. | Kandidat (Lokalseite) |
+| `altona93` | Altona 93 | Sport | 60 Min. | Kandidat (`/feed/`) |
+| `zeit_hamburg` | ZEIT Hamburg | Nachrichten | 60 Min. | Kandidat (Newsfeed-Muster) |
+| `hamburg_towers` | Hamburg Towers | Sport | 60 Min. | Kandidat (`/feed/`) |
+| `thalia_theater` | Thalia Theater | Kultur | 60 Min. | Kandidat (`/feed/`) |
+| `kampnagel` | Kampnagel | Kultur | 60 Min. | Kandidat (`/feed/`) |
+| `hamburger_kunsthalle` | Hamburger Kunsthalle | Kultur | 60 Min. | Kandidat (`/feed/`) |
+| `ln_bergedorf` | Lübecker Nachrichten – Bergedorf | Nachrichten | 60 Min. | Kandidat (Lokalseite) |
+| `winsener_anzeiger` | Winsener Anzeiger | Nachrichten | 60 Min. | Kandidat (`/feed/`) |
+| `radio_hamburg` | Radio Hamburg | Nachrichten | 30 Min. | Kandidat (`/feed/`) |
 
 ## Bereiche ohne dedizierte Quelle (MVP)
 
@@ -58,34 +69,40 @@ Der Live-Status ist jederzeit auf der Seite **Quellen & Status** sichtbar
 <!-- SOURCE_COUNTS_START -->
 ## Aktuelle Zählung (Demo-Stand, Fixtures)
 
-**210 Einträge aktuell** aus 22 Quellen mit Einträgen (von 23 konfigurierten), **10 archiviert**. Plus die zwei Einträge ohne Region (ehrlich als „nicht angegeben“ markiert) siehst du live im Portal. Wird aus `data/items.json` + `data/archive.json` generiert; der Live-Betrieb ersetzt diese Werte.
+**347 Einträge aktuell** aus 28 Quellen mit Einträgen (von 29 konfigurierten), **13 archiviert**. Plus die zwei Einträge ohne Region (ehrlich als „nicht angegeben“ markiert) siehst du live im Portal. Wird aus `data/items.json` + `data/archive.json` generiert; der Live-Betrieb ersetzt diese Werte.
 
 | Quelle | Kategorie | Einträge aktuell | Archiviert |
 |---|---|---|---|
-| NDR Hamburg (`ndr_hamburg`) | Nachrichten | 16 | 1 |
-| Kultur-Hamburg – Veranstaltungen (`kultur_hamburg_veranstaltungen`) | Veranstaltungen | 14 | 1 |
-| Polizei Hamburg (Presseportal) (`presseportal_polizei_hamburg`) | Polizei & Warnungen | 14 | 1 |
-| Hamburger Abendblatt (`abendblatt_hamburg`) | Nachrichten | 12 | 0 |
-| MOPO – Hamburger Morgenpost (`mopo_hamburg`) | Nachrichten | 12 | 1 |
-| Eimsbütteler Nachrichten (`eimsbuetteler_nachrichten`) | Nachrichten | 11 | 0 |
-| Hinz & Kunzt (`hinz_und_kunzt`) | Leben in der Region | 11 | 0 |
-| Elbphilharmonie & Laeiszhalle (`elbphilharmonie`) | Kultur | 10 | 0 |
-| FC St. Pauli – News (`fc_st_pauli`) | Sport | 10 | 0 |
-| HAMBURG1 (`hamburg1`) | Nachrichten | 10 | 1 |
-| HSV – Hamburger SV News (`hsv_hamburg`) | Sport | 10 | 0 |
-| Kultur-Hamburg – Kurse (`kultur_hamburg_kurse`) | Kultur | 10 | 1 |
-| SHZ – Pinneberg/Schenefeld (`shz_pinneberg`) | Nachrichten | 10 | 0 |
-| Altona Info (`altona_info`) | Leben in der Region | 9 | 0 |
-| Hamburg.de – Pressemitteilungen (`hamburg_de_presse`) | Stadtentwicklung | 9 | 1 |
-| hvv – Aktuelle Meldungen (`hvv_meldungen`) | Verkehr | 9 | 1 |
-| HOCHBAHN – Pressemitteilungen (`hochbahn_presse`) | Verkehr | 8 | 2 |
-| Altona 93 (`altona93`) | Sport | 5 | 0 |
-| Hamburg Towers (`hamburg_towers`) | Sport | 5 | 0 |
-| Lübecker Nachrichten – Stormarn (`ln_stormarn`) | Nachrichten | 5 | 0 |
-| Stader Tageblatt (`stader_tageblatt`) | Nachrichten | 5 | 0 |
-| ZEIT Hamburg (`zeit_hamburg`) | Nachrichten | 5 | 0 |
+| NDR Hamburg (`ndr_hamburg`) | Nachrichten | 21 | 2 |
+| Kultur-Hamburg – Veranstaltungen (`kultur_hamburg_veranstaltungen`) | Veranstaltungen | 19 | 1 |
+| Polizei Hamburg (Presseportal) (`presseportal_polizei_hamburg`) | Polizei & Warnungen | 19 | 2 |
+| Hamburger Abendblatt (`abendblatt_hamburg`) | Nachrichten | 17 | 0 |
+| MOPO – Hamburger Morgenpost (`mopo_hamburg`) | Nachrichten | 17 | 1 |
+| Eimsbütteler Nachrichten (`eimsbuetteler_nachrichten`) | Nachrichten | 16 | 0 |
+| Hinz & Kunzt (`hinz_und_kunzt`) | Leben in der Region | 16 | 0 |
+| Elbphilharmonie & Laeiszhalle (`elbphilharmonie`) | Kultur | 15 | 0 |
+| FC St. Pauli – News (`fc_st_pauli`) | Sport | 15 | 0 |
+| HAMBURG1 (`hamburg1`) | Nachrichten | 15 | 1 |
+| SHZ – Pinneberg/Schenefeld (`shz_pinneberg`) | Nachrichten | 15 | 0 |
+| Altona Info (`altona_info`) | Leben in der Region | 14 | 0 |
+| HSV – Hamburger SV News (`hsv_hamburg`) | Sport | 14 | 0 |
+| Hamburg.de – Pressemitteilungen (`hamburg_de_presse`) | Stadtentwicklung | 14 | 1 |
+| Kultur-Hamburg – Kurse (`kultur_hamburg_kurse`) | Kultur | 14 | 2 |
+| hvv – Aktuelle Meldungen (`hvv_meldungen`) | Verkehr | 14 | 1 |
+| HOCHBAHN – Pressemitteilungen (`hochbahn_presse`) | Verkehr | 13 | 2 |
+| Altona 93 (`altona93`) | Sport | 10 | 0 |
+| Hamburg Towers (`hamburg_towers`) | Sport | 10 | 0 |
+| Stader Tageblatt (`stader_tageblatt`) | Nachrichten | 10 | 0 |
+| ZEIT Hamburg (`zeit_hamburg`) | Nachrichten | 10 | 0 |
+| Lübecker Nachrichten – Stormarn (`ln_stormarn`) | Nachrichten | 9 | 0 |
+| Hamburger Kunsthalle (`hamburger_kunsthalle`) | Kultur | 5 | 0 |
+| Kampnagel (`kampnagel`) | Kultur | 5 | 0 |
+| Lübecker Nachrichten – Bergedorf (`ln_bergedorf`) | Nachrichten | 5 | 0 |
+| Radio Hamburg (`radio_hamburg`) | Nachrichten | 5 | 0 |
+| Thalia Theater (`thalia_theater`) | Kultur | 5 | 0 |
+| Winsener Anzeiger (`winsener_anzeiger`) | Nachrichten | 5 | 0 |
 | Elbe Wochenblatt (`elbe_wochenblatt`) | Nachrichten | 0 | 0 |
-| **Gesamt** | | **210** | **10** |
+| **Gesamt** | | **347** | **13** |
 
 <!-- SOURCE_COUNTS_END -->
 
