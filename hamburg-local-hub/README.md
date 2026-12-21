@@ -51,11 +51,13 @@ npm run build      # Produktions-Build nach dist/
   (7 Hamburger Bezirke + Orte der Region). Fehlende Orte bleiben `null`.
 - **Daten:** `data/items.json` (eine Datei, versioniert), `data/source-status.json`,
   `data/manual.json` für manuelle Einträge (Format: `schemas/item.schema.json`).
-- **Portal (Astro):** Startseite mit 8 Layouts (Newsroom, Dashboard, Magazine,
-  Community, Map First, Timeline, Directory, Compact Feed) und 8 Farbthemen –
+- **Portal (Astro):** Startseite mit 9 Layouts (Newsroom, Dashboard, Magazine,
+  Community, Map First, Timeline, Directory, Compact Feed, Kalender) und 8 Farbthemen –
   umschaltbar im Kopfbereich, gespeichert in `localStorage`.
-  8 Bereichsseiten + Quellen-Status-Seite + Transparenz-Seite,
-  Leaflet-Karte (OpenStreetMap), Filter nach Stichwort/Region.
+  8 Bereichsseiten + **Kalender-Seite** (`/kalender`, Monatskalender mit Tagesdetails –
+  echtes Veranstaltungsdatum farbig, nur Veröffentlichungsdatum gestrichelt) +
+  Quellen-Status-Seite + Transparenz-Seite, Leaflet-Karte (OpenStreetMap),
+  Filter nach Stichwort/Region.
 - **Automatisierung:** Alle 15 Minuten prüft GitHub Actions, welche Quellen
   fällig sind (Intervalle in `config/sources.json`), aktualisiert die Daten
   per Bot-Commit (`[skip ci]`) und deployt die Seite.

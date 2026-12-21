@@ -55,6 +55,8 @@ jobs:
           node-version: "22"
           cache: npm
           cache-dependency-path: hamburg-local-hub/package-lock.json
+      - name: Calendar logic tests
+        run: node --test tests/calendar.test.mjs
       - name: Install & build
         run: |
           npm ci

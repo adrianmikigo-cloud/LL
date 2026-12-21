@@ -46,9 +46,16 @@ RSS-Quellen ──► fetch_rss.py ──► normalize.py ──► deduplicate.
 
 - Astro + TypeScript, reines CSS (kein Framework im Browser), Leaflet für die Karte.
 - **8 Themes** über CSS-Variablen (`html[data-theme=…]` in `src/styles/global.css`).
-- **8 Layouts** über `html[data-layout=…]`: Newsroom (Standard), Dashboard, Magazine,
-  Community, Map First, Timeline, Directory, Compact Feed. Sie verändern Reihenfolge,
-  Dichte und Präsentation derselben Abschnitte auf der Startseite.
+- **9 Layouts** über `html[data-layout=…]`: Newsroom (Standard), Dashboard, Magazine,
+  Community, Map First, Timeline, Directory, Compact Feed und Kalender (Kalender-Sektion
+  zuerst). Sie verändern Reihenfolge, Dichte und Präsentation derselben Abschnitte auf
+  der Startseite.
+- **Kalender** (`src/components/Calendar.astro` + reine Logik in
+  `src/scripts/calendar-logic.js`, getestet per `node --test`): Monatskalender mit
+  Tag-Details. Primärdatum ist `event_start` (echtes Veranstaltungsdatum, farbig
+  markiert); fehlt es, wird `published_at` gestrichelt/gedämpft gezeigt – es wird
+  kein Eventdatum erfunden. Gefiltert werden kann nach Bereich und „nur Eventdatum“.
+  Die Komponente erscheint auf der Startseite und voll auf `/kalender`.
 - Auswahl wird in `localStorage` gespeichert (`hlh-theme`, `hlh-layout`) und gilt
   seitenweit; Themes wirken überall, Layout-Varianten primär auf der Startseite.
 

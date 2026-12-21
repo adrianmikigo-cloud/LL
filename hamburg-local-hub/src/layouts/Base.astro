@@ -13,7 +13,7 @@ const withBase = (p: string) => `${base}/${p.replace(/^\/+/, '')}`;
 const layouts = [
   ['newsroom', 'Newsroom'], ['dashboard', 'Dashboard'], ['magazine', 'Magazine'],
   ['community', 'Community'], ['mapfirst', 'Map First'], ['timeline', 'Timeline'],
-  ['directory', 'Directory'], ['compact', 'Compact Feed'],
+  ['directory', 'Directory'], ['compact', 'Compact Feed'], ['calendar', 'Kalender'],
 ] as const;
 const themes = [
   ['hamburg-classic', 'Hamburg Classic'], ['nordic-light', 'Nordic Light'],
@@ -49,6 +49,7 @@ const themes = [
         </a>
         <nav class="main-nav" aria-label="Bereiche">
           {categories.map((c) => <a href={withBase(c.slug)}>{c.label_de}</a>)}
+          <a href={withBase('kalender')}>📅 Kalender</a>
           <a href={withBase('quellen')}>Quellen</a>
           <a href={withBase('ueber')}>Über uns</a>
         </nav>

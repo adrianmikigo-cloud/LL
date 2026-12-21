@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import Calendar from '../components/Calendar.astro';
+import { items, formatDate } from '../lib/data';
+
+const withEventDate = items.filter((i) => i.event_start).length;
+const withAnyDate = items.filter((i) => i.event_start || i.published_at).length;
+const latestDate = items
+  .map((i) => i.event_start ?? i.published_at)
+  .filter(Boolean)
+  .sort()
+  .at(-1) ?? null;
+---
+<Base title="Kalender" description="Veranstaltungen und Einträge im Monatskalender – mit echtem Veranstaltungsdatum, wo die Quelle es liefert.">
+  <div class="container">
+    <header class="page-head">
+      <h1>📅 Kalender</h1>
+      <p>
+        Alle Einträge des Portals im Monatskalender. Zeigt eine Quelle ein echtes
+        Veranstaltungsdatum, steht der Eintrag an diesem Tag (farbige Markierung).
+        Kennen wir nur das Veröffentlichungsdatum, ist der Eintrag entsprechend
+        gekennzeichnet – wir raten kein Veranstaltungsdatum aus dem Text.
+      </p>
+      <p style="margin-top:8px">
+        {items.length} Einträge · {withEventDate} mit Veranstaltungsdatum · {withAnyDate} mit Datum insgesamt
+        {latestDate ? ` · jüngster Eintrag: ${formatDate(latestDate)}` : ''}
+      </p>
+    </header>
+    <div class="page-body">
+      <Calendar prefix="page" showFilters={true} />
+      <p style="color:var(--muted); margin-top:16px">
+        Tipp: Über die Bereichs-Auswahl kannst du z. B. nur Veranstaltungen oder nur Kultur anzeigen.
+        Das Häkchen „Nur mit echtem Veranstaltungsdatum“ blendet alle Einträge aus, deren Datum nur
+        das Veröffentlichungsdatum ist.
+      </p>
+    </div>
+  </div>
+</Base>

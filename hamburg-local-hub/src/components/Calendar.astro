@@ -1,0 +1,207 @@
+---
+import { items, categories } from '../lib/data';
+
+interface Props {
+  prefix: string;
+  showFilters?: boolean;
+}
+const { prefix, showFilters = false } = Astro.props;
+// Nur Felder, die die Kalender-UI braucht (kleine Nutzlast)
+const slim = items.map((i) => ({
+  id: i.id, title: i.title, category: i.category, location: i.location,
+  source_name: i.source_name, source_url: i.source_url,
+  published_at: i.published_at, event_start: i.event_start, status: i.status,
+}));
+const safeJson = JSON.stringify(slim).replace(/</g, '\\u003c');
+---
+<div class="cal-wrap" data-hlh-calendar data-prefix={prefix}>
+  <div class="cal-head">
+    <button type="button" class="cal-nav-btn" data-cal-prev aria-label="Vorheriger Monat">←</button>
+    <h3 class="cal-title" data-cal-title>Kalender</h3>
+    <button type="button" class="cal-nav-btn" data-cal-next aria-label="Nächster Monat">→</button>
+    <button type="button" class="cal-today-btn" data-cal-today>Heute</button>
+  </div>
+
+  {showFilters && (
+    <div class="filters cal-filters">
+      <label>Bereich
+        <select data-cal-category aria-label="Bereich filtern">
+          <option value="alle">Alle Bereiche</option>
+          {categories.map((c) => <option value={c.slug}>{c.icon} {c.label_de}</option>)}
+        </select>
+      </label>
+      <label class="cal-check">
+        <input type="checkbox" data-cal-only-event />
+        Nur mit echtem Veranstaltungsdatum
+      </label>
+    </div>
+  )}
+
+  <div class="cal-weekdays" aria-hidden="true">
+    <span>Mo</span><span>Di</span><span>Mi</span><span>Do</span><span>Fr</span><span>Sa</span><span>So</span>
+  </div>
+  <div class="cal-grid" data-cal-grid role="group" aria-label="Monatskalender – Tag wählen für Details"></div>
+
+  <div class="cal-legend">
+    <span><span class="cal-legend-chip cal-legend-event"></span>Veranstaltungsdatum (aus dem Feed)</span>
+    <span><span class="cal-legend-chip cal-legend-pub"></span>Nur Veröffentlichungsdatum bekannt</span>
+  </div>
+
+  <div class="cal-detail" data-cal-detail aria-live="polite">
+    <h4 data-cal-detail-title>Tag wählen</h4>
+    <p class="cal-detail-empty" data-cal-detail-empty>Tippe oder klicke auf einen Tag, um die Einträge zu sehen.</p>
+    <div data-cal-detail-list class="cal-detail-list"></div>
+  </div>
+
+  <script type="application/json" data-cal-data set:html={safeJson} />
+</div>
+
+<script>
+  import {
+    eventsByDay, monthCells, formatMonthTitle, formatDayTitle,
+    latestItemMonth, formatTimeBerlin, localDateKey,
+  } from '../scripts/calendar-logic.js';
+
+  function initCalendar(root: HTMLElement) {
+    if ((root as any).dataset.initialized) return;
+    (root as any).dataset.initialized = '1';
+
+    const dataEl = root.querySelector('[data-cal-data]');
+    let allItems: any[] = [];
+    try { allItems = JSON.parse(dataEl?.textContent || '[]'); } catch { allItems = []; }
+
+    const grid = root.querySelector('[data-cal-grid]') as HTMLElement;
+    const titleEl = root.querySelector('[data-cal-title]') as HTMLElement;
+    const detailTitle = root.querySelector('[data-cal-detail-title]') as HTMLElement;
+    const detailList = root.querySelector('[data-cal-detail-list]') as HTMLElement;
+    const detailEmpty = root.querySelector('[data-cal-detail-empty]') as HTMLElement;
+    const catSel = root.querySelector('[data-cal-category]') as HTMLSelectElement | null;
+    const onlyEventChk = root.querySelector('[data-cal-only-event]') as HTMLInputElement | null;
+
+    const start = latestItemMonth(allItems);
+    let viewYear = start.year;
+    let viewMonth = start.monthIndex;
+    let selectedKey: string | null = null;
+
+    const today = new Date();
+    const todayKey = localDateKey(today.getFullYear(), today.getMonth(), today.getDate());
+
+    function currentMap() {
+      return eventsByDay(allItems, {
+        category: catSel?.value || 'alle',
+        onlyEventDate: !!onlyEventChk?.checked,
+      });
+    }
+
+    function renderDetail(key: string, map: Map<string, any[]>) {
+      const dayItems = map.get(key) || [];
+      detailTitle.textContent = formatDayTitle(key);
+      detailList.innerHTML = '';
+      detailEmpty.hidden = dayItems.length > 0;
+      if (dayItems.length === 0) {
+        detailEmpty.textContent = 'Keine Einträge an diesem Tag.';
+        return;
+      }
+      for (const item of dayItems) {
+        const row = document.createElement('div');
+        row.className = 'cal-detail-item';
+
+        const badge = document.createElement('span');
+        badge.className = 'badge ' + (item._dateType === 'event' ? 'badge-status-official' : 'badge-status-incomplete');
+        badge.textContent = item._dateType === 'event'
+          ? `📅 ${formatTimeBerlin(item._dateIso)}`
+          : `Nur veröffentlicht ${formatTimeBerlin(item._dateIso)}`;
+
+        const link = document.createElement('a');
+        link.href = item.source_url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = item.title;
+        link.className = 'cal-detail-link';
+
+        const meta = document.createElement('span');
+        meta.className = 'cal-detail-meta';
+        meta.textContent = `${item.location || 'Region nicht angegeben'} · ${item.source_name}`;
+
+        row.append(badge, link, meta);
+        detailList.appendChild(row);
+      }
+    }
+
+    function render() {
+      const map = currentMap();
+      titleEl.textContent = formatMonthTitle(viewYear, viewMonth);
+      grid.innerHTML = '';
+      for (const cell of monthCells(viewYear, viewMonth)) {
+        const dayItems = map.get(cell.key) || [];
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'cal-day'
+          + (cell.inMonth ? '' : ' is-outside')
+          + (cell.key === todayKey ? ' is-today' : '')
+          + (cell.key === selectedKey ? ' is-selected' : '');
+        btn.setAttribute('aria-label', `${formatDayTitle(cell.key)}${dayItems.length ? `, ${dayItems.length} Einträge` : ''}`);
+        if (cell.key === selectedKey) btn.setAttribute('aria-pressed', 'true');
+
+        const num = document.createElement('span');
+        num.className = 'cal-num';
+        num.textContent = String(cell.day);
+        btn.appendChild(num);
+
+        const dots = document.createElement('span');
+        dots.className = 'cal-dots';
+        for (const it of dayItems.slice(0, 4)) {
+          const dot = document.createElement('span');
+          dot.className = 'cal-dot' + (it._dateType === 'event' ? ' dot-event' : ' dot-pub');
+          dots.appendChild(dot);
+        }
+        btn.appendChild(dots);
+
+        const shown = dayItems.slice(0, 3);
+        for (const it of shown) {
+          const chip = document.createElement('span');
+          chip.className = 'cal-chip ' + (it._dateType === 'event' ? 'chip-event' : 'chip-pub');
+          chip.textContent = it.title;
+          btn.appendChild(chip);
+        }
+        if (dayItems.length > shown.length) {
+          const more = document.createElement('span');
+          more.className = 'cal-more';
+          more.textContent = `+${dayItems.length - shown.length} weitere`;
+          btn.appendChild(more);
+        }
+
+        btn.addEventListener('click', () => {
+          selectedKey = cell.key;
+          // Monat wechseln, wenn ein Tag ausserhalb des sichtbaren Monats geklickt wird
+          viewYear = cell.year;
+          viewMonth = cell.monthIndex;
+          render();
+        });
+        grid.appendChild(btn);
+      }
+      if (selectedKey) renderDetail(selectedKey, map);
+    }
+
+    root.querySelector('[data-cal-prev]')?.addEventListener('click', () => {
+      viewMonth--; if (viewMonth < 0) { viewMonth = 11; viewYear--; }
+      render();
+    });
+    root.querySelector('[data-cal-next]')?.addEventListener('click', () => {
+      viewMonth++; if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+      render();
+    });
+    root.querySelector('[data-cal-today]')?.addEventListener('click', () => {
+      viewYear = today.getFullYear();
+      viewMonth = today.getMonth();
+      selectedKey = todayKey;
+      render();
+    });
+    catSel?.addEventListener('change', render);
+    onlyEventChk?.addEventListener('change', render);
+
+    render();
+  }
+
+  document.querySelectorAll('[data-hlh-calendar]').forEach((el) => initCalendar(el as HTMLElement));
+</script>

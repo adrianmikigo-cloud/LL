@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import ItemCard from '../components/ItemCard.astro';
 import MapHamburg from '../components/MapHamburg.astro';
+import Calendar from '../components/Calendar.astro';
 import { items, categories, byCategory, places, status, formatDate } from '../lib/data';
 
 const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
@@ -26,12 +27,24 @@ const countFor = (slug: string) => byCategory(slug).length;
         den Stadtteilen – automatisch aus öffentlichen Quellen gesammelt, mit Link zum Original.
         Was eine Quelle nicht hergibt, zeigen wir ehrlich als „nicht angegeben“.
       </p>
+      <p style="margin:0 0 18px">
+        <a class="btn-primary" href={withBase('kalender')}>📅 Zum Kalender</a>
+      </p>
       <div class="stat-tiles">
         <div class="stat-tile"><strong>{items.length}</strong><span>Aktuelle Einträge</span></div>
         <div class="stat-tile"><strong>{sourcesOk}/{sourcesTotal}</strong><span>Quellen erreichbar</span></div>
         <div class="stat-tile"><strong>{locationsKnown}</strong><span>Regionen mit Einträgen</span></div>
         <div class="stat-tile"><strong>{formatDate(status?.generated_at ?? null)}</strong><span>Letzte Aktualisierung</span></div>
       </div>
+    </section>
+
+    <section class="sec-calendar" aria-labelledby="calendar-h">
+      <div class="section-head">
+        <h2 id="calendar-h">📅 Kalender</h2>
+        <a href={withBase('kalender')}>Kalender mit Filtern →</a>
+        <p>Tippe auf einen Tag und sieh die Einträge dieses Tages. Farbige Markierung = echtes Veranstaltungsdatum, gestrichelt = nur Veröffentlichungsdatum.</p>
+      </div>
+      <Calendar prefix="home" showFilters={false} />
     </section>
 
     {alerts.length > 0 && (
