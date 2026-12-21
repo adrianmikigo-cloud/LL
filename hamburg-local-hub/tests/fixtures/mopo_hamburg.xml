@@ -76,4 +76,54 @@
 <author>Redaktion (Demo)</author>
 <category>Billstedt</category><category>Batch4</category>
 </item>
+<item>
+<title>Ahrensburg im Winterlicht: Fotospaziergang und Stadtgeschichte</title>
+<link>https://www.mopo.de/news/b5-mopo_hamburg-1</link>
+<guid>mopo_hamburg-b5-1</guid>
+<pubDate>Wed, 16 Dec 2026 09:20:00 GMT</pubDate>
+<description>Ein Fotospaziergang durch Ahrensburg zeigt die Stadt im Winterlicht – mit Geschichten zu alten Häusern und Plätzen.</description>
+<author>Redaktion (Demo)</author>
+<category>Ahrensburg</category><category>Nachrichten</category>
+<enclosure url="https://placehold.co/640x400/2b6cb0/ffffff/png?text=Ahrensburg" type="image/png" length="0"/>
+</item>
+<item>
+<title>Kinder aus Bergedorf bauen ein Riesenrad aus Karton</title>
+<link>https://www.mopo.de/news/b5-mopo_hamburg-2</link>
+<guid>mopo_hamburg-b5-2</guid>
+<pubDate>Thu, 17 Dec 2026 13:45:00 GMT</pubDate>
+<description>In Bergedorf bauten Kinder ein Riesenrad aus Karton. Die Aktion endet mit einer kleinen Ausstellung im Gemeindehaus.</description>
+<author>Lokalredaktion (Demo)</author>
+<category>Bergedorf</category><category>Nachrichten</category>
+<enclosure url="https://placehold.co/640x400/b7791f/ffffff/png?text=Bergedorf" type="image/png" length="0"/>
+</item>
+<item>
+<title>St. Pauli: Open-Air-Bücherschrank wird winterfest gemacht</title>
+<link>https://www.mopo.de/news/b5-mopo_hamburg-3</link>
+<guid>mopo_hamburg-b5-3</guid>
+<pubDate>Fri, 18 Dec 2026 18:10:00 GMT</pubDate>
+<description>Der Open-Air-Bücherschrank in St. Pauli wurde winterfest gemacht – mit Dach, Folie und neuer Beleuchtung.</description>
+<author>Nachrichtenredaktion (Demo)</author>
+<category>St. Pauli</category><category>Nachrichten</category>
+<enclosure url="https://placehold.co/640x400/276749/ffffff/png?text=St.%20Pauli" type="image/png" length="0"/>
+</item>
+<item>
+<title>Tanzen für alle in Uhlenhorst: Kurs startet im Januar</title>
+<link>https://www.mopo.de/news/b5-mopo_hamburg-4</link>
+<guid>mopo_hamburg-b5-4</guid>
+<pubDate>Sat, 19 Dec 2026 11:30:00 GMT</pubDate>
+<description>In Uhlenhorst startet im Januar ein Tanzkurs für alle – von Walzer bis Discofox, Einstieg ohne Partner möglich.</description>
+<author>Presse- und Öffentlichkeitsarbeit (Demo)</author>
+<category>Uhlenhorst</category><category>Nachrichten</category>
+<enclosure url="https://placehold.co/640x400/9b2c2c/ffffff/png?text=Uhlenhorst" type="image/png" length="0"/>
+</item>
+<item>
+<title>Nachruf und Erinnerung: Winterhude in alten Postkarten</title>
+<link>https://www.mopo.de/news/b5-mopo_hamburg-5</link>
+<guid>mopo_hamburg-b5-5</guid>
+<pubDate>Thu, 05 Nov 2026 10:00:00 GMT</pubDate>
+<description>Alte Postkarten zeigen Winterhude vor hundert Jahren. Das Stadtarchiv stellt die Bilder nun online aus.</description>
+<author>Sportredaktion (Demo)</author>
+<category>Winterhude</category><category>Nachrichten</category>
+<enclosure url="https://placehold.co/640x400/553c9a/ffffff/png?text=Winterhude" type="image/png" length="0"/>
+</item>
 </channel></rss>

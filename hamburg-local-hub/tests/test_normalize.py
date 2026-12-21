@@ -70,6 +70,7 @@ def test_normalize_entry_keeps_feed_metadata(places, categories):
         "author": "Redaktion",
         "id": "g-1",
         "tags": [{"term": "Altona"}],
+        "enclosures": [{"href": "https://example.de/img/fest.jpg", "type": "image/jpeg"}],
         "published": "Mon, 21 Dec 2026 10:00:00 GMT",
     }
     source = {"id": "demo", "name": "Demo", "default_category": "veranstaltungen", "language": "de"}
@@ -80,6 +81,7 @@ def test_normalize_entry_keeps_feed_metadata(places, categories):
     assert item["author"] == "Redaktion"
     assert item["guid"] == "g-1"
     assert item["tags"] == ["Altona"]
+    assert item["image_url"] == "https://example.de/img/fest.jpg"
     assert item["updated_at"] is None
 
 

@@ -17,7 +17,7 @@ JSON-Schema: `schemas/item.schema.json` (Draft 2020-12, `additionalProperties: f
 | `tags` | Kategorien/Schlagworte des Eintrags aus dem Kanal (<category>), max. 10 |
 | `event_start`, `event_end` | Nur wenn der Feed sie strukturiert liefert, sonst `null` |
 | `address`, `price` | Optional, aktuell i. d. R. `null` |
-| `image_url` | Wird gespeichert, aber im MVP **nicht** eingebunden (Rechteklärung ausstehend) |
+| `image_url` | Bild aus dem Feed (media/enclosure); wird auf der Detailseite und als Karten-Miniatur **direkt vom Server der Quelle** geladen (nicht kopiert, mit Fallback ohne Bild bei Blockade). Rechte bleiben bei der Quelle. |
 | `language` | `de` |
 | `source_id`, `source_name`, `source_url` | Herkunft; URL ist kanonisiert (Tracking-Parameter entfernt) |
 | `fetched_at` | Zeitpunkt des Abrufs (UTC) |

@@ -45,4 +45,54 @@
 <author>Redaktion (Demo)</author>
 <category>Winsen (Luhe)</category><category>Batch4</category>
 </item>
+<item>
+<title>Fotoausstellung in Stade zeigt den Hafen bei Nacht</title>
+<link>https://www.ndr.de/news/b5-ndr_kultur-1</link>
+<guid>ndr_kultur-b5-1</guid>
+<pubDate>Wed, 16 Dec 2026 09:20:00 GMT</pubDate>
+<description>Eine Fotoausstellung in Stade zeigt den Hafen bei Nacht. Die Bilder entstehen in der Kreativwerkstatt.</description>
+<author>Redaktion (Demo)</author>
+<category>Stade</category><category>Kultur</category>
+<enclosure url="https://placehold.co/640x400/276749/ffffff/png?text=Stade" type="image/png" length="0"/>
+</item>
+<item>
+<title>Theatergruppe aus Harburg probt ein Wintermärchen</title>
+<link>https://www.ndr.de/news/b5-ndr_kultur-2</link>
+<guid>ndr_kultur-b5-2</guid>
+<pubDate>Thu, 17 Dec 2026 13:45:00 GMT</pubDate>
+<description>Die Theatergruppe aus Harburg probt ein Wintermärchen für Groß und Klein. Premiere ist im Gemeindehaus.</description>
+<author>Lokalredaktion (Demo)</author>
+<category>Harburg</category><category>Kultur</category>
+<enclosure url="https://placehold.co/640x400/9b2c2c/ffffff/png?text=Harburg" type="image/png" length="0"/>
+</item>
+<item>
+<title>Konzert in Hamm: Streichquartett spielt Filmmusik</title>
+<link>https://www.ndr.de/news/b5-ndr_kultur-3</link>
+<guid>ndr_kultur-b5-3</guid>
+<pubDate>Fri, 18 Dec 2026 18:10:00 GMT</pubDate>
+<description>Ein Streichquartett spielt in Hamm Filmmusik – von Klassikern bis zu aktuellen Scores, mit Moderation.</description>
+<author>Nachrichtenredaktion (Demo)</author>
+<category>Hamm</category><category>Kultur</category>
+<enclosure url="https://placehold.co/640x400/553c9a/ffffff/png?text=Hamm" type="image/png" length="0"/>
+</item>
+<item>
+<title>Malerei-Ausstellung in Ottensen mit Werken aus der Region</title>
+<link>https://www.ndr.de/news/b5-ndr_kultur-4</link>
+<guid>ndr_kultur-b5-4</guid>
+<pubDate>Sat, 19 Dec 2026 11:30:00 GMT</pubDate>
+<description>In Ottensen stellen Künstlerinnen und Künstler aus der Region aus. Vernissage ist am Freitagabend.</description>
+<author>Presse- und Öffentlichkeitsarbeit (Demo)</author>
+<category>Ottensen</category><category>Kultur</category>
+<enclosure url="https://placehold.co/640x400/2c5282/ffffff/png?text=Ottensen" type="image/png" length="0"/>
+</item>
+<item>
+<title>Poetry Slam in Hamburg-Mitte: Junge Stimmen auf der Bühne</title>
+<link>https://www.ndr.de/news/b5-ndr_kultur-5</link>
+<guid>ndr_kultur-b5-5</guid>
+<pubDate>Thu, 05 Nov 2026 10:00:00 GMT</pubDate>
+<description>Beim Poetry Slam in Hamburg-Mitte treten junge Autorinnen und Autoren an. Das Publikum entscheidet über den Sieg.</description>
+<author>Sportredaktion (Demo)</author>
+<category>Hamburg-Mitte</category><category>Kultur</category>
+<enclosure url="https://placehold.co/640x400/975a16/ffffff/png?text=Hamburg-Mitte" type="image/png" length="0"/>
+</item>
 </channel></rss>
