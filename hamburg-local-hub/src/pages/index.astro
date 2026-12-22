@@ -12,7 +12,7 @@ const alerts = byCategory('polizei');
 const news = byCategory('nachrichten');
 const events = byCategory('veranstaltungen');
 const culture = byCategory('kultur');
-const sourcesOk = (status?.sources ?? []).filter((s: any) => s.status === 'ok').length;
+const sourcesOk = (status?.sources ?? []).filter((s: any) => s.status === 'ok' || s.status === 'skipped_not_due').length;
 const sourcesTotal = (status?.sources ?? []).length;
 const locationsKnown = new Set(items.map((i) => i.location).filter(Boolean)).size;
 const countFor = (slug: string) => byCategory(slug).length;
