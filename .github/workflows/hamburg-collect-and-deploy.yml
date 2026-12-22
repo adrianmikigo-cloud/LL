@@ -92,6 +92,10 @@ jobs:
       - name: Rebuild database (prune/dedupe/validate)
         run: python scripts/build_database.py
 
+      - name: Daten-Audit (kein Eintrag darf verloren gehen)
+        if: github.ref_name == 'main' && inputs.use_fixtures != 'true'
+        run: python scripts/audit_data.py
+
       - name: Commit updated data (only if changed)
         run: |
           git config user.name "github-actions[bot]"

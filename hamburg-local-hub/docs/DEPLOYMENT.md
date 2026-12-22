@@ -28,7 +28,7 @@ setzen und die `working-directory`-Pfade anpassen.
 
 | Workflow | Auslöser | Inhalt |
 |---|---|---|
-| `hamburg-collect-and-deploy.yml` | Zeitplan `*/15` + Push auf `main` (außer reine `data/`-Commits) + manuell | Fällige Feeds abrufen → Daten committen (nur bei Änderung, `[skip ci]`) → bauen → Pages-Deploy (nur auf `main`) |
+| `hamburg-collect-and-deploy.yml` | Zeitplan `*/15` + Push auf `main` (außer reine `data/`-Commits) + manuell | Fällige Feeds abrufen (bis zu 3 Versuche) → Datenbank bauen → **Daten-Audit** → Daten committen (nur bei Änderung, `[skip ci]`) → bauen → Pages-Deploy (nur auf `main`) |
 | `hamburg-pages-deploy.yml` | manuell | Nur bauen + deployen (aktueller Datenstand, kein Abruf) |
 | `hamburg-schedule-watchdog.yml` | Zeitplan `2,17,32,47` + manuell | Prüft, ob der Collect-Workflow in den letzten 18 Min. lief; sonst löst er ihn erneut aus (bis zu 3 Versuche) – fängt ausgefallene GitHub-Zeitpläne ab |
 | `hamburg-tests.yml` | Push/PR auf Pfade + manuell | pytest + Schema-Check + Astro-Build |

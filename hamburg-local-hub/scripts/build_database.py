@@ -72,38 +72,53 @@ def build(items: list[dict], manual: list[dict], *, now, retention: dict,
           validator, archive: list[dict] | None = None) -> tuple[list[dict], dict, list[dict]]:
     """Gibt (live_items, stats, archive_items) zurück.
 
-    Aus der Live-Liste gefallene Einträge werden nicht gelöscht, sondern in die
-    Archivliste übernommen (data/archive.json, neueste zuerst, gedeckelt über
-    retention['archive_max_items']).
+    Kein Eintrag geht verloren: Abgelaufene Einträge, Duplikat-Verlierer und
+    Überlauf über dem Live-Cap werden in die Archivliste übernommen
+    (data/archive.json, neueste zuerst, gedeckelt über
+    retention['archive_max_items']). Nur schema-ungültige Einträge fallen weg
+    (sie waren nie gültige Portal-Einträge) – der Daten-Audit meldet sie,
+    falls sie zuvor gültig im Bestand waren.
     """
     default_days = int(retention.get("default_days", 14))
     retention_days = {k: int(v) for k, v in retention.get("retention_days_by_category", {}).items()}
 
     merged = list(manual) + list(items)
-    deduped, dup_removed = deduplicate(merged)
+    deduped, removed_items = deduplicate(merged)
     kept_after_prune, pruned_count = prune_items(deduped, now, retention_days, default_days)
     kept_obj_ids = {id(x) for x in kept_after_prune}
     pruned_items = [x for x in deduped if id(x) not in kept_obj_ids]
     valid, invalid = validate_items(kept_after_prune, validator)
 
-    # Archiv zusammenführen: Bestand + neu Ausgesondertes (dedupliziert per id)
+    # Live-Cap: Ueberlauf faellt nicht weg, sondern ins Archiv.
+    valid = sort_items(valid)
+    max_total = int(retention.get("max_total_items", 600))
+    overflow_items = valid[max_total:]
+    valid = valid[:max_total]
+    live_ids = {v.get("id") for v in valid}
+
+    # Archiv zusammenführen: Bestand + alles Ausgesonderte (Ablauf, Duplikat-
+    # Verlierer, Live-Cap-Ueberlauf), dedupliziert per id. Eintraege, die
+    # weiterhin live sind (z. B. identischer Re-Fetch), werden nicht doppelt
+    # ins Archiv gelegt. So geht kein Eintrag verloren.
     previous_archive_ids = {a.get("id") for a in (archive or [])}
     archive_by_id = {a["id"]: a for a in (archive or []) if a.get("id")}
-    for pruned in pruned_items:
-        if pruned.get("id"):
-            archive_by_id[pruned["id"]] = pruned
+    extras = pruned_items + removed_items + overflow_items
+    for extra in extras:
+        eid = extra.get("id")
+        if eid and eid not in live_ids:
+            archive_by_id[eid] = extra
     archive_cap = int(retention.get("archive_max_items", 2000))
     archive_list = sort_items(list(archive_by_id.values()))[:archive_cap]
 
-    max_total = int(retention.get("max_total_items", 600))
-    valid = sort_items(valid)[:max_total]
     stats = {
         "input": len(merged),
-        "duplicates_removed": dup_removed,
+        "duplicates_removed": len(removed_items),
         "expired_removed": pruned_count,
         "invalid_removed": len(invalid),
         "kept": len(valid),
-        "archived_new": sum(1 for p in pruned_items if p.get("id") not in previous_archive_ids),
+        "archived_new": len(
+            {e["id"] for e in extras if e.get("id")} - previous_archive_ids - live_ids
+        ),
         "archived_total": len(archive_list),
     }
     return valid, stats, archive_list

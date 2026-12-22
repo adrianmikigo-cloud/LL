@@ -56,10 +56,17 @@ def _rank(item: dict) -> tuple:
     )
 
 
-def deduplicate(items: list[dict]) -> tuple[list[dict], int]:
+def deduplicate(items: list[dict]) -> tuple[list[dict], list[dict]]:
+    """Gibt (behaltene Eintraege, entfernte Duplikate) zurueck.
+
+    Die entfernten Duplikate werden vom Aufrufer ins Archiv uebernommen –
+    kein Eintrag geht verloren, auch wenn sich der Sieger eines Duplikat-
+    Konflikts zwischen Laeufen aendert (z. B. gleicher Artikel aus einer
+    neuen Quelle, die den alten Bestand verdrängt).
+    """
     kept: list[dict] = []
     by_key: dict[str, dict] = {}
-    removed = 0
+    removed_items: list[dict] = []
 
     def keys(item: dict) -> list[str]:
         ks = []
@@ -82,12 +89,15 @@ def deduplicate(items: list[dict]) -> tuple[list[dict], int]:
             for k in item_keys:
                 by_key[k] = item
             continue
-        removed += 1
-        # Besseren Eintrag behalten (z. B. Live-RSS statt Fixture mit gleichem Titel)
+        # Besseren Eintrag behalten (z. B. Live-RSS statt Fixture mit gleichem Titel);
+        # der Verlierer wandert spaeter ins Archiv statt zu verschwinden.
         if _rank(item) < _rank(conflict):
+            removed_items.append(conflict)
             kept[kept.index(conflict)] = item
             for k in keys(conflict):
                 by_key.pop(k, None)
             for k in item_keys:
                 by_key[k] = item
-    return kept, removed
+        else:
+            removed_items.append(item)
+    return kept, removed_items
