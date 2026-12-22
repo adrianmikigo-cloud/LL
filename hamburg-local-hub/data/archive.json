@@ -1,5 +1,54 @@
 [
   {
+    "id": "ln_ostholstein-cb8de6eacbbd4c33",
+    "title": "Rekordwerte: Ostsee in der Lübecker Bucht wird immer wärmer",
+    "description": "2025 und 2026 hatten die wärmsten Herbstmonate der Ostsee seit Beginn der Messungen 1990. Aktuell misst das Bundesamt für Seeschifffahrt und Hydrographie rund um Fehmarn und in der Lübecker Bucht fünf bis sechs Grad. Was der langfristige Trend bedeutet.",
+    "content_text": "Auch in Scharbeutz war die Ostsee 2026 und 2025 besonders warm, derzeit sind es rund fünf Grad. Lutz Roeßler",
+    "category": "nachrichten",
+    "subcategory": null,
+    "location": "Fehmarn",
+    "region": "Schleswig-Holstein",
+    "lat": 54.437,
+    "lng": 11.196,
+    "published_at": "2026-12-22T09:58:53Z",
+    "updated_at": "2026-12-22T09:58:53Z",
+    "event_start": null,
+    "event_end": null,
+    "address": null,
+    "price": null,
+    "image_url": "https://www.ln-online.de/resizer/v2/MKEQO5XUHNH5DMMRXYJSKF5MLQ.jpg?auth=dec438739da9b96a880772f23769aa6c0a6ceec9cd1f79dd78840d87670f52bf&quality=70&width=596",
+    "image_credit": "Lutz Roeßler",
+    "images": [
+      {
+        "url": "https://www.ln-online.de/resizer/v2/MKEQO5XUHNH5DMMRXYJSKF5MLQ.jpg?auth=dec438739da9b96a880772f23769aa6c0a6ceec9cd1f79dd78840d87670f52bf&quality=70&width=596",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
+    "image_width": null,
+    "image_height": null,
+    "author": "Sven Wehde",
+    "authors": [
+      "Sven Wehde"
+    ],
+    "comments_url": null,
+    "rights": null,
+    "source_title": null,
+    "enclosures": [],
+    "guid": "https://www.ln-online.de/lokales/ostholstein/rekordwerte-ostsee-in-der-luebecker-bucht-wird-immer-waermer-OG6B4SNDLZBJ3FEZCYVQA5OIL4.html",
+    "tags": [],
+    "language": "de",
+    "source_id": "ln_ostholstein",
+    "source_name": "Lübecker Nachrichten – Ostholstein",
+    "source_url": "https://www.ln-online.de/lokales/ostholstein/rekordwerte-ostsee-in-der-luebecker-bucht-wird-immer-waermer-OG6B4SNDLZBJ3FEZCYVQA5OIL4.html",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
+    "content_origin": "rss",
+    "content_hash": "2912c6d7df7f6c7ac562139950e359e44c580283",
+    "status": "source_only"
+  },
+  {
     "id": "shz_rendsburg-11a389f6ab03dd27",
     "title": "Elsdorf-Westermühlen: Polo-Fahrerin verhindert Frontalzusammenstoß auf der B203",
     "description": "Auf der B203 bei Elsdorf-Westermühlen hat ein Seat Arona in einer Kurve verbotenerweise überholt. Eine entgegenkommende Frau musste ausweichen – der Verursacher fuhr einfach davon.",
@@ -46,8 +95,8 @@
     "source_id": "shz_rendsburg",
     "source_name": "SHZ – Rendsburg",
     "source_url": "https://www.shz.de/lokales/rendsburg/artikel/b203-bei-elsdorf-seat-fahrer-fluechtet-nach-beinahe-unfall-51933302",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "95b6810efb26adf4f5fdb3142bd6caf7e695bf4b",
     "status": "incomplete"
@@ -59,10 +108,10 @@
     "content_text": "Bei einer Großkontrolle gerieten hauptsächlich betrunkene Auto- und E-Scooter-Fahrer ins Visier der Beamten. (Symbolbild). Axel Heimken",
     "category": "nachrichten",
     "subcategory": null,
-    "location": null,
-    "region": null,
-    "lat": null,
-    "lng": null,
+    "location": "Kiel",
+    "region": "Schleswig-Holstein",
+    "lat": 54.323,
+    "lng": 10.122,
     "published_at": "2026-12-22T09:03:22Z",
     "updated_at": "2026-12-22T09:03:22Z",
     "event_start": null,
@@ -95,11 +144,11 @@
     "source_id": "kn_ploen",
     "source_name": "Kieler Nachrichten – Kreis Plön",
     "source_url": "https://www.kn-online.de/lokales/kiel/grosskontrolle-in-kiel-und-kreis-ploen-betrunkene-im-visier-der-polizei-JJHHWC4IHFG6TK77XDYFQD55FA.html",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "21e175e804254a682427dae18429062dd86b1882",
-    "status": "incomplete"
+    "status": "source_only"
   },
   {
     "id": "shz_husum-a6ea8f2cc60602ce",
@@ -108,10 +157,10 @@
     "content_text": "Nach dem Tod ihres einjährigen Sohnes sitzt eine Frau aus dem Landgerichtsbezirk Flensburg in Untersuchungshaft. Das Gericht sieht auch den Verdacht, sie habe die Vernachlässigung vertuschen wollen.",
     "category": "nachrichten",
     "subcategory": null,
-    "location": null,
-    "region": null,
-    "lat": null,
-    "lng": null,
+    "location": "Flensburg",
+    "region": "Schleswig-Holstein",
+    "lat": 54.784,
+    "lng": 9.432,
     "published_at": "2026-12-22T08:51:39Z",
     "updated_at": "2026-12-22T08:51:39Z",
     "event_start": null,
@@ -148,11 +197,11 @@
     "source_id": "shz_husum",
     "source_name": "SHZ – Husum",
     "source_url": "https://www.shz.de/lokales/flensburg/artikel/mutter-nach-tod-ihres-sohnes-in-flensburg-wegen-mordes-angeklagt-51933041",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "3008aafc72e51b1d55d63078b7819ff1f3990f41",
-    "status": "incomplete"
+    "status": "source_only"
   },
   {
     "id": "shz_rendsburg-5ef2c1120373cca3",
@@ -161,10 +210,10 @@
     "content_text": "A215 bei Blumenthal: Ein 61-Jähriger kam am Morgen von der Fahrbahn ab. Die Ursache ist noch unklar, die Auffahrt Richtung Neumünster war zeitweise gesperrt.",
     "category": "nachrichten",
     "subcategory": null,
-    "location": null,
-    "region": null,
-    "lat": null,
-    "lng": null,
+    "location": "Neumünster",
+    "region": "Schleswig-Holstein",
+    "lat": 54.071,
+    "lng": 9.987,
     "published_at": "2026-12-22T06:36:34Z",
     "updated_at": "2026-12-22T06:36:34Z",
     "event_start": null,
@@ -202,11 +251,11 @@
     "source_id": "shz_rendsburg",
     "source_name": "SHZ – Rendsburg",
     "source_url": "https://www.shz.de/lokales/rendsburg/artikel/unfall-auf-der-a215-bei-blumenthal-auffahrt-gesperrt-51932746",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "cb18000d4aee5c0ec3031a731304ff3dbf48fa03",
-    "status": "incomplete"
+    "status": "source_only"
   },
   {
     "id": "shz_neumuenster-5ef2c1120373cca3",
@@ -215,10 +264,10 @@
     "content_text": "A215 bei Blumenthal: Ein 61-Jähriger kam am Morgen von der Fahrbahn ab. Die Ursache ist noch unklar, die Auffahrt Richtung Neumünster war zeitweise gesperrt.",
     "category": "nachrichten",
     "subcategory": null,
-    "location": null,
-    "region": null,
-    "lat": null,
-    "lng": null,
+    "location": "Neumünster",
+    "region": "Schleswig-Holstein",
+    "lat": 54.071,
+    "lng": 9.987,
     "published_at": "2026-12-22T06:36:34Z",
     "updated_at": "2026-12-22T06:36:34Z",
     "event_start": null,
@@ -256,11 +305,11 @@
     "source_id": "shz_neumuenster",
     "source_name": "SHZ – Neumünster",
     "source_url": "https://www.shz.de/lokales/rendsburg/artikel/unfall-auf-der-a215-bei-blumenthal-auffahrt-gesperrt-51932746",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "cb18000d4aee5c0ec3031a731304ff3dbf48fa03",
-    "status": "incomplete"
+    "status": "source_only"
   },
   {
     "id": "shz_rendsburg-9d7af1e607ef8834",
@@ -319,6 +368,7 @@
     "id": "shz_kiel-9d7af1e607ef8834",
     "title": "„Jugend im Kreistag“ in Rendsburg: Hier können Schüler Demokratie selbst ausprobieren",
     "description": "Wie entstehen Anträge, und wie läuft eine Debatte im Kreistag ab? Jugendliche aus Rendsburg-Eckernförde probieren das im Februar 2027 selbst aus.",
+    "content_text": "Wie entstehen Anträge, und wie läuft eine Debatte im Kreistag ab? Jugendliche aus Rendsburg-Eckernförde probieren das im Februar 2027 selbst aus.",
     "category": "nachrichten",
     "subcategory": null,
     "location": null,
@@ -331,9 +381,26 @@
     "event_end": null,
     "address": null,
     "price": null,
-    "image_url": "https://images.noz-mhn.de/img/51932664/crop/cbase_16_9-w1820-h1022/1279917804/244873311/img-3320.jpg",
-    "image_credit": "Kreis Rendsburg-Eckernförde",
+    "image_url": "https://images.noz-mhn.de/img/51932961/crop/cbase_16_9-w1820-h1022/1488258200/2006743302/1158.jpg",
+    "image_credit": "Daniel Sahler",
+    "images": [
+      {
+        "url": "https://images.noz-mhn.de/img/51932961/crop/cbase_16_9-w1820-h1022/1488258200/2006743302/1158.jpg",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
+    "image_width": null,
+    "image_height": null,
     "author": "Nina Jahnel",
+    "authors": [
+      "Nina Jahnel"
+    ],
+    "comments_url": null,
+    "rights": null,
+    "source_title": null,
+    "enclosures": [],
     "guid": "https://www.shz.de/51932641",
     "tags": [
       "Rendsburg",
@@ -344,8 +411,8 @@
     "source_id": "shz_kiel",
     "source_name": "SHZ – Kiel",
     "source_url": "https://www.shz.de/lokales/rendsburg/artikel/jugend-im-kreistag-2027-politik-erleben-in-rendsburg-51932641",
-    "fetched_at": "2026-12-22T07:19:52.438385Z",
-    "expires_at": "2027-01-21T07:19:52.438385Z",
+    "fetched_at": "2026-12-22T09:22:10.976665Z",
+    "expires_at": "2027-01-21T09:22:10.976665Z",
     "content_origin": "rss",
     "content_hash": "a081554a85b672f8f72b9106c61b82ff6ca4e0df",
     "status": "incomplete"
@@ -571,10 +638,10 @@
     "content_text": "Immer informiert: Aktuelle Polizeimeldungen aus Lübeck und der Region lesen Sie in unserem Liveticker. Lutz Roeßler",
     "category": "nachrichten",
     "subcategory": null,
-    "location": null,
-    "region": null,
-    "lat": null,
-    "lng": null,
+    "location": "Lübeck",
+    "region": "Schleswig-Holstein",
+    "lat": 53.869,
+    "lng": 10.686,
     "published_at": "2026-12-22T05:16:30Z",
     "updated_at": "2026-12-22T05:16:30Z",
     "event_start": null,
@@ -605,11 +672,11 @@
     "source_id": "ln_luebeck",
     "source_name": "Lübecker Nachrichten – Lübeck",
     "source_url": "https://www.ln-online.de/der-norden/luebeck-und-sh-polizeimeldungen-und-verkehrsnachrichten-unfaelle-feuer-verbrechen-im-liveticker-S7Z7LK7A5ZDPBA32MDFOOKCGLU.html",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "024d25a3772b603e87a1c4f733af58e87fd821fd",
-    "status": "incomplete"
+    "status": "source_only"
   },
   {
     "id": "ln_herzogtum_lauenburg-9a75e9c202291e9a",
@@ -618,10 +685,10 @@
     "content_text": "Immer informiert: Aktuelle Polizeimeldungen aus Lübeck und der Region lesen Sie in unserem Liveticker. Lutz Roeßler",
     "category": "nachrichten",
     "subcategory": null,
-    "location": null,
-    "region": null,
-    "lat": null,
-    "lng": null,
+    "location": "Lübeck",
+    "region": "Schleswig-Holstein",
+    "lat": 53.869,
+    "lng": 10.686,
     "published_at": "2026-12-22T05:16:30Z",
     "updated_at": "2026-12-22T05:16:30Z",
     "event_start": null,
@@ -652,11 +719,11 @@
     "source_id": "ln_herzogtum_lauenburg",
     "source_name": "Lübecker Nachrichten – Herzogtum Lauenburg",
     "source_url": "https://www.ln-online.de/der-norden/luebeck-und-sh-polizeimeldungen-und-verkehrsnachrichten-unfaelle-feuer-verbrechen-im-liveticker-S7Z7LK7A5ZDPBA32MDFOOKCGLU.html",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "024d25a3772b603e87a1c4f733af58e87fd821fd",
-    "status": "incomplete"
+    "status": "source_only"
   },
   {
     "id": "ln_ostholstein-9a75e9c202291e9a",
@@ -665,10 +732,10 @@
     "content_text": "Immer informiert: Aktuelle Polizeimeldungen aus Lübeck und der Region lesen Sie in unserem Liveticker. Lutz Roeßler",
     "category": "nachrichten",
     "subcategory": null,
-    "location": null,
-    "region": null,
-    "lat": null,
-    "lng": null,
+    "location": "Lübeck",
+    "region": "Schleswig-Holstein",
+    "lat": 53.869,
+    "lng": 10.686,
     "published_at": "2026-12-22T05:16:30Z",
     "updated_at": "2026-12-22T05:16:30Z",
     "event_start": null,
@@ -699,10 +766,57 @@
     "source_id": "ln_ostholstein",
     "source_name": "Lübecker Nachrichten – Ostholstein",
     "source_url": "https://www.ln-online.de/der-norden/luebeck-und-sh-polizeimeldungen-und-verkehrsnachrichten-unfaelle-feuer-verbrechen-im-liveticker-S7Z7LK7A5ZDPBA32MDFOOKCGLU.html",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "024d25a3772b603e87a1c4f733af58e87fd821fd",
+    "status": "source_only"
+  },
+  {
+    "id": "ndr_hamburg-8a8c628b8f5bda10",
+    "title": "Große Gefühle auf kleinem Raum: 30 Jahre Kammeroper",
+    "description": "Seit 1996 zieht das ungewöhnliche Opernhaus ein Publikum an, das beides will: exzellente Unterhaltung und die Nähe zur Bühne.",
+    "content_text": "Seit 1996 zieht das ungewöhnliche Opernhaus ein Publikum an, das beides will: exzellente Unterhaltung und die Nähe zur Bühne.[ mehr ]",
+    "category": "nachrichten",
+    "subcategory": null,
+    "location": null,
+    "region": null,
+    "lat": null,
+    "lng": null,
+    "published_at": "2026-12-21T19:42:00Z",
+    "updated_at": "2026-12-21T19:42:00Z",
+    "event_start": null,
+    "event_end": null,
+    "address": null,
+    "price": null,
+    "image_url": null,
+    "image_credit": null,
+    "images": [
+      {
+        "url": "https://images.ndr.de/image/c4e5d0b6-e874-42a9-9e50-850424d748d4/AAABopog0Yk/AAABnSSvrFg/16x9-big/screenshot-281016.jpg?width=1920",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
+    "image_width": null,
+    "image_height": null,
+    "author": null,
+    "authors": [],
+    "comments_url": null,
+    "rights": null,
+    "source_title": null,
+    "enclosures": [],
+    "guid": "02b66bbf-7aea-42ee-9c5b-87fdf7ab13f1",
+    "tags": [],
+    "language": "de",
+    "source_id": "ndr_hamburg",
+    "source_name": "NDR Hamburg",
+    "source_url": "https://www.ndr.de/fernsehen/sendungen/hamburg_journal/grosse-momente-auf-kleinem-raum-30-jahre-kammeroper,hamj-17694.html",
+    "fetched_at": "2026-12-22T10:06:59.132888Z",
+    "expires_at": "2027-01-21T10:06:59.132888Z",
+    "content_origin": "rss",
+    "content_hash": "a8fb92376164d7410103e163ce950cbd7ec65fa3",
     "status": "incomplete"
   },
   {
@@ -792,10 +906,10 @@
     "content_text": "Das Terminal des Flughafens Rostock-Laage: Der Betreiber steht jetzt unter Aufsicht einer Insolvenzverwalterin. Bernd Wüstneck",
     "category": "nachrichten",
     "subcategory": null,
-    "location": null,
-    "region": null,
-    "lat": null,
-    "lng": null,
+    "location": "Rostock",
+    "region": "Mecklenburg-Vorpommern",
+    "lat": 54.092,
+    "lng": 12.139,
     "published_at": "2026-12-21T19:22:27Z",
     "updated_at": "2026-12-21T19:22:27Z",
     "event_start": null,
@@ -828,11 +942,11 @@
     "source_id": "oz_rostock",
     "source_name": "Ostsee-Zeitung – Rostock",
     "source_url": "https://www.ostsee-zeitung.de/lokales/rostock/flughafen-rostock-laage-meldet-insolvenz-an-gericht-setzt-insolvenzverwalterin-ein-NDPEHNRLWZHHHHXYF4CEVKTB7Y.html",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "76e516becd47e53667f63f2b518b7b04e5ed2221",
-    "status": "incomplete"
+    "status": "source_only"
   },
   {
     "id": "kn_ploen-b809283a3497868b",
@@ -1019,10 +1133,10 @@
     "content_text": "Wegen Arbeiten auf der A1 wird diese am Montagabend in Richtung Norden auf einem Abschnitt gesperrt: Vor dem Dreieck Bad Schwartau wird der Verkehr umgeleitet. Am Dienstag folgen weitere Arbeiten zwischen Ratekau und Pansdorf. (Symbolbild). Jan Woitas",
     "category": "verkehr",
     "subcategory": null,
-    "location": null,
-    "region": null,
-    "lat": null,
-    "lng": null,
+    "location": "Fehmarn",
+    "region": "Schleswig-Holstein",
+    "lat": 54.437,
+    "lng": 11.196,
     "published_at": "2026-12-21T11:48:58Z",
     "updated_at": "2026-12-21T11:48:58Z",
     "event_start": null,
@@ -1055,11 +1169,11 @@
     "source_id": "ln_ostholstein",
     "source_name": "Lübecker Nachrichten – Ostholstein",
     "source_url": "https://www.ln-online.de/lokales/ostholstein/a1-sperrung-bei-bad-schwartau-sereetz-ratekau-pansdorf-richtung-fehmarn-7XGGM3PMJJFSDPJQKEU57M3NNE.html",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "f27d5721e3af214bc642d597ad00110b532d46a7",
-    "status": "incomplete"
+    "status": "source_only"
   },
   {
     "id": "ln_herzogtum_lauenburg-754f480acfcfd84c",
@@ -1104,8 +1218,8 @@
     "source_id": "ln_herzogtum_lauenburg",
     "source_name": "Lübecker Nachrichten – Herzogtum Lauenburg",
     "source_url": "https://www.ln-online.de/lokales/stormarn/reinbek-obert-und-ellermann-feiern-weihnachten-und-silvester-im-waldhaus-VNF4HZRCU5DC5MEHD4IEGKX7KQ.html",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "04ab73107d5749ad81dc639a7c6f6eae7b72550d",
     "status": "source_only"
@@ -1309,8 +1423,8 @@
     "source_id": "shz_husum",
     "source_name": "SHZ – Husum",
     "source_url": "https://www.shz.de/lokales/flensburg/artikel/nospa-alle-40-standorte-sollen-bleiben-millionen-fuer-kommunen-51927033",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "79afeb9141578d40fe1116c00dcc9a150a8f28a7",
     "status": "incomplete"
@@ -1369,8 +1483,8 @@
     "source_id": "shz_schleswig",
     "source_name": "SHZ – Schleswig",
     "source_url": "https://www.shz.de/lokales/flensburg/artikel/nospa-alle-40-standorte-sollen-bleiben-millionen-fuer-kommunen-51927033",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "79afeb9141578d40fe1116c00dcc9a150a8f28a7",
     "status": "incomplete"
@@ -1382,10 +1496,10 @@
     "content_text": "Martin Turowski betreibt das Burgtheater in Ratzeburg in jetziger Form seit 2004. Sandra Freundt",
     "category": "kultur",
     "subcategory": null,
-    "location": null,
-    "region": null,
-    "lat": null,
-    "lng": null,
+    "location": "Bad Oldesloe",
+    "region": "Ost",
+    "lat": 53.812,
+    "lng": 10.377,
     "published_at": "2026-12-20T16:00:01Z",
     "updated_at": "2026-12-20T16:00:01Z",
     "event_start": null,
@@ -1418,11 +1532,11 @@
     "source_id": "ln_herzogtum_lauenburg",
     "source_name": "Lübecker Nachrichten – Herzogtum Lauenburg",
     "source_url": "https://www.ln-online.de/lokales/stormarn/trotz-netflix-und-co-warum-das-kino-sein-bestes-jahr-seit-langem-feiert-XENBSIQQ2ZDBLG47MVGYRGOJTA.html",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "2558fb9298a42c9fafadc0f28dc0b00a693e3bcb",
-    "status": "incomplete"
+    "status": "source_only"
   },
   {
     "id": "ln_luebeck-32151db10a9b934a",
@@ -1431,10 +1545,10 @@
     "content_text": "Die Andreaskirche in Kuddewörde wurde um 1500 aus Feld- und Backsteinen gebaut. Dort ist die Leiche von Jörgen von der Lieth verschwunden. Der Turm wurde 1959 errichtet, ebenfalls aus Feldsteinen, und erhielt 1995 eine Verkleidung aus Kupfer.. Rabea Osol",
     "category": "nachrichten",
     "subcategory": null,
-    "location": null,
-    "region": null,
-    "lat": null,
-    "lng": null,
+    "location": "Lübeck",
+    "region": "Schleswig-Holstein",
+    "lat": 53.869,
+    "lng": 10.686,
     "published_at": "2026-12-20T10:49:00Z",
     "updated_at": "2026-12-20T10:49:00Z",
     "event_start": null,
@@ -1467,11 +1581,11 @@
     "source_id": "ln_luebeck",
     "source_name": "Lübecker Nachrichten – Lübeck",
     "source_url": "https://www.ln-online.de/lokales/ostholstein/muenzfaelscherei-in-kuddewoerde-1584-junker-entwischt-dem-herzog-LHQADPD5YJFWROICH5OPGTKCXM.html",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "0f5585f3f4a1bb9be9788147ce730d2084d93191",
-    "status": "incomplete"
+    "status": "source_only"
   },
   {
     "id": "ln_herzogtum_lauenburg-32151db10a9b934a",
@@ -1480,10 +1594,10 @@
     "content_text": "Die Andreaskirche in Kuddewörde wurde um 1500 aus Feld- und Backsteinen gebaut. Dort ist die Leiche von Jörgen von der Lieth verschwunden. Der Turm wurde 1959 errichtet, ebenfalls aus Feldsteinen, und erhielt 1995 eine Verkleidung aus Kupfer.. Rabea Osol",
     "category": "nachrichten",
     "subcategory": null,
-    "location": null,
-    "region": null,
-    "lat": null,
-    "lng": null,
+    "location": "Lübeck",
+    "region": "Schleswig-Holstein",
+    "lat": 53.869,
+    "lng": 10.686,
     "published_at": "2026-12-20T10:49:00Z",
     "updated_at": "2026-12-20T10:49:00Z",
     "event_start": null,
@@ -1516,11 +1630,11 @@
     "source_id": "ln_herzogtum_lauenburg",
     "source_name": "Lübecker Nachrichten – Herzogtum Lauenburg",
     "source_url": "https://www.ln-online.de/lokales/ostholstein/muenzfaelscherei-in-kuddewoerde-1584-junker-entwischt-dem-herzog-LHQADPD5YJFWROICH5OPGTKCXM.html",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "0f5585f3f4a1bb9be9788147ce730d2084d93191",
-    "status": "incomplete"
+    "status": "source_only"
   },
   {
     "id": "ln_ostholstein-32151db10a9b934a",
@@ -1529,10 +1643,10 @@
     "content_text": "Die Andreaskirche in Kuddewörde wurde um 1500 aus Feld- und Backsteinen gebaut. Dort ist die Leiche von Jörgen von der Lieth verschwunden. Der Turm wurde 1959 errichtet, ebenfalls aus Feldsteinen, und erhielt 1995 eine Verkleidung aus Kupfer.. Rabea Osol",
     "category": "nachrichten",
     "subcategory": null,
-    "location": null,
-    "region": null,
-    "lat": null,
-    "lng": null,
+    "location": "Lübeck",
+    "region": "Schleswig-Holstein",
+    "lat": 53.869,
+    "lng": 10.686,
     "published_at": "2026-12-20T10:49:00Z",
     "updated_at": "2026-12-20T10:49:00Z",
     "event_start": null,
@@ -1565,11 +1679,11 @@
     "source_id": "ln_ostholstein",
     "source_name": "Lübecker Nachrichten – Ostholstein",
     "source_url": "https://www.ln-online.de/lokales/ostholstein/muenzfaelscherei-in-kuddewoerde-1584-junker-entwischt-dem-herzog-LHQADPD5YJFWROICH5OPGTKCXM.html",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "0f5585f3f4a1bb9be9788147ce730d2084d93191",
-    "status": "incomplete"
+    "status": "source_only"
   },
   {
     "id": "fc_st_pauli-3db9e6cd89dcbf41",
@@ -1590,7 +1704,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/FCSP-am-WE/2627/FCSP_YD-3151.jpg?v=1797515877%2C0.5298%2C0.4668",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -1605,8 +1726,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/fcsp-am-wochenende-kw51-2026",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "c1142adfea7a5c778079d72f50552a2cf5516708",
     "status": "incomplete"
@@ -1647,8 +1768,8 @@
     "source_id": "presseportal_polizei_hamburg",
     "source_name": "Polizei Hamburg (Presseportal)",
     "source_url": "https://www.presseportal.de/blaulicht/pm/6337/6408628",
-    "fetched_at": "2026-12-22T10:06:59.132888Z",
-    "expires_at": "2026-12-29T10:06:59.132888Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2026-12-29T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "f2fdbd6a71235ec1c43865a39c4d2bdc76237b96",
     "status": "official"
@@ -1689,8 +1810,8 @@
     "source_id": "presseportal_polizei_hamburg",
     "source_name": "Polizei Hamburg (Presseportal)",
     "source_url": "https://www.presseportal.de/blaulicht/pm/6337/6408626",
-    "fetched_at": "2026-12-22T10:06:59.132888Z",
-    "expires_at": "2026-12-29T10:06:59.132888Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2026-12-29T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "507154277ea42648369b7f101a979fec299951af",
     "status": "official"
@@ -1731,8 +1852,8 @@
     "source_id": "presseportal_polizei_hamburg",
     "source_name": "Polizei Hamburg (Presseportal)",
     "source_url": "https://www.presseportal.de/blaulicht/pm/6337/6408451",
-    "fetched_at": "2026-12-22T10:06:59.132888Z",
-    "expires_at": "2026-12-29T10:06:59.132888Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2026-12-29T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "af14757f8d3d8c31c542382ecf7271e0215e8a69",
     "status": "official"
@@ -1756,7 +1877,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/FCSP-am-WE/2627/HEV02207.jpg?v=1796905252%2C0.5316%2C0.5243",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -1771,8 +1899,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/fcsp-am-wochenende-kw50-2026",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "5ebf72a5a24cca74c8a4b9090e109580832543a6",
     "status": "incomplete"
@@ -1796,7 +1924,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/FCSP-am-WE/IMG_4662.jpg?v=1773329161%2C0.5038%2C0.4183",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -1811,8 +1946,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/fcsp-am-wochenende-kw49-2026",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "64f0cff7a6fb5d3187cfc52051af790d3af0da86",
     "status": "incomplete"
@@ -1853,8 +1988,8 @@
     "source_id": "presseportal_feuerwehr_hamburg",
     "source_name": "Feuerwehr Hamburg (Presseportal)",
     "source_url": "https://www.presseportal.de/blaulicht/pm/82522/6402565",
-    "fetched_at": "2026-12-22T10:06:59.132888Z",
-    "expires_at": "2026-12-29T10:06:59.132888Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2026-12-29T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "0c659fe12582272478e77a3732522c428d472d28",
     "status": "official"
@@ -1895,8 +2030,8 @@
     "source_id": "presseportal_feuerwehr_hamburg",
     "source_name": "Feuerwehr Hamburg (Presseportal)",
     "source_url": "https://www.presseportal.de/blaulicht/pm/82522/6400375",
-    "fetched_at": "2026-12-22T10:06:59.132888Z",
-    "expires_at": "2026-12-29T10:06:59.132888Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2026-12-29T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "59f543629170475bea4b697fea5f00219057d3e7",
     "status": "official"
@@ -1950,7 +2085,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/FCSP-am-WE/2627/FCSP_YD-3268.jpg?v=1795698512%2C0.4218%2C0.5663",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -1965,8 +2107,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/fcsp-am-wochenende-kw48-2026",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "7f682a38f10aa4bf90854bca0ca5b11789fa34e1",
     "status": "incomplete"
@@ -2037,8 +2179,8 @@
     "source_id": "presseportal_feuerwehr_hamburg",
     "source_name": "Feuerwehr Hamburg (Presseportal)",
     "source_url": "https://www.presseportal.de/blaulicht/pm/82522/6396832",
-    "fetched_at": "2026-12-22T10:06:59.132888Z",
-    "expires_at": "2026-12-29T10:06:59.132888Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2026-12-29T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "2681bb774566c8c90c2de2330b02cade0670efbb",
     "status": "official"
@@ -2062,7 +2204,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Fu%C3%9Fball/1-Profis/Saison-2026-2027/1-Ligaspiele-Pokalspiele/05-Wolfsburg-H/HEV00977.jpg?v=1795165133%2C0.3721%2C0.5345",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -2077,8 +2226,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/vorbericht-heimspiel-vfl-bochum-2627",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "e1959171f9a9291171e9015cddccc37bcb7b59f4",
     "status": "incomplete"
@@ -2102,7 +2251,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Nachhaltigkeit-SVN/Awareness/Aktionsspieltag-Bochum-2627/Collage-Aktionsspieltag-Bochum.jpg?v=1795163313",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -2117,8 +2273,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/aktionsspieltag-zu-kinderrechten-und-patriarchaler-gewalt-gegen-bochum",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "9ae4b56b1e0b996e71d126f82480b7f850867b5c",
     "status": "source_only"
@@ -2142,7 +2298,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/FCSP-am-WE/FCS05680.jpg?v=1761215602%2C0.5355%2C0.4194",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -2157,8 +2320,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/fcsp-am-wochenende-kw47-2",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "340263f9687466f8532c58ca3a9b2a31e673f4a0",
     "status": "source_only"
@@ -2199,8 +2362,8 @@
     "source_id": "presseportal_feuerwehr_hamburg",
     "source_name": "Feuerwehr Hamburg (Presseportal)",
     "source_url": "https://www.presseportal.de/blaulicht/pm/82522/6394263",
-    "fetched_at": "2026-12-22T10:06:59.132888Z",
-    "expires_at": "2026-12-29T10:06:59.132888Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2026-12-29T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "d6185db47c432fe785d5a56d955707c97bafbe03",
     "status": "official"
@@ -2224,7 +2387,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Fu%C3%9Fball/1-Profis/Saison-2026-2027/Cheftrainer/Training/HEN08181.jpg?v=1794831085%2C0.5411%2C0.4003",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -2239,8 +2409,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/cheftrainer-marcel-rapp-vor-heimspiel-vfl-bochum-2627",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "0da1ad77cd175a37aa8c789015dc1c4fe330d7d7",
     "status": "incomplete"
@@ -2264,7 +2434,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Verein/SPSC_9x16_03.jpg?v=1789485025%2C0.5%2C0.5",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -2279,8 +2456,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/der-st-pauli-song-contest-praesentiert-die-top-5",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "866cb105e47214049fde3de6628061cf99a6e3bd",
     "status": "source_only"
@@ -2304,7 +2481,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Fu%C3%9Fball/1-Profis/Saison-2026-2027/Gegner/Bochum/2627_MD02_EBSBOC_BS_043.jpg?v=1794323073%2C0.6953%2C0.3123",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -2319,8 +2503,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/gegnercheck-heimspiel-vfl-bochum-2627",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "2d15caed4ce3408291f95a052b0d3cff5c83627e",
     "status": "incomplete"
@@ -2344,7 +2528,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Fu%C3%9Fball/2-Nachwuchs/Saison-2026-2027/Leistungsbereich/FCSP_YD-09199.jpg?v=1794998572%2C0.6966%2C0.3508",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -2359,8 +2550,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/fc-st-pauli-siegt-auch-im-zweiten-spiel-der-bundesliga-talent-series",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "9dc471b0251bfdde2cd6adc583c3898193402cc4",
     "status": "source_only"
@@ -2401,8 +2592,8 @@
     "source_id": "presseportal_feuerwehr_hamburg",
     "source_name": "Feuerwehr Hamburg (Presseportal)",
     "source_url": "https://www.presseportal.de/blaulicht/pm/82522/6393058",
-    "fetched_at": "2026-12-22T10:06:59.132888Z",
-    "expires_at": "2026-12-29T10:06:59.132888Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2026-12-29T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "f1a57cf3574f656447922b65aeca1a7bc4df6768",
     "status": "official"
@@ -2426,7 +2617,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Fu%C3%9Fball/1-Profis/Saison-2026-2027/Nationalspieler/Jones/DSC04181.jpg?v=1794845462%2C0.5654%2C0.446",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -2441,8 +2639,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/zusammenfassung-nationalspieler-laenderspiele-nov-2026",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "ef2507d7e207aaab56b735877413ef19b9a1a362",
     "status": "incomplete"
@@ -2543,7 +2741,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Fu%C3%9Fball/1-Profis/Saison-2026-2027/Mannschaft/Nemeth/FCS00616.jpg?v=1794829062%2C0.4341%2C0.504",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -2558,8 +2763,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/presserunde-david-nemeth-heimspiel-vfl-bochum-2627",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "4b24ea7ee96140790c27889511bc3976e9b7b38d",
     "status": "incomplete"
@@ -2605,8 +2810,8 @@
     "source_id": "mopo_hamburg",
     "source_name": "MOPO – Hamburger Morgenpost",
     "source_url": "https://www.mopo.de/advertorial/zwei-maerkte-zum-wohlfuehlen-wintertreff-winterhude-und-adventszeit-st-markus/5085545",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "8bcd3b062ddfc02cc6a180115dd71d8ac8904422",
     "status": "source_only"
@@ -2652,8 +2857,8 @@
     "source_id": "mopo_hamburg",
     "source_name": "MOPO – Hamburger Morgenpost",
     "source_url": "https://www.mopo.de/advertorial/eisstockschiessen-hot-cider-djs-wintergarten-st-pauli-startet-in-die-adventszeit/5085422",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "bf0381d10adef2129758fc26f9105bc1966426cf",
     "status": "source_only"
@@ -2677,7 +2882,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Verein/Veranstaltungen-Events-Reisen/FCSP-in-Auschwitz-2026/STP2276.jpg?v=1794838628%2C0.509%2C0.3483",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -2692,8 +2904,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/fc-st-pauli-setzt-sich-bei-vereinsreise-nach-auschwitz-mit-der-eigenen-geschichte-auseinander",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "20edc978bf7086d611573fa850fd9df777d4ba1c",
     "status": "source_only"
@@ -2717,7 +2929,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Millerntor/Stadion/Steinwappen/Steinwappen-FCSP.jpg?v=1760093762%2C0.4938%2C0.4261",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -2732,8 +2951,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/freiwilliges-soziales-jahr-oder-bundesfreiwilligendienst-beim-fc-st-pauli-2728",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "3e421000c12d553a20011e544a7501d99a3f1195",
     "status": "source_only"
@@ -2774,8 +2993,8 @@
     "source_id": "presseportal_feuerwehr_hamburg",
     "source_name": "Feuerwehr Hamburg (Presseportal)",
     "source_url": "https://www.presseportal.de/blaulicht/pm/82522/6391815",
-    "fetched_at": "2026-12-22T10:06:59.132888Z",
-    "expires_at": "2026-12-29T10:06:59.132888Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2026-12-29T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "137da503c1084187c84ae3199f18e84cfde663c9",
     "status": "official"
@@ -2799,7 +3018,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Fu%C3%9Fball/2-Nachwuchs/Saison-2026-2027/Leistungsbereich/NH_FCStPauliU19_1FCMagdeburgU19_DFBNachwuchsliga_14112026_064.jpg?v=1794818611%2C0.4353%2C0.4797",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -2814,8 +3040,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/yr-nachberichte-kw47-2026",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "f4bcb6688daad6417a8bd1dbb23348dcc36056ba",
     "status": "incomplete"
@@ -2839,7 +3065,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Abteilungen/Frauenfu%C3%9Fball/0-Saison-2026-2027/Ligaspiele/11_Eimsb%C3%BCttel_Heim/Aufmacher.jpeg?v=1794826842%2C0.5331%2C0.5395",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -2854,8 +3087,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/spielbericht-1-frauen-eimsbuetteler-tv-heimspiel-2627",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "40cf6483b0a1ffe8f9d72a47ac1d45b7164e331a",
     "status": "source_only"
@@ -2879,7 +3112,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Business/Sponsoren/Sallos/Ticket-Gewinnspiel-Ende-2026/SALLOS_Gewinnspiel_1500x2000_v02.jpg?v=1794818186%2C0.5233%2C0.5539",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -2894,8 +3134,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/ticket-gewinnspiel-fc-st-pauli-sallos",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "771ba2f42f6c75dd58c47d8b885b0852f5cd151c",
     "status": "source_only"
@@ -2919,7 +3159,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Verein/Mitgliederversammlung/2026/Allgemein/FCSP_YD-00078.jpg?v=1794678838%2C0.5285%2C0.3888",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -2934,8 +3181,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/antraege-mitgliederversammlung-2026",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "a73197ef7504e525c4c56c8887c1c89001879341",
     "status": "incomplete"
@@ -2959,7 +3206,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Verein/Mitgliederversammlung/2026/Allgemein/FCSP_YD-00052.jpg?v=1794675502%2C0.3267%2C0.3224",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -2974,8 +3228,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/mitglieder-stimmen-antrag-zur-professionalisierung-der-1-frauen-zu",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "07844dcc79c943c4e89acfbe3a3fb9be41c689df",
     "status": "source_only"
@@ -2999,7 +3253,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Verein/Mitgliederversammlung/2026/Ehrungen/FCSP_YD-09931.jpg?v=1794672977",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -3014,8 +3275,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/ehrungen-mitgliederversammlung-2026",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "f6910c0f614b1680014dd23df7c44f8b24b2b3b0",
     "status": "incomplete"
@@ -3039,7 +3300,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Verein/Mitgliederversammlung/2026/AR-Deumelandt/FCSP_YD-09735.jpg?v=1794668988%2C0.4879%2C0.381",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -3054,8 +3322,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/wahl-aufsichtsrat-mitgliederversammlung-2026",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "773f60fdfa47a429092aa3d95d31c6395889a7ad",
     "status": "incomplete"
@@ -3079,7 +3347,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Verein/Mitgliederversammlung/2026/AR-Deumelandt/WITTERS_2387769.jpg?v=1794659408%2C0.6908%2C0.2698",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -3094,8 +3369,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/berichte-aufsichtsrat-amateurvorstand-afm-ehrenrat-mv-2026",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "db70af25dfb194575fe2dab64dde0aca20921b87",
     "status": "incomplete"
@@ -3119,7 +3394,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Verein/Mitgliederversammlung/2026/G%C3%B6ttlich/FCS07126.jpg?v=1794654247%2C0.4454%2C0.2716",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -3134,8 +3416,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/bericht-praesidium-mitgliederversammlung-2026",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "237d2db880071ecbab66fedd71bd66d1f1a7d7e2",
     "status": "source_only"
@@ -3159,7 +3441,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Millerntor/Stadion/Steinwappen/FCSP-Steinwappen.jpg?v=1757424869%2C0.5027%2C0.4148",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -3174,8 +3463,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/fc-st-pauli-geschaeftsbilanz-2526",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "ab25459738b1432427d4c2f3b2ca4dfc3528c3d9",
     "status": "source_only"
@@ -3199,7 +3488,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/FCSP-am-WE/DSC2096.jpg?v=1794568079%2C0.4489%2C0.5238",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -3214,8 +3510,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/fcsp-am-wochenende-kw46-2026",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "9cfcd9824dc1a768ca95f3e07f855017a52c8721",
     "status": "source_only"
@@ -3239,7 +3535,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Fu%C3%9Fball/1-Profis/Saison-2026-2027/Mannschaft/Pyrka/WITTERS_2371943.jpg?v=1791281451%2C0.5431%2C0.2179",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -3254,8 +3557,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/kiezkicker-auf-laenderspielreise-november-2026",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "5efb8e86e74d60e3c3aaac3b8d75e9d7eda7951b",
     "status": "incomplete"
@@ -3296,8 +3599,8 @@
     "source_id": "presseportal_feuerwehr_hamburg",
     "source_name": "Feuerwehr Hamburg (Presseportal)",
     "source_url": "https://www.presseportal.de/blaulicht/pm/82522/6389580",
-    "fetched_at": "2026-12-22T10:06:59.132888Z",
-    "expires_at": "2026-12-29T10:06:59.132888Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2026-12-29T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "8745fd00d2ebaf5fadca18b54495b72f380a8283",
     "status": "official"
@@ -3338,8 +3641,8 @@
     "source_id": "presseportal_feuerwehr_hamburg",
     "source_name": "Feuerwehr Hamburg (Presseportal)",
     "source_url": "https://www.presseportal.de/blaulicht/pm/82522/6389491",
-    "fetched_at": "2026-12-22T10:06:59.132888Z",
-    "expires_at": "2026-12-29T10:06:59.132888Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2026-12-29T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "a76a51e51681b1d8c76aa52cd0e2cee31326dbc1",
     "status": "official"
@@ -3363,7 +3666,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Millerntor/Stadion/Allgemeine-Fotos/WITTERS_2236736.jpg?v=1767616293%2C0.5241%2C0.5658",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -3378,8 +3688,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/ticket-infos-heimspiel-hertha-bsc-2627",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "1c1feb7fb65f0750669cb30d06763405cc0ba033",
     "status": "incomplete"
@@ -3403,7 +3713,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Verein/St.-Pauli-Song-Contest/sued.jpg?v=1793954996%2C0.5134%2C0.6516",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -3418,8 +3735,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/die-top-25-des-st-pauli-song-contests",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "e324d75c295194656fd9571746ea34d9e9ad05d1",
     "status": "source_only"
@@ -3473,7 +3790,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Fu%C3%9Fball/1-Profis/Saison-2026-2027/Mannschaft/Jansson/WITTERS_2384731.jpg?v=1794228588%2C0.4682%2C0.3238",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -3488,8 +3812,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/presserunde-rony-jansson-laenderspielpause-november-2026",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "2560ed2c02cdf389cc44adbe2dd99797a126ccba",
     "status": "source_only"
@@ -3513,7 +3837,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Fu%C3%9Fball/1-Profis/Saison-2026-2027/Gegner/Osnabr%C3%BCck/2627_MD02_OSNFCM_OH_241.jpg?v=1792396195",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -3528,8 +3859,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/ticket-infos-zum-spiel-beim-vfl-osnabrueck-2627",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "cbc5a9620a91a3953c002d9b5959765d3aefacf9",
     "status": "source_only"
@@ -3553,7 +3884,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Millerntor/Stadion/Steinwappen/IMG_2619.jpg?v=1771399756%2C0.4937%2C0.4936",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -3568,8 +3906,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/das-health-bells-festival-kommt-in-der-weihnachtsedition-ans-millerntor",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "d5878f1dea6a4c48409679ae4b395dee434eca68",
     "status": "source_only"
@@ -3593,7 +3931,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Fu%C3%9Fball/1-Profis/Saison-2026-2027/Allgemein/Spielball-2BL/WITTERS_2349902.jpg?v=1794392534%2C0.6079%2C0.3413",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -3608,8 +3953,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/winterfahrplan-2627",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "49828a23a43b59f3f4f26c75c15f256c5a4609af",
     "status": "source_only"
@@ -3633,7 +3978,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Abteilungen/Freizeitsport/Teqball/Turnier-Hamburg-Nov-2025/DSC08727.jpg?v=1794297648%2C0.5129%2C0.3583",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -3648,8 +4000,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/internationales-teqball-turnier-am-wochenende-in-hamburg",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "17367b5ef4452b1cc1e5360cd4d6982b8e962df2",
     "status": "incomplete"
@@ -3673,7 +4025,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Millerntor/Stadion/Flaggen-Sticker/WITTERS_2094225.jpg?v=1794304618%2C0.7074%2C0.5036",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -3688,8 +4047,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/der-fc-st-pauli-unterstuetzt-28-csds-im-kampf-gegen-queerfeindlichkeit",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "c12f853c6ce5d7380b86891fee3c267487a68382",
     "status": "source_only"
@@ -3743,7 +4102,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Rabauken/News/Camp-Termine-2027/Sudheimer_Rabauken_Hitzacker-260722-13239.jpg?v=1793172851%2C0.4828%2C0.5627",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -3758,8 +4124,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/rabauken-fussballcamps-termine-2027",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "bbca14eb4226c3ba481a291e26c57228fc76b4ab",
     "status": "incomplete"
@@ -3783,7 +4149,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Fu%C3%9Fball/2-Nachwuchs/Saison-2026-2027/Leistungsbereich/FCSP_YD-01938.jpg?v=1794263240%2C0.5846%2C0.5343",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -3798,8 +4171,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/yr-nachberichte-kw46-2026",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "3adb858ce6cf42900ebfd1cf22e5539112b107b5",
     "status": "source_only"
@@ -3823,7 +4196,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Abteilungen/Frauenfu%C3%9Fball/0-Saison-2026-2027/Ligaspiele/10_EicheHorn_Ausw%C3%A4rts/Aufmacher.jpeg?v=1794224676%2C0.4053%2C0.2822",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -3838,8 +4218,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/spielbericht-1-frauen-auswaertsspiel-eiche-horn-2627",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "f9f7633e56b9e6d1735be820c4136886ac9f9b7f",
     "status": "source_only"
@@ -3863,7 +4243,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Fu%C3%9Fball/1-Profis/Saison-2026-2027/1-Ligaspiele-Pokalspiele/11-Magdeburg-A/Stimmen.jpg?v=1794153155%2C0.4351%2C0.6179",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -3878,8 +4265,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/stimmen-auswaertsspiel-magdeburg-2627",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "c483ddecfb0600586f237f2c9cdfb6d155a48dc5",
     "status": "incomplete"
@@ -3903,7 +4290,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Fu%C3%9Fball/1-Profis/Saison-2026-2027/1-Ligaspiele-Pokalspiele/11-Magdeburg-A/Aufmacher.jpg?v=1794208497%2C0.4928%2C0.5822",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -3918,8 +4312,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/spielbericht-auswaertsspiel-magdeburg-2627",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "abc9c69b31f2c47c22401b764600142981caccc1",
     "status": "source_only"
@@ -4669,7 +5063,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Fu%C3%9Fball/2-Nachwuchs/Saison-2026-2027/U23/Ligaspiele/17-Oldenburg-A/NOR_20261107_gj_00018.jpg?v=1794081904%2C0.5225%2C0.3134",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -4684,8 +5085,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/spielbericht-u23-oldenburg",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "ab9fc920d6cab53c92585d3d8ef80da5d0a9899f",
     "status": "source_only"
@@ -4709,7 +5110,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Fu%C3%9Fball/1-Profis/Saison-2026-2027/1-Ligaspiele-Pokalspiele/10-N%C3%BCrnberg-H/18.jpg?v=1793969232%2C0.4887%2C0.4682",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -4724,8 +5132,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/vorbericht-auswaertsspiel-magdeburg-2627",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "4ebcf6b372278c23d1d242f55d92789fc0da85c1",
     "status": "incomplete"
@@ -4749,7 +5157,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Fu%C3%9Fball/1-Profis/Saison-2026-2027/Cheftrainer/Spiele/Rapp-Witters.jpg?v=1793973897%2C0.3357%2C0.2323",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -4764,8 +5179,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/cheftrainer-marcel-rapp-vor-auswaertsspiel-magdeburg-2627",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "25b1b239869700e39f686d6f34b4d20e55003582",
     "status": "incomplete"
@@ -4789,7 +5204,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Fu%C3%9Fball/2-Nachwuchs/Saison-2026-2027/U23/Ligaspiele/16-ETV-H/DSC_7056.jpg?v=1793880584%2C0.692%2C0.2993",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -4804,8 +5226,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/auswaerts-in-oldenburg-schwierige-aufgabe-fuer-u23",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "069302fbf46082a535e639241ccdb7e1c7888601",
     "status": "source_only"
@@ -4878,7 +5300,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Verein/St.-Pauli-Song-Contest/sued.jpg?v=1793954996%2C0.5134%2C0.6516",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -4893,8 +5322,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/so-geht-es-weiter-beim-spsc-2627",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "83912b4592c7f9aefb27f423905567764b4562ea",
     "status": "source_only"
@@ -4918,7 +5347,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/FCSP-am-WE/2627/FCSP_YD-08119.jpg?v=1793884961%2C0.4838%2C0.6386",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -4933,8 +5369,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/fcsp-am-wochenende-kw45-2026",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "b5d7c0739dbc8af3be113b5c4cf1db86677848c1",
     "status": "incomplete"
@@ -4958,7 +5394,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Abteilungen/Bowling/Zwischenfazit-2026/Action-Team-21.png?v=1793879512%2C0.4613%2C0.3004",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -4973,8 +5416,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/starke-leistungen-der-bowling-teams-des-fc-st-pauli-november-2026",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "28f0a9bf67323f4f45ee4b045213c5e15726cb54",
     "status": "source_only"
@@ -4998,7 +5441,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Fu%C3%9Fball/1-Profis/Saison-2026-2027/1-Ligaspiele-Pokalspiele/10-N%C3%BCrnberg-H/HEN07349.jpg?v=1793871756%2C0.5165%2C0.6669",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -5013,8 +5463,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/ticket-infos-heimspiel-heidenheim-2627",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "57f51e979d6bd1759f12927e981ec04622e644b9",
     "status": "incomplete"
@@ -5764,7 +6214,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Millerntor/Stadion/Allgemeine-Fotos/HEV07916.jpg?v=1779473293%2C0.4843%2C0.3767",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -5779,8 +6236,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/terminierung-spieltage-bis-2027",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "3c6ca93a346e8c65302924484434fc2cd0024b7a",
     "status": "incomplete"
@@ -5804,7 +6261,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Fu%C3%9Fball/1-Profis/Saison-2026-2027/Mannschaft/Hrgota/FCSP_YD-0199.jpg?v=1793796742%2C0.4956%2C0.4525",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -5819,8 +6283,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/presserunde-branimir-hrgota-vor-magdeburg-2627",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "8f3d9bcb4716c0cd1502587d4eadcec0e3e45006",
     "status": "source_only"
@@ -5844,7 +6308,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Fu%C3%9Fball/2-Nachwuchs/Saison-2026-2027/Leistungsbereich/FCSP_YD-07605.jpg?v=1793796429%2C0.5651%2C0.2787",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -5859,8 +6330,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/kenzy-akame-aus-dem-nlz-fuer-die-u17-wm-nominiert",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "7cefd9293afcb9cc2d3bd5a2ba33ab6e9200ede6",
     "status": "source_only"
@@ -5884,7 +6355,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Fu%C3%9Fball/1-Profis/Saison-2026-2027/Gegner/Magdeburg/2627_MD02_OSNFCM_OH_138.jpg?v=1793025927%2C0.6483%2C0.3261",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -5899,8 +6377,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/gegnercheck-auswaertsspiel-1-fc-magdeburg-2627",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "de9acbd615302f2bf52d19a353ad26937adfbe32",
     "status": "source_only"
@@ -5924,7 +6402,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Rabauken/News/Monats-R%C3%BCckblicke/2026/10-Oktober-2026/Sportwoche.jpg?v=1793631513",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -5939,8 +6424,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/rabauken-rueckblick-oktober-2026",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "ae7241a5b40dbf9c9b024fc202cfccfd56deb6e0",
     "status": "incomplete"
@@ -5964,7 +6449,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Fu%C3%9Fball/2-Nachwuchs/Saison-2026-2027/Leistungsbereich/DSC_4822.jpg?v=1793615821%2C0.5617%2C0.4828",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -5979,8 +6471,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/yr-nachberichte-kw45-2026",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "3158f4cccbbc591bda6fbedf515fab2537248db7",
     "status": "source_only"
@@ -6004,7 +6496,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Fu%C3%9Fball/2-Nachwuchs/Saison-2026-2027/U23/Ligaspiele/16-ETV-H/DSC_76761.jpg?v=1793550512%2C0.478%2C0.3708",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -6019,8 +6518,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/in-letzter-sekunde-u23-erzwingt-remis-gegen-den-etv",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "df7194c33455be54ff0803f8dcf66c6993fc61b9",
     "status": "source_only"
@@ -6044,7 +6543,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Fu%C3%9Fball/1-Profis/Saison-2026-2027/1-Ligaspiele-Pokalspiele/10-N%C3%BCrnberg-H/HEN07804.jpg?v=1793545345%2C0.5154%2C0.5426",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -6059,8 +6565,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/stimmen-heimspiel-1-fc-nuernberg-2627",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "02de280255e76d5ed9bf3e65346cc2ca997d8c56",
     "status": "incomplete"
@@ -6084,7 +6590,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Fu%C3%9Fball/1-Profis/Saison-2026-2027/1-Ligaspiele-Pokalspiele/10-N%C3%BCrnberg-H/FCSP_YD-08502.jpg?v=1793540257%2C0.6089%2C0.5551",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -6099,8 +6612,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/spielbericht-heimspiel-1-fc-nuernberg-2627",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "d5aeda1c225eac828679cf32f150b250e6f25c18",
     "status": "source_only"
@@ -6124,7 +6637,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Fu%C3%9Fball/2-Nachwuchs/Saison-2026-2027/U23/Ligaspiele/15-Flensburg-H/FCSP_YD-08240-1.jpg?v=1793284786%2C0.54%2C0.4245",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -6139,8 +6659,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/vorbericht-u23-etv",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "7800fee48e232e0a979db531b17ed66c38bb1ac5",
     "status": "source_only"
@@ -6164,7 +6684,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Fu%C3%9Fball/1-Profis/Saison-2026-2027/1-Ligaspiele-Pokalspiele/07-Karlsruhe-H/FCSP_YD-7219.jpg?v=1793367678%2C0.5541%2C0.5577",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -6179,8 +6706,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/vorbericht-heimspiel-1-fc-nuernberg-2627",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "536fb2f5c5c627e926efaaea543924581fb5cc31",
     "status": "incomplete"
@@ -6204,7 +6731,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Fu%C3%9Fball/1-Profis/Saison-2026-2027/Gegner/Dresden/2627_MD02_SGDSVD_JP_2558_c4WYtv82.jpg?v=1792395619%2C0.6329%2C0.5112",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -6219,8 +6753,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/ticket-infos-auswaertsspiel-dynamo-dresden-2627",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "71cc1b8bc1aa1b18721032bc72018b1a1223a57b",
     "status": "source_only"
@@ -6244,7 +6778,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Fu%C3%9Fball/1-Profis/Saison-2026-2027/Cheftrainer/Millerntor/FCS03138.jpg?v=1796399575%2C0.4735%2C0.3746",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -6259,8 +6800,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/cheftrainer-marcel-rapp-vor-heimspiel-1-fc-nuernberg-2627",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "a09f1e785a418225bf085983af9dd36fabbd1294",
     "status": "incomplete"
@@ -6284,7 +6825,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Fu%C3%9Fball/2-Nachwuchs/Saison-2026-2027/Leistungsbereich/FCSP_YD-08090.jpg?v=1793190687%2C0.5423%2C0.3954",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -6299,8 +6847,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/interview-said-etris-hashemi",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "0cbd42cfca825719b296d69ba08c85049bbe6247",
     "status": "incomplete"
@@ -6324,7 +6872,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/FCSP-am-WE/2627/DSC2100.jpg?v=1793284683%2C0.4866%2C0.5271",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -6339,8 +6894,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/fcsp-am-wochenende-kw44-2026",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "01e275bbed5561c7789ead568b38b3fa72c3216a",
     "status": "incomplete"
@@ -6364,7 +6919,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Millerntor/Stadion/Tickets/WITTERS_1731126.jpg?v=1793020228%2C0.5453%2C0.5582",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -6379,8 +6941,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/aktuelle-infos-zum-ticket-zweitmarkt-und-tickethandel",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "935ccd9e8351a72ccca3f3da5c57fe624e9e90fb",
     "status": "source_only"
@@ -6404,7 +6966,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Fu%C3%9Fball/1-Profis/Saison-2026-2027/Gegner/N%C3%BCrnberg/260822_EP_VIK_THR_5666.jpeg?v=1792758881%2C0.4947%2C0.2503",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -6419,8 +6988,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/gegnercheck-heimspiel-1-fc-nuernberg-2627",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "b3a99864e3114f3707a8ebfb469693272323d370",
     "status": "incomplete"
@@ -6444,7 +7013,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Millerntor/Stadion/Flaggen-Sticker/Sticker/FCP5338.jpg?v=1783578973%2C0.5384%2C0.5",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -6459,8 +7035,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/kurz-und-knackig-oktober-2026",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "64e9b5bd85b4b857fa936e20b4e369a50374157a",
     "status": "source_only"
@@ -6484,7 +7060,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Verein/Veranstaltungen-Events-Reisen/FCSP-Delegation-in-Norwegen/FCSP_Norway_2026-29.jpg?v=1793189273",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -6499,8 +7082,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/fcsp-informiert-sich-in-norwegen-ueber-legalisierung-von-pyrotechnik",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "8a49d04587169b7678c66405ee1564564e04bcdd",
     "status": "source_only"
@@ -6524,7 +7107,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Millerntor/Stadion/Allgemeine-Fotos/2627_MD01_STPSGF_JP_00193.jpg?v=1790152444%2C0.3708%2C0.5061",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -6539,8 +7129,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/der-fc-st-pauli-untersagt-smart-glasses-am-millerntor",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "469b89cdafb8c84db789a989eb58040f98d6d046",
     "status": "source_only"
@@ -6564,7 +7154,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Fu%C3%9Fball/1-Profis/Saison-2026-2027/Mannschaft/Voll/WITTERS_2361536.jpg?v=1793091199%2C0.5121%2C0.5564",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -6579,8 +7176,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/presserunde-ben-voll-vor-heimspiel-1-fc-nuernberg-2627",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "81ed9609e293648d4a8b41ecfc48480262f55743",
     "status": "incomplete"
@@ -6604,7 +7201,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Millerntor/Stadion/Steinwappen/Steinwappen-FCSP.jpg?v=1760093762%2C0.4938%2C0.4261",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -6619,8 +7223,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/veranstaltung-mit-ueberlebenden-des-nova-festivals-am-millerntor-2",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "0029ebfb02f351e953ccf059eacf760d0b9dcaec",
     "status": "incomplete"
@@ -6644,7 +7248,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Fu%C3%9Fball/1-Profis/Saison-2026-2027/Mannschaft/Voll/PXEN5608.jpg?v=1793087772%2C0.7191%2C0.3635",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -6659,8 +7270,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/der-fc-st-pauli-verlaengert-mit-torwart-ben-voll",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "3089a3d6b60fac5e1fe1d7a1edf5db8394b19e98",
     "status": "source_only"
@@ -6684,7 +7295,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Business/Sponsoren/OG-Clean-Fuels/VVL-2026/FCP07331.jpg?v=1792762487%2C0.4948%2C0.4614",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -6699,8 +7317,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/verlaengerung-partnerschaft-fc-st-pauli-og-clean-fuels",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "5ee7f67783a22ed502f6d3e2a64427d45996d28d",
     "status": "source_only"
@@ -6741,8 +7359,8 @@
     "source_id": "presseportal_feuerwehr_hamburg",
     "source_name": "Feuerwehr Hamburg (Presseportal)",
     "source_url": "https://www.presseportal.de/blaulicht/pm/82522/6378012",
-    "fetched_at": "2026-12-22T10:06:59.132888Z",
-    "expires_at": "2026-12-29T10:06:59.132888Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2026-12-29T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "23fc9b8e38fae2f6f11f5a3f43b4b0a12e49c3d0",
     "status": "official"
@@ -6766,7 +7384,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Abteilungen/Frauenfu%C3%9Fball/0-Saison-2026-2027/Ligaspiele/09_Buntentor_Heim/EDI01269.jpeg?v=1793014171%2C0.5859%2C0.4288",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -6781,8 +7406,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/spielbericht-1-frauen-vs-buntentor-heim-2627",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "f3ec9fe487238ddc42e861e0025fed0bef51fcc7",
     "status": "source_only"
@@ -6806,7 +7431,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Abteilungen/Freizeitsport/Teqball/Turnier-Rum%C3%A4nien-Okt-2026/Daytona-Hansen-und-Zsofia-Dezsenyi.jpeg?v=1793009094%2C0.4723%2C0.3311",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -6821,8 +7453,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/fcsp-teqballspielerin-daytona-hansen-feiert-naechsten-turniersieg",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "90b71b8db29121fbff58d60045c636ece797621b",
     "status": "incomplete"
@@ -6846,7 +7478,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Fu%C3%9Fball/2-Nachwuchs/Saison-2026-2027/U23/Ligaspiele/15-Flensburg-H/FCSP_YD-07939.jpg?v=1792937269%2C0.5514%2C0.3216",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -6861,8 +7500,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/spielbericht-u23-heimspiel-weiche-flensburg-2627",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "4589b109eafd8525fd111d0562fa0d56b26247ed",
     "status": "source_only"
@@ -7612,7 +8251,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Fu%C3%9Fball/1-Profis/Saison-2026-2027/1-Ligaspiele-Pokalspiele/09-Darmstadt-A/HEN06974.jpg?v=1792783310%2C0.5%2C0.5736",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -7627,8 +8273,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/stimmen-auswaertsspiel-darmstadt-2627",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "0cc442d5d7be6f0e63a0d2a35eed49d6f4ebb3d0",
     "status": "incomplete"
@@ -7652,7 +8298,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Fu%C3%9Fball/1-Profis/Saison-2026-2027/1-Ligaspiele-Pokalspiele/09-Darmstadt-A/WITTERS_2379912.jpg?v=1792778637%2C0.5131%2C0.2893",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -7667,8 +8320,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/spielbericht-auswaertsspiel-darmstadt-2627",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "9f1296c067c0228b89d79c70be539bf44922e21d",
     "status": "source_only"
@@ -7692,7 +8345,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Fu%C3%9Fball/2-Nachwuchs/Saison-2026-2027/U23/Ligaspiele/14-VfB-L%C3%BCbeck-A/h_00307978.jpg?v=1792740327%2C0.4131%2C0.3353",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -7707,8 +8367,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/u23-empfaengt-den-tabellenfuehrer",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "61cef8314216b8bcbdcd424d84c95a9658682966",
     "status": "source_only"
@@ -7732,7 +8392,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/FCSP-am-WE/2627/HEN06070.jpg?v=1792674828%2C0.605%2C0.5346",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -7747,8 +8414,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/fcsp-am-wochenende-kw43-2026",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "88dfc146ae4e63995214fd986bcfe97c31587f6f",
     "status": "incomplete"
@@ -7772,7 +8439,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Fu%C3%9Fball/1-Profis/Saison-2026-2027/Gegner/Darmstadt/2223_MD31_SVDSTP_LS_109.jpg?v=1792487222%2C0.306%2C0.4845",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -7787,8 +8461,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/vorbericht-auswaertsspiel-darmstadt-2627",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "65bd864d20633b7c74f970b968bcd211f3ebd07b",
     "status": "source_only"
@@ -7812,7 +8486,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Verein/Veranstaltungen-Events-Reisen/Stammtisch-10-26/FCS06847-1.jpg?v=1792664938%2C0.5289%2C0.5787",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -7827,8 +8508,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/fcsp-stammtisch-diskussion-ueber-50-1-und-die-zukunft-der-1-frauen",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "737303d0fc7a27e1bf42228325a1085770e5cc24",
     "status": "incomplete"
@@ -7852,7 +8533,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Fu%C3%9Fball/1-Profis/Saison-2026-2027/Cheftrainer/Millerntor/FCS04144.jpg?v=1792415892%2C0.5251%2C0.4397",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -7867,8 +8555,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/cheftrainer-marcel-rapp-vor-auswaertsspiel-darmstadt-2627",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "ab43090618702602d729410ac25c7a7624f03edf",
     "status": "incomplete"
@@ -7892,7 +8580,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Fu%C3%9Fball/1-Profis/Saison-2026-2027/Mannschaft/Ritzka/FCSP_YD-7180.jpg?v=1792496971%2C0.4211%2C0.4774",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -7907,8 +8602,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/presserunde-lars-ritzka-vor-auswaertsspiel-darmstadt-2627",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "87b7fe14cae6b2572d638b724647c87f6a0534d1",
     "status": "incomplete"
@@ -7949,8 +8644,8 @@
     "source_id": "presseportal_feuerwehr_hamburg",
     "source_name": "Feuerwehr Hamburg (Presseportal)",
     "source_url": "https://www.presseportal.de/blaulicht/pm/82522/6374888",
-    "fetched_at": "2026-12-22T10:06:59.132888Z",
-    "expires_at": "2026-12-29T10:06:59.132888Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2026-12-29T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "22efab9199d776d2d535b6cdd72f377039a14ded",
     "status": "official"
@@ -7974,7 +8669,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Fu%C3%9Fball/1-Profis/Saison-2026-2027/Gegner/Darmstadt/260830_EP_SVD_JGG_0050.jpeg?v=1792400208%2C0.5272%2C0.3682",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -7989,8 +8691,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/gegnercheck-darmstadt-98-viele-karten-und-ein-kopfballungeheuer",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "7067d8363386099459a9b35809dbdb69a9b30fe9",
     "status": "incomplete"
@@ -8044,7 +8746,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Fu%C3%9Fball/2-Nachwuchs/Saison-2026-2027/Leistungsbereich/WITTERS_2377556.jpg?v=1792403096%2C0.4855%2C0.3994",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -8059,8 +8768,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/yr-nachberichte-kw43-2026",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "0a02e34e6b17aca30e28e0ae107bfd9505c132a8",
     "status": "incomplete"
@@ -8084,7 +8793,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Abteilungen/Frauenfu%C3%9Fball/0-Saison-2026-2027/Ligaspiele/08_Werder_Ausw%C3%A4rts/EDI08333.jpeg?v=1792409936%2C0.4435%2C0.5115",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -8099,8 +8815,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/spielbericht-1-frauen-vs-werder-auswaerts-2627",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "c804f20f7ca6421cd026da0b0355accdfc1784b4",
     "status": "source_only"
@@ -8124,7 +8840,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Millerntor/Stadion/Allgemeine-Fotos/HEV00840.jpg?v=1789462152%2C0.5453%2C0.6065",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -8139,8 +8862,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/st-pauli-song-contest-ab-sofort-lieder-anhoeren",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "f116ca1218fb17108e7839adc33ff67ced5eb4f9",
     "status": "source_only"
@@ -8164,7 +8887,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Millerntor/Stadion/Steinwappen/Steinwappen-FCSP.jpg?v=1760093762%2C0.4938%2C0.4261",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -8179,8 +8909,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/fcsp-stammtisch-im-clubheim-50-1-und-frauenfussball-beim-fc-st-pauli",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "faf6c512b90edaa493fdcd0098e477164d751776",
     "status": "incomplete"
@@ -8204,7 +8934,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Business/Sponsoren/EDEKA/Rabauken-Camp-EDEKA/Rabauken-Camp-Edeka_2026-10-18-091305_xdns.jpg?v=1792314785%2C0.7518%2C0.4793",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -8219,8 +8956,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/rabauken-camp-dank-spendenaktion-von-edeka",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "e24daee7efff7895ea493ea8a9886dbea2ecdd53",
     "status": "source_only"
@@ -8232,10 +8969,10 @@
     "content_text": "Nach den Unentschieden in Kiel, Bielefeld und Cottbus folgte nun ein weiteres Remis in Hannover. Lange war es ein Spiel auf Augenhöhe, ehe unsere Kiezkicker die Partie mehr und mehr kontrollierten, der Siegtreffer sollte aber nicht mehr gelingen.",
     "category": "sport",
     "subcategory": null,
-    "location": null,
-    "region": null,
-    "lat": null,
-    "lng": null,
+    "location": "Kiel",
+    "region": "Schleswig-Holstein",
+    "lat": 54.323,
+    "lng": 10.122,
     "published_at": "2026-10-17T21:20:00Z",
     "updated_at": "2026-10-17T21:20:00Z",
     "event_start": null,
@@ -8244,7 +8981,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Fu%C3%9Fball/1-Profis/Saison-2026-2027/1-Ligaspiele-Pokalspiele/08-Hannover-A/WITTERS_2377309.jpg?v=1792268267%2C0.4594%2C0.3213",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -8259,11 +9003,11 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/stimmen-auswaertsspiel-hannover-2627",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "0428fbb838efd6ee36c2cbbd80ecc25b77d1e4b1",
-    "status": "incomplete"
+    "status": "source_only"
   },
   {
     "id": "fc_st_pauli-cdecd2ec99a9602e",
@@ -8284,7 +9028,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Fu%C3%9Fball/1-Profis/Saison-2026-2027/1-Ligaspiele-Pokalspiele/08-Hannover-A/FCS06257.jpg?v=1792267945%2C0.564%2C0.4555",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -8299,8 +9050,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/spielbericht-auswaertsspiel-hannover-2627",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "206c47817006ba706fee8444026151c2bc165ae8",
     "status": "source_only"
@@ -8312,10 +9063,10 @@
     "content_text": "Unsere U23 hat ihr Auswärtsspiel beim VfB Lübeck am Sonnabend (17.10.) mit 1:4 (0:1) verloren. Vor 2153 Zuschauer*innen gingen die Gastgeber durch Bjarne Pfundheller früh in Führung (6.), nach Platzverweis für U23-Abwehrspieler Hendrik Wurr (44.) vor und zwei schnellen VfB-Toren von Fabian Istefo (48.) und Ramiz Demir (52.) nach der Pause war die Partie frühzeitig entschieden. Joel Amadi legte dann noch den vierten Treffer nach (68.), ehe Evans Quasi für Ergebniskosmetik sorgte (83.).",
     "category": "sport",
     "subcategory": null,
-    "location": null,
-    "region": null,
-    "lat": null,
-    "lng": null,
+    "location": "Lübeck",
+    "region": "Schleswig-Holstein",
+    "lat": 53.869,
+    "lng": 10.686,
     "published_at": "2026-10-17T14:00:00Z",
     "updated_at": "2026-10-17T14:00:00Z",
     "event_start": null,
@@ -8324,7 +9075,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Fu%C3%9Fball/2-Nachwuchs/Saison-2026-2027/U23/Ligaspiele/14-VfB-L%C3%BCbeck-A/h_00307906.jpg?v=1792244992%2C0.56%2C0.4866",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -8339,11 +9097,11 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/spielbericht-u23-auswaertsspiel-vfb-luebeck-2627",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "6a454389fc492ae19e5cbc620be542f94b4bd2e4",
-    "status": "incomplete"
+    "status": "source_only"
   },
   {
     "id": "fc_st_pauli-984f336835411128",
@@ -8364,7 +9122,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Fu%C3%9Fball/1-Profis/Saison-2026-2027/1-Ligaspiele-Pokalspiele/05-Wolfsburg-H/FCSP_YD-00935.jpg?v=1792155727%2C0.5236%2C0.3305",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -8379,8 +9144,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/vorbericht-auswaertsspiel-hannover-2627",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "72bd36ffeff3eaf92d96e703c84c01c202a88805",
     "status": "source_only"
@@ -8404,7 +9169,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Fu%C3%9Fball/2-Nachwuchs/Saison-2026-2027/U23/Ligaspiele/08-Norderstedt-H/FCSP_YD-2-14.jpg?v=1792150548%2C0.4449%2C0.4372",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -8419,8 +9191,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/nach-drei-niederlagen-in-folge-schweres-auswaertsspiel-an-der-lohmuehle",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "419f49a840ea6cbd1e58b7dfcb270b76a601bb54",
     "status": "source_only"
@@ -8444,7 +9216,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/FCSP-am-WE/2627/HEN05245.jpg?v=1791888309%2C0.297%2C0.3538",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -8459,8 +9238,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/fcsp-am-wochenende-kw42-2026",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "e87d3790d368a3b624f11048dfb8d4fa6a74347a",
     "status": "incomplete"
@@ -8484,7 +9263,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Fu%C3%9Fball/1-Profis/Saison-2026-2027/Cheftrainer/Training/WITTERS_2372270.jpg?v=1792068207%2C0.4042%2C0.1918",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -8499,8 +9285,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/cheftrainer-marcel-rapp-auswaertsspiel-hannover-2627",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "ee5f8dd25ebfefe16620f3d54c35e36b3c705f9c",
     "status": "incomplete"
@@ -8524,7 +9310,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Fu%C3%9Fball/2-Nachwuchs/NLZ-allgemein/Ida-Ehre-Schule/FCP06875.jpg?v=1792074417%2C0.4926%2C0.4063",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -8539,8 +9332,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/ida-ehre-schule-als-eliteschule-des-fussballs-ausgezeichnet",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "4d85a10dc68fc4d79f550f59bb3126f367a90b2d",
     "status": "source_only"
@@ -8564,7 +9357,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Nachhaltigkeit-SVN/Peace-Prize/FCS05950-1.jpg?v=1792064202",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -8579,8 +9379,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/der-fc-st-pauli-verleiht-peace-prize-an-black-womens-player-collective",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "b675f4431658165f41fa8d233dc012a66c370282",
     "status": "source_only"
@@ -8634,7 +9434,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Verein/Veranstaltungen-Events-Reisen/Woche-Pressefreiheit-2026/PK-Faktenquiz.jpg?v=1791982257%2C0.2448%2C0.4117",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -8649,8 +9456,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/grosses-interesse-an-pressekonferenz-und-faktenquiz-beim-fc-st-pauli",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "688e9111c90b914c2c840174885dff04977b2e50",
     "status": "source_only"
@@ -8674,7 +9481,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Fu%C3%9Fball/1-Profis/Saison-2026-2027/Mannschaft/Rasmussen/FCSP_YD-09164.jpg?v=1791957713%2C0.5%2C0.1794",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -8689,8 +9503,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/presserunde-mathias-rasmussen-auswaertsspiel-hannover-2627",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "1088fa1cae7ddbb437f40f889c68d26081a746d0",
     "status": "source_only"
@@ -8714,7 +9528,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Abteilungen/Bowling/Start-2.-Liga-2026/Bowling-Action-Team.jpg?v=1791993569%2C0.4527%2C0.4899",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -8729,8 +9550,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/durchwachsenes-heimspiel-wochenende-action-team-kaempft-um-wichtige-punkte",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "a12ba54b782e5ec7f86c0e71fae4c9dd7bf32f08",
     "status": "incomplete"
@@ -8754,7 +9575,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Fu%C3%9Fball/1-Profis/Saison-2026-2027/Gegner/Hannover/WITTERS_1734888.jpg?v=1791956785%2C0.4588%2C0.2773",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -8769,8 +9597,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/gegnercheck-hannover-96-doppeltes-wiedersehen-und-fehlendes-zielwasser",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "86570c87fa1337e570fe4d1c42cf6aefefd4b51b",
     "status": "incomplete"
@@ -8794,7 +9622,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Millerntor/Stadion/Allgemeine-Fotos/HEV00840.jpg?v=1789462152%2C0.5453%2C0.6065",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -8809,8 +9644,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/st-pauli-song-contest-frist-fuer-eingabe-endet-mehr-zeit-zum-reinhoeren-beginnt",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "2ce97785f05c68d95bce967f439eabc66d36b8b8",
     "status": "source_only"
@@ -8834,7 +9669,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Fu%C3%9Fball/2-Nachwuchs/Saison-2026-2027/Sonstiges/FCSP_YD-6712.jpg?v=1791813889%2C0.3297%2C0.4434",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -8849,8 +9691,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/wissou-kaba-faellt-nach-operation-vorerst-aus",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "ed2388a22adf18b76788507449a88b3c9eb1f9f6",
     "status": "source_only"
@@ -8891,8 +9733,8 @@
     "source_id": "presseportal_feuerwehr_hamburg",
     "source_name": "Feuerwehr Hamburg (Presseportal)",
     "source_url": "https://www.presseportal.de/blaulicht/pm/82522/6369748",
-    "fetched_at": "2026-12-22T10:06:59.132888Z",
-    "expires_at": "2026-12-29T10:06:59.132888Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2026-12-29T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "109228f8f37b5227c9a958f6061f730e080e2c2f",
     "status": "official"
@@ -8916,7 +9758,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Fu%C3%9Fball/2-Nachwuchs/Saison-2026-2027/Leistungsbereich/DSC03658-2.jpg?v=1791809731%2C0.4951%2C0.4803",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -8931,8 +9780,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/yr-nachberichte-kw42-2026",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "b454f4f08960e5c9c6d91cc2f913be838d0e4ab6",
     "status": "incomplete"
@@ -8956,7 +9805,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Abteilungen/Frauenfu%C3%9Fball/0-Saison-2026-2027/Ligaspiele/07-HSV-U21-Heim/EDI05252.jpeg?v=1791716487%2C0.5547%2C0.5106",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -8971,8 +9827,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/spielbericht-1-frauen-heimspiel-hsv-2627",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "392996c0acf4eb09d372a6bcf09d86daf6548944",
     "status": "source_only"
@@ -8996,7 +9852,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Fu%C3%9Fball/2-Nachwuchs/Saison-2026-2027/U23/Ligaspiele/13-HSC-Hannover-H/NH_FCStPauliU23_HSCHannover_RegionalligaNord_11102026_015.jpg?v=1791730818%2C0.4309%2C0.4708",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -9011,8 +9874,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/spielbericht-u23-heimspiel-hsc-hannover-2627",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "a71849e2917be2c1846dc9d2d8b16eb90276d8ee",
     "status": "source_only"
@@ -9036,7 +9899,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Fu%C3%9Fball/1-Profis/Saison-2026-2027/1-Ligaspiele-Pokalspiele/07-Karlsruhe-H/FCSP_YD-4740.jpg?v=1791729140%2C0.487%2C0.4659",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -9051,8 +9921,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/stimmen-heimspiel-karlsruher-sc-2627",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "940586e9dd3b73aec6cec93b0dcb3e6df0697e57",
     "status": "incomplete"
@@ -9076,7 +9946,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Fu%C3%9Fball/1-Profis/Saison-2026-2027/1-Ligaspiele-Pokalspiele/07-Karlsruhe-H/WITTERS_2374422.jpg?v=1791728648%2C0.1871%2C0.355",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -9091,8 +9968,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/spielbericht-heimspiel-karlsruher-sc-2627",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "dd22bbd4e5fbaf829e665ae381377dc35b765562",
     "status": "source_only"
@@ -9116,7 +9993,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Fu%C3%9Fball/1-Profis/Saison-2026-2027/1-Ligaspiele-Pokalspiele/05-Wolfsburg-H/FCSP_YD-01065.jpg?v=1791640775%2C0.5893%2C0.4707",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -9131,8 +10015,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/vorbericht-heimspiel-karlsruher-sc-2627",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "4be4b42db3bd098599ebd57d792732a37d2333a3",
     "status": "incomplete"
@@ -9156,7 +10040,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Fu%C3%9Fball/2-Nachwuchs/Saison-2026-2027/U23/Ligaspiele/11-Emden-H/FCSP_YD-09089.jpg?v=1791621442%2C0.6261%2C0.4635",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -9171,8 +10062,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/nach-spielfreiem-wochenende-u23-empfaengt-hannover",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "3e6bcb681a7f75abec82157bb32a8cc9a23207af",
     "status": "source_only"
@@ -9196,7 +10087,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Fu%C3%9Fball/1-Profis/Saison-2026-2027/Cheftrainer/Training/FCSP-YD-9829.jpg?v=1791193338%2C0.4992%2C0.3302",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -9211,8 +10109,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/cheftrainer-marcel-rapp-vor-heimspiel-karlsruher-sc-2627",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "2be0158cfbd1f8723f3a6c2d35650ba02d04db62",
     "status": "source_only"
@@ -9236,7 +10134,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Business/Sponsoren/Spielbank-HH/FCSP-x-Spielbank-HH.jpg?v=1790844905%2C0.4815%2C0.3248",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -9251,8 +10156,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/verlaengerung-partnerschaft-fc-st-pauli-spielbank-hamburg",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "8868a5864ef2bf159189652a06222cee68c32222",
     "status": "source_only"
@@ -9276,7 +10181,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Abteilungen/Frauenfu%C3%9Fball/0-Saison-2026-2027/Allgemein/Sonstiges/EDI03080.jpeg?v=1791539455%2C0.5434%2C0.486",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -9291,8 +10203,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/abteilung-fussball-frauen-und-maedchen-stimmt-fuer-herausloesung-der-1-frauen",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "8dee9d9ede8f84913a86671c0205baa4a2bacb6d",
     "status": "source_only"
@@ -9316,7 +10228,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/FCSP-am-WE/FCP08192.jpg?v=1791465832%2C0.5057%2C0.4775",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -9331,8 +10250,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/fcsp-am-wochenende-kw41-2026",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "52a38a1c820d2146f018bb805f5faf7302f4f995",
     "status": "incomplete"
@@ -9356,7 +10275,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Fu%C3%9Fball/1-Profis/Saison-2026-2027/Gegner/Karlsruhe/2627_MD01_KSCDSC_CKB_233.jpg?v=1790930119%2C0.4375%2C0.3024",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -9371,8 +10297,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/gegnercheck-heimspiel-karlsruher-sc-2627",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "d5b8eb5f9215599c3ee8aa913e1d0c1b71d4f694",
     "status": "incomplete"
@@ -9396,7 +10322,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Rabauken/News/Geburtstags-Abenteuer/KiGeBu_2.jpeg?v=1791443711%2C0.4844%2C0.3843",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -9411,8 +10344,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/rabauken-kindergeburtstags-abenteuer-am-millerntor",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "c5b51f06dd63bcf3b45294c08585f18c8341b1cb",
     "status": "incomplete"
@@ -9436,7 +10369,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Millerntor/Stadion/Gegengerade/WITTERS_2371457.jpg?v=1791296573",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -9451,8 +10391,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/ticket-infos-heimspiel-vfl-bochum-2627",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "b910ab9c6ee558d942d8229ea0a6a3a9b235ee02",
     "status": "incomplete"
@@ -9493,8 +10433,8 @@
     "source_id": "presseportal_feuerwehr_hamburg",
     "source_name": "Feuerwehr Hamburg (Presseportal)",
     "source_url": "https://www.presseportal.de/blaulicht/pm/82522/6366960",
-    "fetched_at": "2026-12-22T10:06:59.132888Z",
-    "expires_at": "2026-12-29T10:06:59.132888Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2026-12-29T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "740d1f0de1d3134f2da7a6db1d8c91a19c280423",
     "status": "official"
@@ -9518,7 +10458,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Fu%C3%9Fball/2-Nachwuchs/Saison-2026-2027/Grundlagenbereich/FCSP_YD-01790.jpg?v=1789651866%2C0.5216%2C0.2287",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -9533,8 +10480,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/hannes-wolf-kehrt-mit-trainingsphilosophie-deutschland-zurueck",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "ae98c45e793c5f5781858daf90f254f9563f7abf",
     "status": "source_only"
@@ -9558,7 +10505,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Fu%C3%9Fball/2-Nachwuchs/Saison-2026-2027/Sonstiges/FCSP_YD-05786.jpg?v=1791366314%2C0.5499%2C0.4095",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -9573,8 +10527,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/fc-st-pauli-gewinnt-auftaktspiel-in-bundesliga-talent-series",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "50cdd38d9521943a5d5bae97d51bde9faecc9d8d",
     "status": "source_only"
@@ -9598,7 +10552,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Verein/Mitgliederversammlung/2024/FCP07252.jpg?v=1781517939",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -9613,8 +10574,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/einladung-mitgliederversammlung-2026",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "d354379a28d881d408d070509603c83d8fe90ee8",
     "status": "source_only"
@@ -9638,7 +10599,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Millerntor/Stadion/Steinwappen/Steinwappen-FCSP.jpg?v=1760093762%2C0.4938%2C0.4261",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -9653,8 +10621,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/veranstaltung-mit-ueberlebenden-des-nova-festivals-am-millerntor",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "3da29cdc4e286ce78f1481b6028e1bf5704e2c2f",
     "status": "incomplete"
@@ -9678,7 +10646,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Fu%C3%9Fball/1-Profis/Saison-2026-2027/Mannschaft/Pyrka/WITTERS_2371943.jpg?v=1791281451%2C0.5431%2C0.2179",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -9693,8 +10668,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/presserunde-arkadiusz-pyrka-vor-heimspiel-karlsruher-sc-2627",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "223af70697dd064b036e714780653d2194ebba1b",
     "status": "incomplete"
@@ -9718,7 +10693,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Fu%C3%9Fball/1-Profis/Saison-2026-2027/Nationalspieler/Metcalfe/Metcalfe-Australien-Brasilien.jpeg?v=1791192011%2C0.5382%2C0.43",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -9733,8 +10715,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/nationalspieler-laenderspiele-sep-okt-2026",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "6527167aa166f26a74e9d69ec7eda221b94c66b8",
     "status": "incomplete"
@@ -9758,7 +10740,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Millerntor/Stadion/Gegengerade/Trockendock/PXEN4058.jpg?v=1791296679%2C0.497%2C0.4719",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -9773,8 +10762,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/einladung-gala-wbk-2026",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "d6194855da1743b1ba752b8d0cfc8c60f36013aa",
     "status": "incomplete"
@@ -9798,7 +10787,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Nachhaltigkeit-SVN/HEARTCORE-ST.-PAULI/Mural-S%C3%BCdtrib%C3%BCne/FCSP_YD-05478.jpg?v=1791285369%2C0.5003%2C0.6477",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -9813,8 +10809,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/aus-kiezhelden-wird-heartcore-st-pauli",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "ba3a0924af60283b784eab7f86c90e0e1771c128",
     "status": "source_only"
@@ -9838,7 +10834,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Abteilungen/Frauenfu%C3%9Fball/0-Saison-2026-2027/Ligaspiele/06_Henstedt-Ulzburg_Ausw%C3%A4rts/EDI05365.jpeg?v=1791193992%2C0.5818%2C0.3429",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -9853,8 +10856,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/spielbericht-1-frauen-henstedt-ulzburg-auswaerts-2627",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "946de287402f21366e53d47e5475328caa653a9e",
     "status": "source_only"
@@ -9878,7 +10881,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://api.fcstpauli.com/uploads/images/Fu%C3%9Fball/2-Nachwuchs/Saison-2026-2027/Leistungsbereich/0G5A2557.jpg?v=1791196789%2C0.7073%2C0.4822",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -9893,8 +10903,8 @@
     "source_id": "fc_st_pauli",
     "source_name": "FC St. Pauli – News",
     "source_url": "https://www.fcstpauli.com/news/fcsp-leistungsbereich-feiert-zwei-siege-u14-in-berlin-auf-dem-podium",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "2461391704ad65553f9d015701645249c06d8f83",
     "status": "source_only"
@@ -10012,8 +11022,8 @@
     "source_id": "presseportal_feuerwehr_hamburg",
     "source_name": "Feuerwehr Hamburg (Presseportal)",
     "source_url": "https://www.presseportal.de/blaulicht/pm/82522/6364570",
-    "fetched_at": "2026-12-22T10:06:59.132888Z",
-    "expires_at": "2026-12-29T10:06:59.132888Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2026-12-29T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "184a69c242f7a0ad304fb95de1dfe84197f52ad1",
     "status": "official"
@@ -10059,8 +11069,8 @@
     "source_id": "altona93",
     "source_name": "Altona 93",
     "source_url": "https://www.altona93.de/2026/10/04/abteilungsversammlung-der-afm-2026",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "484540c4d64d6bf15471a32accb01094f6f29bca",
     "status": "source_only"
@@ -10201,7 +11211,38 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://www.altona93.de/wp-content/uploads/2026/05/rollerderby-scaled.png",
+        "credit": null,
+        "width": null,
+        "height": null
+      },
+      {
+        "url": "https://s.w.org/images/core/emoji/17.0.2/72x72/1f4cd.png",
+        "credit": null,
+        "width": null,
+        "height": null
+      },
+      {
+        "url": "https://s.w.org/images/core/emoji/17.0.2/72x72/23f0.png",
+        "credit": null,
+        "width": null,
+        "height": null
+      },
+      {
+        "url": "https://s.w.org/images/core/emoji/17.0.2/72x72/1f39f.png",
+        "credit": null,
+        "width": null,
+        "height": null
+      },
+      {
+        "url": "https://s.w.org/images/core/emoji/17.0.2/72x72/1f918.png",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": "Torben Volkmann",
@@ -10224,8 +11265,8 @@
     "source_id": "altona93",
     "source_name": "Altona 93",
     "source_url": "https://www.altona93.de/2026/05/09/roller-derby-triple-header-in-hamburg-%f0%9f%92%a5%f0%9f%9b%bc",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "0e34d5fc7c06f2bebe38549da9d558daed002e86",
     "status": "source_only"
@@ -10249,7 +11290,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://images.ndr.de/image/f3400506-0265-46db-8e1a-0592c3346a3f/AAABn0ZrCXE/AAABnSSvrFg/16x9-big/jazzkonzert196.jpg?width=1920",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -10264,8 +11312,8 @@
     "source_id": "ndr_kultur",
     "source_name": "NDR Kultur",
     "source_url": "https://www.ndr.de/orchester_chor/vokalensemble/konzerte/beata-viscera-in-der-berliner-philharmonie,stok-140.html",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-02-20T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-02-20T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "21729a9b09dc8ec8663be2ae75b75c0f49633917",
     "status": "incomplete"
@@ -10289,7 +11337,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://images.ndr.de/image/7bd6ba1e-f582-4748-9ec8-254764511ec7/AAABnd17aV0/AAABnSSvrFg/16x9-big/moon-128.jpg?width=1920",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -10304,8 +11359,8 @@
     "source_id": "ndr_kultur",
     "source_name": "NDR Kultur",
     "source_url": "https://www.ndr.de/orchester_chor/radiophilharmonie/konzerte/ndr-radiophilharmonie-mit-ivan-repuicund-arsenij-moon,repusic-100.html",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-02-20T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-02-20T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "9c134a85b7058a5ae20e01fa73d7c5e9466a66cd",
     "status": "incomplete"
@@ -10329,7 +11384,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://www.altona93.de/wp-content/uploads/2026/04/250516_etsv-afc_mssp_0147-scaled-300x193.jpg",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": "Blondie",
@@ -10354,8 +11416,8 @@
     "source_id": "altona93",
     "source_name": "Altona 93",
     "source_url": "https://www.altona93.de/2026/04/09/andreas-bergmann-ist-nicht-mehr-unser-headcoach",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "f4276dafd4b411214855486423671e66c6709750",
     "status": "source_only"
@@ -10379,7 +11441,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://images.ndr.de/image/8bd02c2d-bc8d-42a8-b456-c46849253894/AAABnLT51Mc/AAABnSSvrFg/16x9-big/ardsounds-sendereihe-112.jpg?width=1920",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -10394,8 +11463,8 @@
     "source_id": "ndr_kultur",
     "source_name": "NDR Kultur",
     "source_url": "https://www.ndr.de/kultur/being-the-beatles-eine-pop-revolution,podcast5976.html",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-02-20T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-02-20T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "214d1e74affb483619ee24569a4296d3b5c03dc6",
     "status": "incomplete"
@@ -10560,7 +11629,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://images.ndr.de/image/f1a73543-582b-4192-9a83-bf75e5631f9e/AAABnap0ifI/AAABnSSvrFg/16x9-big/brumarat-100.jpg?width=1920",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -10575,8 +11651,8 @@
     "source_id": "ndr_kultur",
     "source_name": "NDR Kultur",
     "source_url": "https://www.ndr.de/orchester_chor/bigband/konzerte/lucas-brum-und-ndr-bigband-im-studio-1,brum-100.html",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-02-20T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-02-20T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "e5fd6393b79be74785c58d015ae5ca1160b2525d",
     "status": "incomplete"
@@ -10712,8 +11788,8 @@
     "source_id": "altona93",
     "source_name": "Altona 93",
     "source_url": "https://www.altona93.de/2025/12/11/gemeinsam-stark-fuer-hamburger-kinder",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "2c27be5bf3ebc64f033aec698525be14a8621270",
     "status": "source_only"
@@ -10764,8 +11840,8 @@
     "source_id": "altona93",
     "source_name": "Altona 93",
     "source_url": "https://www.altona93.de/2025/12/09/altona-93-weihnachts-basar-an-der-ajk-2025",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "f041c2bfd0388695dcbc96b03896c7460dc00055",
     "status": "source_only"
@@ -10789,7 +11865,26 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://www.altona93.de/wp-content/uploads/2025/12/dirk_barthel.jpg",
+        "credit": null,
+        "width": null,
+        "height": null
+      },
+      {
+        "url": "https://www.altona93.de/wp-content/uploads/2025/12/dirk_barthel_liest.jpg",
+        "credit": null,
+        "width": null,
+        "height": null
+      },
+      {
+        "url": "https://www.altona93.de/wp-content/uploads/2025/12/dirk_frrueher_heute.jpg",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": "AFC93",
@@ -10813,8 +11908,8 @@
     "source_id": "altona93",
     "source_name": "Altona 93",
     "source_url": "https://www.altona93.de/2025/12/02/vom-feld-geht-unsere-nummer-1",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "94a61e48827d0efbf022bb51deea5bab8b275d3a",
     "status": "source_only"
@@ -10863,8 +11958,8 @@
     "source_id": "altona93",
     "source_name": "Altona 93",
     "source_url": "https://www.altona93.de/2025/11/28/mitgliederversammlung-2025-kurzes-update",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "ef925131648fe5f26c07e9e75ae3346f325f76da",
     "status": "source_only"
@@ -10913,8 +12008,8 @@
     "source_id": "altona93",
     "source_name": "Altona 93",
     "source_url": "https://www.altona93.de/2025/11/16/jugendtag-2025",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "a2a197ee1d65736c41b727420e7fb1f950327165",
     "status": "source_only"
@@ -10963,8 +12058,8 @@
     "source_id": "altona93",
     "source_name": "Altona 93",
     "source_url": "https://www.altona93.de/2025/07/14/mitgliederversammlung-der-fuju-2025",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-01-21T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "a84920daf6261d09e13280098638c5ea022a1fb1",
     "status": "source_only"
@@ -10988,7 +12083,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://images.ndr.de/image/aafe689f-5701-4614-95ed-f04e8fd7b933/AAABkXaaT9w/AAABnSSvrFg/16x9-big/silvester269.jpg?width=1920",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -11003,8 +12105,8 @@
     "source_id": "ndr_kultur",
     "source_name": "NDR Kultur",
     "source_url": "https://www.ndr.de/kultur/programm/Konzerte,konzertplayer100.html",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-02-20T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-02-20T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "8f3cf144c23dd451a4e7c033ae4c7d1734c54e9c",
     "status": "incomplete"
@@ -11028,7 +12130,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://images.ndr.de/image/cd0827c2-84ae-4407-a337-4504700985fe/AAABkXgB-yo/AAABnSSvrFg/16x9-big/kulturaudios102.jpg?width=1920",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -11043,8 +12152,8 @@
     "source_id": "ndr_kultur",
     "source_name": "NDR Kultur",
     "source_url": "https://www.ndr.de/kultur/live",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-02-20T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-02-20T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "be1549299d20e37d9dc960dd7fbc7974cb6d5f56",
     "status": "incomplete"
@@ -11068,7 +12177,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://images.ndr.de/image/be719a22-5457-4a71-b135-9085913fd884/AAABkXSC9Vw/AAABnSSvrFg/16x9-big/saxofon106.jpg?width=1920",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -11083,8 +12199,8 @@
     "source_id": "ndr_kultur",
     "source_name": "NDR Kultur",
     "source_url": "https://www.ndr.de/kultur/Kulturpartnerschaften-Mit-wem-Wo-Und-warum,kulturpartner506.html",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-02-20T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-02-20T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "ff6fb92734585c178bd40de5c906074cc97dc4cc",
     "status": "incomplete"
@@ -11108,7 +12224,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://images.ndr.de/image/9ccc9c76-d1ba-48b7-85e9-df9a8b9a884a/AAABlmMskFs/AAABnSSvrFg/16x9-big/buch4228.jpg?width=1920",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -11123,8 +12246,8 @@
     "source_id": "ndr_kultur",
     "source_name": "NDR Kultur",
     "source_url": "https://www.ndr.de/kultur/Die-Interviews-von-NDR-Kultur,ndrkulturaudios100.html",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-02-20T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-02-20T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "ea5c960236466e669d27517ca2a3b0280459f97f",
     "status": "incomplete"
@@ -11148,7 +12271,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://images.ndr.de/image/30868cd1-6dc6-48f5-b51d-f4f5692c3ba9/AAABkXQov3M/AAABnSSvrFg/16x9-big/newsletter7022.jpg?width=1920",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -11163,8 +12293,8 @@
     "source_id": "ndr_kultur",
     "source_name": "NDR Kultur",
     "source_url": "https://www.ndr.de/kultur/service/newsletter",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-02-20T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:30:11.682169Z",
+    "expires_at": "2027-02-20T10:30:11.682169Z",
     "content_origin": "rss",
     "content_hash": "34d3127406336db9b4afe785b11ed00bddd64cdf",
     "status": "incomplete"
