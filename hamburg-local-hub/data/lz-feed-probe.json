@@ -24,5 +24,12 @@
   },
   "artikel_amp_output": {
     "status": 403
+  },
+  "playwright_artikel": {
+    "status": 403,
+    "title": "landeszeitung.de",
+    "body_chars": 0,
+    "captcha_hint": false,
+    "article_hint": false
   }
 }
