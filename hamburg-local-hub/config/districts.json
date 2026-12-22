@@ -427,6 +427,16 @@
       "aliases": [
         "Rostock"
       ]
+    },
+    {
+      "name": "Tostedt",
+      "kind": "town",
+      "region": "Süd",
+      "lat": 53.283,
+      "lng": 9.717,
+      "aliases": [
+        "Tostedt"
+      ]
     }
   ]
 }

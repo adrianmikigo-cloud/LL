@@ -260,7 +260,7 @@
       "official": false,
       "enabled": false,
       "interval_minutes": 60,
-      "notes": "DEAKTIVIERT (Phase 0): alter Feed /feed/6-lokales.xml liefert 404 (abgeschaltet), kein neuer Feed gefunden. Erneut prüfen, sobald ein Feed angeboten wird."
+      "notes": "DEAKTIVIERT: alter Feed /feed/6-lokales.xml liefert keine Daten; erneut geprüft am 22.12.2026 (/feed/6-lokales.xml, /feed, Arc-Endpunkt – keine Einträge, Site relaunched). Stade/Buxtehude werden stattdessen über Kreiszeitung Neue Stader/Neue Buxtehuder Wochenblatt abgedeckt."
     },
     {
       "id": "altona93",
@@ -625,6 +625,71 @@
       "enabled": true,
       "interval_minutes": 60,
       "notes": "Verifiziert per fetch_page am 22.12.2026: SHZ-Sektion Schleswig (Schlei, Kreis Schleswig-Flensburg) liefert aktuelle Einträge mit Autoren und Bildnachweisen."
+    },
+    {
+      "id": "kreiszeitung_nordheide",
+      "name": "Kreiszeitung Wochenblatt – Nordheide",
+      "url": "https://www.kreiszeitung-wochenblatt.de/nordheide-wochenblatt/rss",
+      "type": "rss",
+      "language": "de",
+      "default_category": "nachrichten",
+      "region": "lueneburg",
+      "official": false,
+      "enabled": true,
+      "interval_minutes": 60,
+      "notes": "Wochenblatt für Buchholz, Tostedt, Jesteburg, Rosengarten und den Landkreis Harburg (Nordheide). Verifiziert per fetch_page am 22.12.2026 (aktuelle Einträge mit Autoren und Bildern)."
+    },
+    {
+      "id": "kreiszeitung_stade",
+      "name": "Kreiszeitung Wochenblatt – Neue Stader",
+      "url": "https://www.kreiszeitung-wochenblatt.de/neue-stader-wochenblatt/rss",
+      "type": "rss",
+      "language": "de",
+      "default_category": "nachrichten",
+      "region": "stade",
+      "official": false,
+      "enabled": true,
+      "interval_minutes": 60,
+      "notes": "Wochenblatt für Stade, Fredenbeck, Drochtersen und den Landkreis Stade. Verifiziert per fetch_page am 22.12.2026."
+    },
+    {
+      "id": "kreiszeitung_buxtehude",
+      "name": "Kreiszeitung Wochenblatt – Neue Buxtehuder",
+      "url": "https://www.kreiszeitung-wochenblatt.de/neue-buxtehuder-wochenblatt/rss",
+      "type": "rss",
+      "language": "de",
+      "default_category": "nachrichten",
+      "region": "stade",
+      "official": false,
+      "enabled": true,
+      "interval_minutes": 60,
+      "notes": "Wochenblatt für Buxtehude, Horneburg, Apensen und Harsefeld (Landkreis Stade). Verifiziert per fetch_page am 22.12.2026."
+    },
+    {
+      "id": "landkreis_harburg",
+      "name": "Landkreis Harburg (Meldungen)",
+      "url": "https://www.landkreis-harburg.de/portal/rss.xml",
+      "type": "rss",
+      "language": "de",
+      "default_category": "nachrichten",
+      "region": "lueneburg",
+      "official": true,
+      "enabled": true,
+      "interval_minutes": 60,
+      "notes": "Amtliches Portal des Landkreises Harburg (Sitz Winsen/Luhe) – Meldungen zu Tostedt, Buchholz, Winsen und dem ganzen Kreis. Verifiziert per fetch_page am 22.12.2026 (aktuelle Meldungen, NOLIS RSS-Manager)."
+    },
+    {
+      "id": "buchholz_aktuell",
+      "name": "Buchholz aktuell",
+      "url": "https://buchholz-aktuell.de/feed/",
+      "type": "rss",
+      "language": "de",
+      "default_category": "nachrichten",
+      "region": "lueneburg",
+      "official": false,
+      "enabled": true,
+      "interval_minutes": 60,
+      "notes": "Online-Zeitung für Buchholz in der Nordheide und Umgebung. Verifiziert per fetch_page am 22.12.2026 (WordPress-Feed, aktuelle Beiträge mit Volltext-Auszug und Bildern)."
     }
   ]
 }
