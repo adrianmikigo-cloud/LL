@@ -34,6 +34,10 @@ from validate import load_json, make_validator  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 USER_AGENT = "HamburgLocalHub/0.1 (+https://github.com/adrianmikigo-cloud/LL; lokaler Nachrichten-Aggregator)"
 
+def user_agent_for(source: dict) -> str:
+    """Pro-Quelle eigener User-Agent (manche WAFs blocken Bot-UAs mit 403)."""
+    return source.get("user_agent") or USER_AGENT
+
 
 def _now() -> datetime:
     return datetime.now(timezone.utc)
@@ -74,7 +78,7 @@ def parse_feed_bytes(raw: bytes) -> tuple[list, str | None]:
 def fetch_live(source: dict) -> tuple[list, str | None]:
     request = urllib.request.Request(
         source["url"],
-        headers={"User-Agent": USER_AGENT, "Accept": "application/rss+xml, application/atom+xml, application/xml, */*"},
+        headers={"User-Agent": user_agent_for(source), "Accept": "application/rss+xml, application/atom+xml, application/xml, */*"},
     )
     with urllib.request.urlopen(request, timeout=20) as response:  # noqa: S310 (Quelle aus eigener Config)
         raw = response.read(2_000_000)

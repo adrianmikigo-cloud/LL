@@ -70,3 +70,9 @@ def test_fixture_run_accepts_due_logic(fixtures_dir, sources_by_id):
     old = {"ndr_hamburg": {"last_success_at": (now - timedelta(minutes=31)).isoformat().replace("+00:00", "Z")}}
     assert is_due(src, old, now, force=False) is True
     assert is_due(src, recent, now, force=True) is True
+
+
+def test_user_agent_override():
+    from fetch_rss import USER_AGENT, user_agent_for
+    assert user_agent_for({"id": "x"}) == USER_AGENT
+    assert user_agent_for({"id": "x", "user_agent": "BrowserUA"}) == "BrowserUA"
