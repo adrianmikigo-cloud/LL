@@ -4,6 +4,7 @@ import statusJson from '../../data/source-status.json';
 import sourcesJson from '../../config/sources.json';
 import categoriesJson from '../../config/categories.json';
 import districtsJson from '../../config/districts.json';
+import regionsJson from '../../config/regions.json';
 
 export interface ItemImage {
   url: string;
@@ -88,6 +89,55 @@ export const status = statusJson as any;
 export const sources = sourcesJson.sources as any[];
 export const categories = categoriesJson.categories as Category[];
 export const places = districtsJson.places as any[];
+
+export interface RegionDef {
+  slug: string;
+  label_de: string;
+  description_de: string;
+  group: string;
+  kind?: string;
+  places: string[];
+  coverage_note?: string;
+}
+export interface RegionGroup { slug: string; label_de: string; }
+
+export const regionGroups = (regionsJson as any).groups as RegionGroup[];
+export const regionList = (regionsJson as any).regions as RegionDef[];
+export const regionBySlug = new Map(regionList.map((r) => [r.slug, r]));
+export const regionGroupLabel = (slug: string) =>
+  regionGroups.find((g) => g.slug === slug)?.label_de ?? slug;
+
+/** Region-Slug einer Quelle (aus sources.json, Feld "region"); Fallback: Hamburg. */
+export const sourceRegionSlug = (sourceId: string): string =>
+  sourcesById.get(sourceId)?.region ?? 'hamburg';
+
+/** Quellen einer Region. "hamburg" = Stadt gesamt inkl. aller Stadtteil-Quellen. */
+export const regionSources = (region: RegionDef): any[] => {
+  if (region.slug === 'hamburg') {
+    return sources.filter((s: any) => regionBySlug.get(s.region ?? '')?.group === 'hamburg');
+  }
+  return sources.filter((s: any) => s.region === region.slug);
+};
+export const regionSourceCount = (region: RegionDef) => regionSources(region).length;
+export const regionEnabledSourceCount = (region: RegionDef) =>
+  regionSources(region).filter((s: any) => s.enabled).length;
+
+/**
+ * Einträge einer Region: Einträge der Regions-Quellen PLUS Einträge mit
+ * erkanntem Ort (location), der zur Region gehört – z. B. Harburg-Meldungen
+ * der Hamburger Quellen auf der Harburg-Seite.
+ */
+export const itemsByRegion = (region: RegionDef): Item[] => {
+  const placeSet = new Set(region.places);
+  return items.filter((i) => {
+    if (i.location && placeSet.has(i.location)) return true;
+    const srcRegion = regionBySlug.get(sourceRegionSlug(i.source_id));
+    if (!srcRegion) return false;
+    if (region.slug === 'hamburg') return srcRegion.group === 'hamburg';
+    return srcRegion.slug === region.slug;
+  });
+};
+export const regionItemCount = (region: RegionDef) => itemsByRegion(region).length;
 
 export const isDemo = items.some((i) => i.content_origin === 'fixture');
 export const lastUpdated: string | null = status?.generated_at ?? null;

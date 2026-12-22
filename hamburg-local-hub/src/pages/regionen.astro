@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import {
+  regionList, regionGroups, regionEnabledSourceCount, regionSourceCount, regionItemCount,
+} from '../lib/data';
+
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const withBase = (p: string) => `${base}/${p.replace(/^\/+/, '')}`;
+---
+<Base title="Regionen – RSS nach Region" description="RSS-Quellen und Einträge nach Region auswählen: Hamburg, Harburg, Norderstedt, Pinneberg, Lübeck, Kiel, Flensburg, Rostock und mehr.">
+  <div class="container">
+    <header class="page-head">
+      <h1>📍 Regionen – RSS nach Region wählen</h1>
+      <p>
+        Wähle eine Stadt oder einen Stadtteil ganz oben im Auswahlmenü oder hier.
+        Du siehst dann nur die RSS-Quellen dieser Region und ihre Einträge.
+        Jede Quelle ist genau einer Region zugeordnet (siehe Quellen-Seite);
+        zusätzlich zählen Meldungen, deren Ort erkannt wurde – z. B. Harburg-Meldungen
+        aus den Hamburger Quellen auf der Harburg-Seite.
+      </p>
+    </header>
+
+    <div class="page-body">
+      {regionGroups.map((g) => {
+        const regs = regionList.filter((r) => r.group === g.slug);
+        if (!regs.length) return null;
+        return (
+          <section aria-labelledby={`group-${g.slug}`}>
+            <h2 id={`group-${g.slug}`} style="margin-top:26px">{g.label_de}</h2>
+            <div class="directory-grid">
+              {regs.map((r) => (
+                <a class="directory-tile" href={withBase(`region/${r.slug}`)}>
+                  <strong>📍 {r.label_de}</strong>
+                  <span>{regionEnabledSourceCount(r)} aktive RSS · {regionSourceCount(r)} Quellen · {regionItemCount(r)} Einträge</span>
+                  <span>{r.description_de}</span>
+                </a>
+              ))}
+            </div>
+          </section>
+        );
+      })}
+      <p style="color:var(--muted); font-size:.9rem; margin-top:18px">
+        Neue Region oder neuer Ort? Orte werden zentral in der Konfiguration gepflegt
+        (Koordinaten + Aliasse) – danach erscheinen sie hier automatisch mit ihren Quellen und Einträgen.
+      </p>
+    </div>
+  </div>
+</Base>

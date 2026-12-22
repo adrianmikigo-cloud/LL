@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { categories, categoriesBySlug, sources, sourceCount, isDemo, lastUpdated, formatDateTime } from '../lib/data';
+import { categories, categoriesBySlug, sources, sourceCount, isDemo, lastUpdated, formatDateTime, regionList, regionGroups, regionEnabledSourceCount, regionItemCount } from '../lib/data';
 
 interface Props {
   title?: string;
@@ -54,6 +54,24 @@ const themes = [
           <a href={withBase('ueber')}>Über uns</a>
         </nav>
         <div class="appearance" aria-label="Darstellungseinstellungen">
+          <label>📍 Region (RSS)
+            <select id="hlh-region-select" aria-label="Region auswählen – RSS-Quellen und Einträge dieser Region">
+              <option value="">Region wählen …</option>
+              {regionGroups.map((g) => {
+                const regs = regionList.filter((r) => r.group === g.slug);
+                return regs.length ? (
+                  <optgroup label={g.label_de}>
+                    {regs.map((r) => (
+                      <option value={withBase(`region/${r.slug}`)}>
+                        {r.label_de} ({regionEnabledSourceCount(r)} RSS · {regionItemCount(r)} Einträge)
+                      </option>
+                    ))}
+                  </optgroup>
+                ) : null;
+              })}
+              <option value={withBase('regionen')}>📍 Alle Regionen …</option>
+            </select>
+          </label>
           <label>📰 Quelle
             <select id="hlh-source-select" aria-label="Quelle auswählen – öffnet alle Einträge dieser Zeitung">
               <option value="">Quelle wählen …</option>
@@ -126,6 +144,10 @@ const themes = [
         themeSel && themeSel.addEventListener('change', function () {
           document.documentElement.dataset.theme = themeSel.value;
           try { localStorage.setItem('hlh-theme', themeSel.value); } catch (e) {}
+        });
+        var regionSel = document.getElementById('hlh-region-select');
+        regionSel && regionSel.addEventListener('change', function () {
+          if (regionSel.value) window.location.href = regionSel.value;
         });
         var sourceSel = document.getElementById('hlh-source-select');
         sourceSel && sourceSel.addEventListener('change', function () {

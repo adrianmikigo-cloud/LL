@@ -1,11 +1,210 @@
 {
-  "regions": [
-    { "slug": "hamburg", "label_de": "Hamburg", "description_de": "Die Stadt Hamburg und ihre sieben Bezirke." },
-    { "slug": "nord", "label_de": "Nord", "description_de": "Norderstedt, Quickborn, Henstedt-Ulzburg und Umgebung (Schleswig-Holstein)." },
-    { "slug": "west", "label_de": "West", "description_de": "Wedel, Pinneberg, Schenefeld und Umgebung." },
-    { "slug": "sued", "label_de": "Süd", "description_de": "Seevetal, Buchholz, Winsen und Neu Wulmstorf (Niedersachsen südlich der Elbe)." },
-    { "slug": "ost", "label_de": "Ost", "description_de": "Reinbek, Ahrensburg, Barsbüttel, Glinde und Umgebung." },
-    { "slug": "umland", "label_de": "Weiteres Umland", "description_de": "Stade, Buxtehude und weitere Orte nach Konfiguration." }
+  "groups": [
+    { "slug": "hamburg", "label_de": "Hamburg & Stadtteile" },
+    { "slug": "nord", "label_de": "Nord – Norderstedt & Umgebung" },
+    { "slug": "west", "label_de": "West – Pinneberg & Umgebung" },
+    { "slug": "sued", "label_de": "Süd – südlich der Elbe" },
+    { "slug": "ost", "label_de": "Ost – Stormarn & Umgebung" },
+    { "slug": "umland", "label_de": "Weiteres Umland" },
+    { "slug": "sh", "label_de": "Schleswig-Holstein (weiter entfernt)" },
+    { "slug": "mv", "label_de": "Mecklenburg-Vorpommern" }
   ],
-  "note": "Orte werden in districts.json gepflegt. Neue Orte hinzufügen heißt: Eintrag mit Koordinaten und Aliassen ergänzen – kein Code nötig."
+  "regions": [
+    {
+      "slug": "hamburg",
+      "label_de": "Hamburg",
+      "description_de": "Die Stadt Hamburg insgesamt – alle sieben Bezirke. Hier erscheinen die Hamburger Stadtquellen und die Stadtteil-Quellen.",
+      "group": "hamburg",
+      "kind": "gesamt",
+      "places": ["Hamburg-Mitte", "Altona", "Eimsbüttel", "Hamburg-Nord", "Wandsbek", "Bergedorf", "Harburg"]
+    },
+    {
+      "slug": "hamburg-mitte",
+      "label_de": "Hamburg-Mitte & St. Pauli",
+      "description_de": "Innenstadt, St. Pauli, HafenCity, Sternschanze und der Hamburger Kern.",
+      "group": "hamburg",
+      "kind": "bezirk",
+      "places": ["Hamburg-Mitte"]
+    },
+    {
+      "slug": "altona",
+      "label_de": "Altona",
+      "description_de": "Altona mit Ottensen, Bahrenfeld, Othmarschen und Blankenese.",
+      "group": "hamburg",
+      "kind": "bezirk",
+      "places": ["Altona"]
+    },
+    {
+      "slug": "eimsbuettel",
+      "label_de": "Eimsbüttel",
+      "description_de": "Eimsbüttel mit Hoheluft, Rotherbaum, Stellingen, Lokstedt, Schnelsen und Niendorf.",
+      "group": "hamburg",
+      "kind": "bezirk",
+      "places": ["Eimsbüttel"]
+    },
+    {
+      "slug": "hamburg-nord",
+      "label_de": "Hamburg-Nord",
+      "description_de": "Hamburg-Nord mit Winterhude, Barmbek, Uhlenhorst, Ohlsdorf und Fuhlsbüttel.",
+      "group": "hamburg",
+      "kind": "bezirk",
+      "places": ["Hamburg-Nord"],
+      "coverage_note": "Für Hamburg-Nord gibt es noch keinen eigenen RSS-Feed nur für diesen Bezirk. Meldungen mit erkennbarer Ortsangabe aus den Hamburger Quellen (NDR, Abendblatt, MOPO u. a.) erscheinen hier."
+    },
+    {
+      "slug": "wandsbek",
+      "label_de": "Wandsbek",
+      "description_de": "Wandsbek mit Jenfeld, Tonndorf, Rahlstedt, Bramfeld und Volksdorf.",
+      "group": "hamburg",
+      "kind": "bezirk",
+      "places": ["Wandsbek"],
+      "coverage_note": "Für Wandsbek gibt es noch keinen eigenen RSS-Feed nur für diesen Bezirk. Meldungen mit erkennbarer Ortsangabe aus den Hamburger Quellen erscheinen hier."
+    },
+    {
+      "slug": "bergedorf",
+      "label_de": "Bergedorf",
+      "description_de": "Bergedorf mit Lohbrügge, Allermöhe und Neuallermöhe.",
+      "group": "hamburg",
+      "kind": "bezirk",
+      "places": ["Bergedorf"]
+    },
+    {
+      "slug": "harburg",
+      "label_de": "Harburg",
+      "description_de": "Harburg südlich der Elbe – mit Wilhelmsburg, Heimfeld und Hausbruch.",
+      "group": "hamburg",
+      "kind": "bezirk",
+      "places": ["Harburg"]
+    },
+    {
+      "slug": "norderstedt",
+      "label_de": "Norderstedt",
+      "description_de": "Norderstedt mit Quickborn und Henstedt-Ulzburg (Kreis Segeberg).",
+      "group": "nord",
+      "kind": "stadt",
+      "places": ["Norderstedt", "Quickborn", "Henstedt-Ulzburg"],
+      "coverage_note": "Für Norderstedt gibt es noch keinen brauchbaren eigenen RSS-Feed (der SHZ-Feed für Norderstedt liefert keine Daten). Meldungen mit Norderstedt-Bezug aus den Hamburger und regionalen Quellen erscheinen hier – die Nachbarquellen aus Neumünster und Umgebung decken die Region redaktionell mit ab."
+    },
+    {
+      "slug": "pinneberg",
+      "label_de": "Pinneberg · Wedel · Schenefeld",
+      "description_de": "Pinneberg, Wedel und Schenefeld im Kreis Pinneberg (Westen).",
+      "group": "west",
+      "kind": "stadt",
+      "places": ["Pinneberg", "Wedel", "Schenefeld"]
+    },
+    {
+      "slug": "lueneburg",
+      "label_de": "Lüneburg · Winsen · Buchholz",
+      "description_de": "Lüneburg und Winsen (Luhe) sowie Buchholz, Seevetal und Neu Wulmstorf südlich der Elbe.",
+      "group": "sued",
+      "kind": "stadt",
+      "places": ["Lüneburg", "Winsen (Luhe)", "Buchholz in der Nordheide", "Seevetal", "Neu Wulmstorf"]
+    },
+    {
+      "slug": "stormarn",
+      "label_de": "Stormarn · Ahrensburg · Reinbek",
+      "description_de": "Kreis Stormarn mit Ahrensburg, Bad Oldesloe, Reinbek, Barsbüttel und Glinde.",
+      "group": "ost",
+      "kind": "kreis",
+      "places": ["Bad Oldesloe", "Ahrensburg", "Reinbek", "Barsbüttel", "Glinde"]
+    },
+    {
+      "slug": "stade",
+      "label_de": "Stade · Buxtehude",
+      "description_de": "Stade und Buxtehude westlich der Elbe.",
+      "group": "umland",
+      "kind": "stadt",
+      "places": ["Stade", "Buxtehude"]
+    },
+    {
+      "slug": "luebeck",
+      "label_de": "Lübeck",
+      "description_de": "Lübeck und Umgebung.",
+      "group": "sh",
+      "kind": "stadt",
+      "places": ["Lübeck"]
+    },
+    {
+      "slug": "herzogtum-lauenburg",
+      "label_de": "Herzogtum Lauenburg",
+      "description_de": "Herzogtum Lauenburg mit Mölln, Ratzeburg, Schwarzenbek und Geesthacht.",
+      "group": "sh",
+      "kind": "kreis",
+      "places": ["Mölln", "Ratzeburg"]
+    },
+    {
+      "slug": "ostholstein",
+      "label_de": "Ostholstein",
+      "description_de": "Kreis Ostholstein mit Eutin, Fehmarn und Heiligenhafen.",
+      "group": "sh",
+      "kind": "kreis",
+      "places": ["Eutin", "Fehmarn"]
+    },
+    {
+      "slug": "kiel",
+      "label_de": "Kiel",
+      "description_de": "Kiel und Umgebung.",
+      "group": "sh",
+      "kind": "stadt",
+      "places": ["Kiel"]
+    },
+    {
+      "slug": "ploen",
+      "label_de": "Kreis Plön",
+      "description_de": "Kreis Plön mit der Stadt Plön und Umgebung.",
+      "group": "sh",
+      "kind": "kreis",
+      "places": ["Plön"]
+    },
+    {
+      "slug": "rendsburg",
+      "label_de": "Rendsburg",
+      "description_de": "Rendsburg und Eckernförde (Kreis Rendsburg-Eckernförde).",
+      "group": "sh",
+      "kind": "stadt",
+      "places": ["Rendsburg"]
+    },
+    {
+      "slug": "neumuenster",
+      "label_de": "Neumünster & Kreis Segeberg",
+      "description_de": "Neumünster und der Kreis Segeberg.",
+      "group": "sh",
+      "kind": "stadt",
+      "places": ["Neumünster"]
+    },
+    {
+      "slug": "flensburg",
+      "label_de": "Flensburg",
+      "description_de": "Flensburg und Umgebung.",
+      "group": "sh",
+      "kind": "stadt",
+      "places": ["Flensburg"]
+    },
+    {
+      "slug": "husum",
+      "label_de": "Husum & Nordfriesland",
+      "description_de": "Husum und Nordfriesland.",
+      "group": "sh",
+      "kind": "stadt",
+      "places": ["Husum"]
+    },
+    {
+      "slug": "schleswig",
+      "label_de": "Schleswig & Schlei",
+      "description_de": "Schleswig an der Schlei und Umgebung.",
+      "group": "sh",
+      "kind": "stadt",
+      "places": []
+    },
+    {
+      "slug": "rostock",
+      "label_de": "Rostock",
+      "description_de": "Rostock und Umgebung.",
+      "group": "mv",
+      "kind": "stadt",
+      "places": ["Rostock"]
+    }
+  ],
+  "note": "Jede Quelle in sources.json trägt ein Feld \"region\" (Slug von oben). Orte werden in districts.json gepflegt: Eintrag mit Koordinaten und Aliassen ergänzen – kein Code nötig. Die Region einer Quelle gilt für alle ihre Einträge; zusätzlich zählen Einträge, deren erkannter Ort (location) zur Region gehört."
 }
