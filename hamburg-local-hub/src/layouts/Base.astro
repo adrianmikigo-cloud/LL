@@ -160,6 +160,26 @@ const themes = [
             favBadge.textContent = Array.isArray(favs) && favs.length ? '(' + favs.length + ')' : '';
           } catch (e) {}
         }
+        // Bildfokus auf Gesichter legen, wenn der Browser es kann (Chromium).
+        if ('FaceDetector' in window) {
+          try {
+            var _fd = new FaceDetector({ fastMode: true });
+            document.querySelectorAll('.card-img, .detail-img').forEach(function (img) {
+              var run = function () {
+                if (!img.naturalWidth) return;
+                _fd.detect(img).then(function (faces) {
+                  if (!faces || !faces.length) return;
+                  var f = faces[0].boundingBox;
+                  var cx = (f.x + f.width / 2) / img.naturalWidth * 100;
+                  var cy = (f.y + f.height / 2) / img.naturalHeight * 100;
+                  img.style.objectPosition = cx.toFixed(1) + '% ' + cy.toFixed(1) + '%';
+                }).catch(function () {});
+              };
+              if (img.complete && img.naturalWidth) run();
+              else img.addEventListener('load', run);
+            });
+          } catch (e) {}
+        }
         var sourceSel = document.getElementById('hlh-source-select');
         sourceSel && sourceSel.addEventListener('change', function () {
           if (sourceSel.value) window.location.href = sourceSel.value;

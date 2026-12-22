@@ -166,6 +166,12 @@ export const EVENT_CATEGORIES = ['veranstaltungen', 'kultur', 'sport'];
  * "Nur Quelle"-Meldungen ohne Datum gehoeren nicht hierher, sondern in ihre
  * Bereiche (Nachrichten/Polizei bleiben unveraendert).
  */
+/** Zuletzt hinzugefuegte Live-Eintraege (nach Abruf-/Hinzufuegezeit). */
+export const newestByAddition: Item[] = [...liveItems]
+  .sort((a, b) => (b.fetched_at ?? '').localeCompare(a.fetched_at ?? '')
+    || sortKey(b).localeCompare(sortKey(a)))
+  .slice(0, 12);
+
 export const upcomingEvents: Item[] = items
   .filter((i) => {
     if (!i.event_start || !EVENT_CATEGORIES.includes(i.category)) return false;
