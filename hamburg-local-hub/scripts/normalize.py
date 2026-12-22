@@ -299,6 +299,18 @@ def _extract_images(entry: dict) -> list[dict]:
     for thumb in entry.get("media_thumbnail") or []:
         if isinstance(thumb, dict):
             add(thumb.get("url"))
+    # Bilder, die nur im Artikel-HTML <img> stecken (content:encoded/summary)
+    def _add_content_images(html_text: str) -> None:
+        for tag in re.findall(r"(?is)<img\b[^>]*>", html_text):
+            m = re.search(r"(?:src|data-src)\s*=\s*[" + "'" + '"' + r']([^"' + "'" + r']+)["' + "'" + r']', tag, re.I)
+            if m:
+                add(html.unescape(m.group(1)).strip())
+
+    for block in entry.get("content") or []:
+        if isinstance(block, dict) and block.get("value"):
+            _add_content_images(str(block["value"]))
+    if entry.get("summary"):
+        _add_content_images(str(entry["summary"]))
     return out
 
 
@@ -411,6 +423,9 @@ def normalize_entry(entry: dict, source: dict, *, fetched_at: datetime,
         return None
 
     description = strip_html(entry.get("summary") or entry.get("description"))
+    content_text = _extract_content_text(entry)
+    if not description and content_text:
+        description = content_text if len(content_text) <= 600 else content_text[:497].rstrip() + "…"
     published_at = parse_entry_date(entry)
     canonical_url = canonicalize_url(link)
 
@@ -450,7 +465,7 @@ def normalize_entry(entry: dict, source: dict, *, fetched_at: datetime,
         "id": item_id,
         "title": title,
         "description": description,
-        "content_text": _extract_content_text(entry),
+        "content_text": content_text,
         "category": category,
         "subcategory": source.get("subcategory"),
         "location": location,
