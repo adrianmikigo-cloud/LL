@@ -144,23 +144,43 @@ def _extract_guid(entry: dict) -> str | None:
     return None
 
 
+def _credit_text(val) -> str | None:
+    if val is None:
+        return None
+    if isinstance(val, list):
+        for item in val:
+            txt = _credit_text(item)
+            if txt:
+                return txt
+        return None
+    if isinstance(val, dict):
+        for key in ("content", "value", "name", "credit"):
+            if val.get(key):
+                return _credit_text(val[key])
+        return None
+    text = str(val).strip()
+    return text[:300] if text else None
+
+
 def _extract_image_credit(entry: dict) -> str | None:
-    """Bildnachweis/Copyright aus dem Feed (media:credit), falls geliefert."""
-    credit = entry.get("media_credit")
-    if credit:
-        text = str(credit).strip()
-        if text:
-            return text[:300]
+    """Bildnachweis/Copyright aus dem Feed (media:credit), falls geliefert.
+
+    feedparser legt Credits je nach Feed unterschiedlich ab (media_credit,
+    media_content[].credit/.credits[].content, copyright) – defensiv suchen.
+    """
+    for key, val in entry.items():
+        if "credit" in str(key).lower():
+            txt = _credit_text(val)
+            if txt:
+                return txt
     for media in entry.get("media_content") or []:
-        for key in ("credit", "copyright"):
-            val = media.get(key)
-            if isinstance(val, list):
-                for item in val:
-                    txt = (item.get("content") or item.get("value") or "") if isinstance(item, dict) else str(item)
-                    if str(txt).strip():
-                        return str(txt).strip()[:300]
-            elif val and str(val).strip():
-                return str(val).strip()[:300]
+        if not isinstance(media, dict):
+            continue
+        for key, val in media.items():
+            if "credit" in str(key).lower() or "copyright" in str(key).lower():
+                txt = _credit_text(val)
+                if txt:
+                    return txt
     return None
 
 
