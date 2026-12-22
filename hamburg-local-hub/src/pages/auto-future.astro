@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import brandData from '../../data/brand-auto-future.json';
+
+interface BrandArticle {
+  source: string;
+  lang: string;
+  title: string;
+  url: string;
+  published: string;
+  image: string | null;
+  text: string;
+}
+
+const articles = ((brandData as { articles?: BrandArticle[] }).articles ?? []) as BrandArticle[];
+const generatedAt = (brandData as { generated_at?: string | null }).generated_at;
+const updated = generatedAt
+  ? new Date(generatedAt).toLocaleString('de-DE', { dateStyle: 'medium', timeStyle: 'short' })
+  : null;
+
+function paragraphs(text: string): string[] {
+  const parts = text.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+  if (parts.length > 1) return parts;
+  return text.split(/\n+/).map((p) => p.trim()).filter(Boolean);
+}
+---
+<Base title="AUTO FUTURE – Testmarke" description="AUTO FUTURE: Testseite der AI-MEDIA-NETWORK-Marke mit drei Volltext-RSS-Quellen (PL/DE/EN) – nur Artikeltext und Hauptbild.">
+  <div class="container page-body prose">
+    <h1>🚗 AUTO FUTURE</h1>
+    <p>
+      Testmarke des AI MEDIA NETWORK mit drei Volltext-RSS-Quellen (PL · DE · EN).
+      Gezeigt wird ausschließlich der Artikeltext samt Hauptbild – ohne Elemente der Quellenseiten.
+    </p>
+    {updated && <p class="meta">Aktualisiert: {updated} Uhr ǀ Quelle jeweils verlinkt</p>}
+
+    {articles.length === 0 && (
+      <p>Noch keine Artikel geladen. Der Workflow „Brand-Snapshot AUTO FUTURE“ erzeugt den aktuellen Stand.</p>
+    )}
+
+    {articles.map((a) => (
+      <article class="brand-article">
+        <p class="brand-meta">
+          {a.source} · {a.lang}{a.published ? ` · ${a.published}` : ''} ·{' '}
+          <a href={a.url} target="_blank" rel="noopener noreferrer">Original ↗</a>
+        </p>
+        <h2>{a.title}</h2>
+        {a.image && (
+          <img class="brand-img" src={a.image} alt={a.title} loading="lazy" onerror="this.remove()" />
+        )}
+        {paragraphs(a.text).map((p) => <p>{p}</p>)}
+      </article>
+    ))}
+  </div>
+  <style>
+    .brand-article { margin-bottom: 3rem; }
+    .brand-meta { font-size: 0.9em; opacity: 0.75; }
+    .brand-img { max-width: 100%; height: auto; border-radius: 10px; }
+  </style>
+</Base>
