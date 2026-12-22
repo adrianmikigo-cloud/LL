@@ -1647,8 +1647,8 @@
     "source_id": "presseportal_polizei_hamburg",
     "source_name": "Polizei Hamburg (Presseportal)",
     "source_url": "https://www.presseportal.de/blaulicht/pm/6337/6408628",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2026-12-29T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:06:59.132888Z",
+    "expires_at": "2026-12-29T10:06:59.132888Z",
     "content_origin": "rss",
     "content_hash": "f2fdbd6a71235ec1c43865a39c4d2bdc76237b96",
     "status": "official"
@@ -1689,8 +1689,8 @@
     "source_id": "presseportal_polizei_hamburg",
     "source_name": "Polizei Hamburg (Presseportal)",
     "source_url": "https://www.presseportal.de/blaulicht/pm/6337/6408626",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2026-12-29T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:06:59.132888Z",
+    "expires_at": "2026-12-29T10:06:59.132888Z",
     "content_origin": "rss",
     "content_hash": "507154277ea42648369b7f101a979fec299951af",
     "status": "official"
@@ -1731,8 +1731,8 @@
     "source_id": "presseportal_polizei_hamburg",
     "source_name": "Polizei Hamburg (Presseportal)",
     "source_url": "https://www.presseportal.de/blaulicht/pm/6337/6408451",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2026-12-29T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:06:59.132888Z",
+    "expires_at": "2026-12-29T10:06:59.132888Z",
     "content_origin": "rss",
     "content_hash": "af14757f8d3d8c31c542382ecf7271e0215e8a69",
     "status": "official"
@@ -1853,8 +1853,8 @@
     "source_id": "presseportal_feuerwehr_hamburg",
     "source_name": "Feuerwehr Hamburg (Presseportal)",
     "source_url": "https://www.presseportal.de/blaulicht/pm/82522/6402565",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2026-12-29T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:06:59.132888Z",
+    "expires_at": "2026-12-29T10:06:59.132888Z",
     "content_origin": "rss",
     "content_hash": "0c659fe12582272478e77a3732522c428d472d28",
     "status": "official"
@@ -1895,8 +1895,8 @@
     "source_id": "presseportal_feuerwehr_hamburg",
     "source_name": "Feuerwehr Hamburg (Presseportal)",
     "source_url": "https://www.presseportal.de/blaulicht/pm/82522/6400375",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2026-12-29T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:06:59.132888Z",
+    "expires_at": "2026-12-29T10:06:59.132888Z",
     "content_origin": "rss",
     "content_hash": "59f543629170475bea4b697fea5f00219057d3e7",
     "status": "official"
@@ -2037,8 +2037,8 @@
     "source_id": "presseportal_feuerwehr_hamburg",
     "source_name": "Feuerwehr Hamburg (Presseportal)",
     "source_url": "https://www.presseportal.de/blaulicht/pm/82522/6396832",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2026-12-29T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:06:59.132888Z",
+    "expires_at": "2026-12-29T10:06:59.132888Z",
     "content_origin": "rss",
     "content_hash": "2681bb774566c8c90c2de2330b02cade0670efbb",
     "status": "official"
@@ -2199,8 +2199,8 @@
     "source_id": "presseportal_feuerwehr_hamburg",
     "source_name": "Feuerwehr Hamburg (Presseportal)",
     "source_url": "https://www.presseportal.de/blaulicht/pm/82522/6394263",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2026-12-29T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:06:59.132888Z",
+    "expires_at": "2026-12-29T10:06:59.132888Z",
     "content_origin": "rss",
     "content_hash": "d6185db47c432fe785d5a56d955707c97bafbe03",
     "status": "official"
@@ -2401,8 +2401,8 @@
     "source_id": "presseportal_feuerwehr_hamburg",
     "source_name": "Feuerwehr Hamburg (Presseportal)",
     "source_url": "https://www.presseportal.de/blaulicht/pm/82522/6393058",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2026-12-29T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:06:59.132888Z",
+    "expires_at": "2026-12-29T10:06:59.132888Z",
     "content_origin": "rss",
     "content_hash": "f1a57cf3574f656447922b65aeca1a7bc4df6768",
     "status": "official"
@@ -2496,7 +2496,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://images.ndr.de/image/70d0503b-8e73-46bf-82e5-1cf0da7bfec8/AAABkbyPr70/AAABnSSvrFg/16x9-big/screenshot1804426.jpg?width=1920",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -2511,8 +2518,8 @@
     "source_id": "ndr_hamburg",
     "source_name": "NDR Hamburg",
     "source_url": "https://www.ardmediathek.de/video/Y3JpZDovL25kci5kZS9wcm9wbGFuXzE5NjM0NDc5NV9nYW56ZVNlbmR1bmc",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:06:59.132888Z",
+    "expires_at": "2027-01-21T10:06:59.132888Z",
     "content_origin": "rss",
     "content_hash": "6776a0d6f8d139e7c1f49d6fd389ce83265da891",
     "status": "incomplete"
@@ -2767,8 +2774,8 @@
     "source_id": "presseportal_feuerwehr_hamburg",
     "source_name": "Feuerwehr Hamburg (Presseportal)",
     "source_url": "https://www.presseportal.de/blaulicht/pm/82522/6391815",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2026-12-29T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:06:59.132888Z",
+    "expires_at": "2026-12-29T10:06:59.132888Z",
     "content_origin": "rss",
     "content_hash": "137da503c1084187c84ae3199f18e84cfde663c9",
     "status": "official"
@@ -3289,8 +3296,8 @@
     "source_id": "presseportal_feuerwehr_hamburg",
     "source_name": "Feuerwehr Hamburg (Presseportal)",
     "source_url": "https://www.presseportal.de/blaulicht/pm/82522/6389580",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2026-12-29T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:06:59.132888Z",
+    "expires_at": "2026-12-29T10:06:59.132888Z",
     "content_origin": "rss",
     "content_hash": "8745fd00d2ebaf5fadca18b54495b72f380a8283",
     "status": "official"
@@ -3331,8 +3338,8 @@
     "source_id": "presseportal_feuerwehr_hamburg",
     "source_name": "Feuerwehr Hamburg (Presseportal)",
     "source_url": "https://www.presseportal.de/blaulicht/pm/82522/6389491",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2026-12-29T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:06:59.132888Z",
+    "expires_at": "2026-12-29T10:06:59.132888Z",
     "content_origin": "rss",
     "content_hash": "a76a51e51681b1d8c76aa52cd0e2cee31326dbc1",
     "status": "official"
@@ -4846,8 +4853,8 @@
     "source_id": "abendblatt_hamburg",
     "source_name": "Hamburger Abendblatt",
     "source_url": "https://www.abendblatt.de/hamburg/weihnachtliches-aus-hamburg-und-der-region",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:06:59.132888Z",
+    "expires_at": "2027-01-21T10:06:59.132888Z",
     "content_origin": "rss",
     "content_hash": "c35f97b0c5236f6521bc3cb51ce50c4dcf5edfa1",
     "status": "incomplete"
@@ -6734,8 +6741,8 @@
     "source_id": "presseportal_feuerwehr_hamburg",
     "source_name": "Feuerwehr Hamburg (Presseportal)",
     "source_url": "https://www.presseportal.de/blaulicht/pm/82522/6378012",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2026-12-29T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:06:59.132888Z",
+    "expires_at": "2026-12-29T10:06:59.132888Z",
     "content_origin": "rss",
     "content_hash": "23fc9b8e38fae2f6f11f5a3f43b4b0a12e49c3d0",
     "status": "official"
@@ -7942,8 +7949,8 @@
     "source_id": "presseportal_feuerwehr_hamburg",
     "source_name": "Feuerwehr Hamburg (Presseportal)",
     "source_url": "https://www.presseportal.de/blaulicht/pm/82522/6374888",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2026-12-29T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:06:59.132888Z",
+    "expires_at": "2026-12-29T10:06:59.132888Z",
     "content_origin": "rss",
     "content_hash": "22efab9199d776d2d535b6cdd72f377039a14ded",
     "status": "official"
@@ -8884,8 +8891,8 @@
     "source_id": "presseportal_feuerwehr_hamburg",
     "source_name": "Feuerwehr Hamburg (Presseportal)",
     "source_url": "https://www.presseportal.de/blaulicht/pm/82522/6369748",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2026-12-29T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:06:59.132888Z",
+    "expires_at": "2026-12-29T10:06:59.132888Z",
     "content_origin": "rss",
     "content_hash": "109228f8f37b5227c9a958f6061f730e080e2c2f",
     "status": "official"
@@ -9486,8 +9493,8 @@
     "source_id": "presseportal_feuerwehr_hamburg",
     "source_name": "Feuerwehr Hamburg (Presseportal)",
     "source_url": "https://www.presseportal.de/blaulicht/pm/82522/6366960",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2026-12-29T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:06:59.132888Z",
+    "expires_at": "2026-12-29T10:06:59.132888Z",
     "content_origin": "rss",
     "content_hash": "740d1f0de1d3134f2da7a6db1d8c91a19c280423",
     "status": "official"
@@ -9941,7 +9948,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://images.ndr.de/image/08666ee0-7bb9-43de-aba9-47361949e27d/AAABn9tS06s/AAABnSSvrFg/16x9-big/ardsounds-sendereihe-370.jpg?width=1920",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -9956,8 +9970,8 @@
     "source_id": "ndr_hamburg",
     "source_name": "NDR Hamburg",
     "source_url": "https://www.ndr.de/903/sendungen/kulturjournal/alle-sendungen-des-ndr-903-kulturjournals-zum-hoeren,kulturjournal-sendungen-100.html",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:06:59.132888Z",
+    "expires_at": "2027-01-21T10:06:59.132888Z",
     "content_origin": "rss",
     "content_hash": "f37fbb55a6b61e50067ab7d4eae2987700f5e119",
     "status": "incomplete"
@@ -9998,8 +10012,8 @@
     "source_id": "presseportal_feuerwehr_hamburg",
     "source_name": "Feuerwehr Hamburg (Presseportal)",
     "source_url": "https://www.presseportal.de/blaulicht/pm/82522/6364570",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2026-12-29T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:06:59.132888Z",
+    "expires_at": "2026-12-29T10:06:59.132888Z",
     "content_origin": "rss",
     "content_hash": "184a69c242f7a0ad304fb95de1dfe84197f52ad1",
     "status": "official"
@@ -10110,7 +10124,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://images.ndr.de/image/4a5e608b-8d96-4f36-adfe-f2dc9e7ed2ce/AAABoEOFqd0/AAABnSSvrFg/16x9-big/screenshot-216240.jpg?width=1920",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -10125,8 +10146,8 @@
     "source_id": "ndr_hamburg",
     "source_name": "NDR Hamburg",
     "source_url": "https://www.ndr.de/nachrichten/hamburg/hamburgnextlevel,hamburgnextlevel-100.html",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:06:59.132888Z",
+    "expires_at": "2027-01-21T10:06:59.132888Z",
     "content_origin": "rss",
     "content_hash": "9dc587861d28fb29fd0cd3c610b8b644da320f88",
     "status": "incomplete"
@@ -10398,7 +10419,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://images.ndr.de/image/6663521b-d3ff-4eda-8d62-12c12470873f/AAABnL86K6w/AAABnSSvrFg/16x9-big/ardsounds-sendereihe-142.jpg?width=1920",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -10413,8 +10441,8 @@
     "source_id": "ndr_hamburg",
     "source_name": "NDR Hamburg",
     "source_url": "https://www.ndr.de/903/narichten-op-platt-plattdeutsche-nachrichten,podcast3070.html",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:06:59.132888Z",
+    "expires_at": "2027-01-21T10:06:59.132888Z",
     "content_origin": "rss",
     "content_hash": "f5e0372f14ebfe69f669b9176037a48bb36e3631",
     "status": "incomplete"
@@ -10438,7 +10466,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://images.ndr.de/image/6ef0d9d8-0efd-426a-aa76-f0b4bba35f92/AAABmUkaIz8/AAABnSSvrFg/16x9-big/audiothek-sendereihe-5117-100.jpg?width=1920",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -10453,8 +10488,8 @@
     "source_id": "ndr_hamburg",
     "source_name": "NDR Hamburg",
     "source_url": "https://www.ardsounds.de/sendung/true-crime-hamburg-der-polizei-podcast/urn:ard:show:3c3311290ecbada3",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:06:59.132888Z",
+    "expires_at": "2027-01-21T10:06:59.132888Z",
     "content_origin": "rss",
     "content_hash": "94d871b4c90452b25e3a165f1bdeba45cfd498b3",
     "status": "incomplete"
@@ -10478,7 +10513,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://images.ndr.de/image/cd0345f5-34de-4688-8102-aa3a513d325e/AAABm_oG2b8/AAABnSSvrFg/16x9-big/sendungsbild120580.jpg?width=1920",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -10493,8 +10535,8 @@
     "source_id": "ndr_hamburg",
     "source_name": "NDR Hamburg",
     "source_url": "https://www.ardmediathek.de/video/Y3JpZDovL25kci5kZS9wcm9wbGFuXzE5NjM0NzU5MV9nYW56ZVNlbmR1bmc",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:06:59.132888Z",
+    "expires_at": "2027-01-21T10:06:59.132888Z",
     "content_origin": "rss",
     "content_hash": "6dd731326272ec8eeaa98368abe59c441b07e407",
     "status": "incomplete"
@@ -10558,7 +10600,14 @@
     "price": null,
     "image_url": null,
     "image_credit": null,
-    "images": [],
+    "images": [
+      {
+        "url": "https://images.ndr.de/image/bacc2c29-c242-4cc3-af6f-969e4ae147e5/AAABnLQAQWI/AAABnSSvrFg/16x9-big/hafenschmuggler100.jpg?width=1920",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
     "image_width": null,
     "image_height": null,
     "author": null,
@@ -10573,8 +10622,8 @@
     "source_id": "ndr_hamburg",
     "source_name": "NDR Hamburg",
     "source_url": "https://www.ardmediathek.de/video/Y3JpZDovL25kci5kZS9wcm9wbGFuXzE5NjM0ODMyNF9nYW56ZVNlbmR1bmc",
-    "fetched_at": "2026-12-22T09:22:10.976665Z",
-    "expires_at": "2027-01-21T09:22:10.976665Z",
+    "fetched_at": "2026-12-22T10:06:59.132888Z",
+    "expires_at": "2027-01-21T10:06:59.132888Z",
     "content_origin": "rss",
     "content_hash": "8f34cc41f8bc5d817c74e3f9e9ada7902dbc392e",
     "status": "incomplete"
