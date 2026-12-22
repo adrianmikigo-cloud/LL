@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel>
 <title>Hamburger Kunsthalle</title><link>https://www.hamburger-kunsthalle.de/</link><description>News der Hamburger Kunsthalle (Kandidat – /feed/ in Phase 0 verifizieren)</description>
-<item><title>Weihnachtsführung in der Kunsthalle in Hamburg-Mitte</title><link>https://www.hamburger-kunsthalle.de/weihnachtsfuehrung-kunsthalle</link><guid>hamburger_kunsthalle-b3-1</guid><pubDate>21 Dec 2026 11:00:00 GMT</pubDate><description>Weihnachtsführung in der Hamburger Kunsthalle in Hamburg-Mitte.</description></item>
-<item><title>Neue Ausstellung in der Hamburger Kunsthalle in Hamburg-Mitte</title><link>https://www.hamburger-kunsthalle.de/neue-ausstellung-kunsthalle</link><guid>hamburger_kunsthalle-b3-2</guid><pubDate>20 Dec 2026 13:00:00 GMT</pubDate><description>Eine neue Ausstellung öffnet in der Hamburger Kunsthalle in Hamburg-Mitte.</description></item>
-<item><title>Kinderatelier in der Kunsthalle in Hamburg-Mitte</title><link>https://www.hamburger-kunsthalle.de/kinderatelier-kunsthalle</link><guid>hamburger_kunsthalle-b3-3</guid><pubDate>19 Dec 2026 10:00:00 GMT</pubDate><description>Kinderatelier in der Hamburger Kunsthalle in Hamburg-Mitte.</description></item>
-<item><title>Kunstabend in der Hamburger Kunsthalle in Hamburg-Mitte</title><link>https://www.hamburger-kunsthalle.de/kunstabend-kunsthalle</link><guid>hamburger_kunsthalle-b3-4</guid><pubDate>18 Dec 2026 17:00:00 GMT</pubDate><description>Kunstabend in der Hamburger Kunsthalle in Hamburg-Mitte.</description></item>
-<item><title>Restaurierung in der Hamburger Kunsthalle in Hamburg-Mitte abgeschlossen</title><link>https://www.hamburger-kunsthalle.de/restaurierung-kunsthalle</link><guid>hamburger_kunsthalle-b3-5</guid><pubDate>17 Dec 2026 12:00:00 GMT</pubDate><description>Die Restaurierung einer Galerie in der Hamburger Kunsthalle in Hamburg-Mitte ist abgeschlossen.</description></item>
+<item><title>Weihnachtsführung in der Kunsthalle in Hamburg-Mitte</title><link>https://www.hamburger-kunsthalle.de/weihnachtsfuehrung-kunsthalle</link><guid>hamburger_kunsthalle-b3-1</guid><pubDate>21 Dec 2026 11:00:00 GMT</pubDate><description>Weihnachtsführung in der Hamburger Kunsthalle in Hamburg-Mitte.</description><enclosure url="https://placehold.co/640x400/2b6cb0/ffffff/png?text=Weihnachtsf%C3%BChrung%20in%20der%20Kun" type="image/png" length="0"/></item>
+<item><title>Neue Ausstellung in der Hamburger Kunsthalle in Hamburg-Mitte</title><link>https://www.hamburger-kunsthalle.de/neue-ausstellung-kunsthalle</link><guid>hamburger_kunsthalle-b3-2</guid><pubDate>20 Dec 2026 13:00:00 GMT</pubDate><description>Eine neue Ausstellung öffnet in der Hamburger Kunsthalle in Hamburg-Mitte.</description><enclosure url="https://placehold.co/640x400/b7791f/ffffff/png?text=Neue%20Ausstellung%20in%20der" type="image/png" length="0"/></item>
+<item><title>Kinderatelier in der Kunsthalle in Hamburg-Mitte</title><link>https://www.hamburger-kunsthalle.de/kinderatelier-kunsthalle</link><guid>hamburger_kunsthalle-b3-3</guid><pubDate>19 Dec 2026 10:00:00 GMT</pubDate><description>Kinderatelier in der Hamburger Kunsthalle in Hamburg-Mitte.</description><enclosure url="https://placehold.co/640x400/276749/ffffff/png?text=Kinderatelier%20in%20der%20Kunstha" type="image/png" length="0"/></item>
+<item><title>Kunstabend in der Hamburger Kunsthalle in Hamburg-Mitte</title><link>https://www.hamburger-kunsthalle.de/kunstabend-kunsthalle</link><guid>hamburger_kunsthalle-b3-4</guid><pubDate>18 Dec 2026 17:00:00 GMT</pubDate><description>Kunstabend in der Hamburger Kunsthalle in Hamburg-Mitte.</description><enclosure url="https://placehold.co/640x400/9b2c2c/ffffff/png?text=Kunstabend%20in%20der%20Hamburger" type="image/png" length="0"/></item>
+<item><title>Restaurierung in der Hamburger Kunsthalle in Hamburg-Mitte abgeschlossen</title><link>https://www.hamburger-kunsthalle.de/restaurierung-kunsthalle</link><guid>hamburger_kunsthalle-b3-5</guid><pubDate>17 Dec 2026 12:00:00 GMT</pubDate><description>Die Restaurierung einer Galerie in der Hamburger Kunsthalle in Hamburg-Mitte ist abgeschlossen.</description><enclosure url="https://placehold.co/640x400/553c9a/ffffff/png?text=Restaurierung%20in%20der%20Hamburg" type="image/png" length="0"/></item>
 <item>
 <title>Premiere in Ahrensburg: Neues Stück begeistert Publikum</title>
 <link>https://www.hamburger-kunsthalle.de/news/b4-hamburger_kunsthalle-1</link>
@@ -23,7 +23,7 @@
 <pubDate>Tue, 16 Dec 2026 11:40:00 GMT</pubDate>
 <description>In Barmbek spielen junge Talente ein Konzert mit Werken von Klassik bis Moderne.</description>
 <category>Barmbek</category><category>Batch4</category>
-</item>
+<enclosure url="https://placehold.co/640x400/2c5282/ffffff/png?text=Konzertabend%20in%20Barmbek%3A%20Jun" type="image/png" length="0"/></item>
 <item>
 <title>Ausstellung in Hamm wird bis Februar verlängert</title>
 <link>https://www.hamburger-kunsthalle.de/news/b4-hamburger_kunsthalle-3</link>
@@ -32,7 +32,7 @@
 <description>Die Ausstellung in Hamm wird wegen großer Nachfrage bis Februar verlängert. Eintritt frei mittwochs.</description>
 <author>Redaktion (Demo)</author>
 <category>Hamm</category><category>Batch4</category>
-</item>
+<enclosure url="https://placehold.co/640x400/975a16/ffffff/png?text=Ausstellung%20in%20Hamm%20wird" type="image/png" length="0"/></item>
 <item>
 <title>Lesung in Pinneberg: Autorin stellt neuen Roman vor</title>
 <link>https://www.hamburger-kunsthalle.de/news/b4-hamburger_kunsthalle-4</link>
@@ -40,7 +40,7 @@
 <pubDate>Thu, 18 Dec 2026 16:20:00 GMT</pubDate>
 <description>In Pinneberg liest eine Hamburger Autorin aus ihrem neuen Roman. Im Anschluss signiert sie Bücher.</description>
 <category>Pinneberg</category><category>Batch4</category>
-</item>
+<enclosure url="https://placehold.co/640x400/285e61/ffffff/png?text=Lesung%20in%20Pinneberg%3A%20Autorin" type="image/png" length="0"/></item>
 <item>
 <title>Open-Air-Kino in Wandsbek: Saisonabschluss mit Klassiker</title>
 <link>https://www.hamburger-kunsthalle.de/news/b4-hamburger_kunsthalle-5</link>
@@ -49,7 +49,7 @@
 <description>Das Open-Air-Kino in Wandsbek schließt die Saison mit einem Filmklassiker unter freiem Himmel.</description>
 <author>Redaktion (Demo)</author>
 <category>Wandsbek</category><category>Batch4</category>
-</item>
+<enclosure url="https://placehold.co/640x400/2b6cb0/ffffff/png?text=Open-Air-Kino%20in%20Wandsbek%3A%20S" type="image/png" length="0"/></item>
 <item>
 <title>Fotoausstellung in Wilhelmsburg zeigt den Hafen bei Nacht</title>
 <link>https://www.hamburger-kunsthalle.de/news/b5-hamburger_kunsthalle-1</link>
@@ -99,5 +99,55 @@
 <author>Sportredaktion (Demo)</author>
 <category>Winsen (Luhe)</category><category>Kultur</category>
 <enclosure url="https://placehold.co/640x400/9b2c2c/ffffff/png?text=Winsen%20%28Luhe%29" type="image/png" length="0"/>
+</item>
+<item>
+<title>Weihnachtskonzert in Langenhorn mit vollem Saal</title>
+<link>https://www.hamburger-kunsthalle.de/news/b6-hamburger_kunsthalle-1</link>
+<guid>hamburger_kunsthalle-b6-1</guid>
+<pubDate>Fri, 18 Dec 2026 10:15:00 GMT</pubDate>
+<description>Das Weihnachtskonzert in Langenhorn war ausverkauft. Chor und Orchester spielten klassische Stücke und moderne Arrangements. Das Publikum spendete lange Applaus und forderte Zugaben.</description>
+<author>Redaktion (Demo)</author>
+<category>Langenhorn</category><category>Kultur</category>
+<enclosure url="https://placehold.co/640x400/285e61/ffffff/png?text=Langenhorn" type="image/png" length="0"/>
+</item>
+<item>
+<title>Theatervorstellung in Ahrensburg begeistert junges Publikum</title>
+<link>https://www.hamburger-kunsthalle.de/news/b6-hamburger_kunsthalle-2</link>
+<guid>hamburger_kunsthalle-b6-2</guid>
+<pubDate>Sat, 19 Dec 2026 14:40:00 GMT</pubDate>
+<description>Die Theatervorstellung in Ahrensburg begeisterte vor allem das junge Publikum. Das Ensemble mischte klassische Szenen mit aktuellen Themen. Nach der Vorstellung gab es ein Gespräch mit den Schauspielerinnen und Schauspielern.</description>
+<author>Lokalredaktion (Demo)</author>
+<category>Ahrensburg</category><category>Kultur</category>
+<enclosure url="https://placehold.co/640x400/276749/ffffff/png?text=Ahrensburg" type="image/png" length="0"/>
+</item>
+<item>
+<title>Ausstellung über den Hafen in Barmbek eröffnet</title>
+<link>https://www.hamburger-kunsthalle.de/news/b6-hamburger_kunsthalle-3</link>
+<guid>hamburger_kunsthalle-b6-3</guid>
+<pubDate>Sun, 20 Dec 2026 09:05:00 GMT</pubDate>
+<description>In Barmbek eröffnet eine Ausstellung über den Hamburger Hafen. Zu sehen sind historische Fotografien und Schiffsmodelle. Der Eintritt ist für Kinder bis zwölf Jahre frei.</description>
+<author>Nachrichtenredaktion (Demo)</author>
+<category>Barmbek</category><category>Kultur</category>
+<enclosure url="https://placehold.co/640x400/2c5282/ffffff/png?text=Barmbek" type="image/png" length="0"/>
+</item>
+<item>
+<title>Lesung in Norderstedt: Autorin erzählt von ihrer Kindheit</title>
+<link>https://www.hamburger-kunsthalle.de/news/b6-hamburger_kunsthalle-4</link>
+<guid>hamburger_kunsthalle-b6-4</guid>
+<pubDate>Mon, 21 Dec 2026 17:30:00 GMT</pubDate>
+<description>Bei der Lesung in Norderstedt erzählte die Autorin von ihrer Kindheit in Hamburg. Das Publikum stellte viele Fragen zu ihren Büchern. Anschließend signierte sie noch geduldig Bücher.</description>
+<author>Kulturredaktion (Demo)</author>
+<category>Norderstedt</category><category>Kultur</category>
+<enclosure url="https://placehold.co/640x400/2b6cb0/ffffff/png?text=Norderstedt" type="image/png" length="0"/>
+</item>
+<item>
+<title>Offene Bühne in Harburg sucht neue Talente</title>
+<link>https://www.hamburger-kunsthalle.de/news/b6-hamburger_kunsthalle-5</link>
+<guid>hamburger_kunsthalle-b6-5</guid>
+<pubDate>Sun, 25 Oct 2026 12:00:00 GMT</pubDate>
+<description>Die offene Bühne in Harburg sucht neue Talente für den Januar. Musikerinnen, Comedians und Lyrikerinnen können sich anmelden. Auftrittszeit sind zehn Minuten pro Act.</description>
+<author>Sportredaktion (Demo)</author>
+<category>Harburg</category><category>Kultur</category>
+<enclosure url="https://placehold.co/640x400/9b2c2c/ffffff/png?text=Harburg" type="image/png" length="0"/>
 </item>
 </channel></rss>

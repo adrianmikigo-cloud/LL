@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel>
 <title>Lübecker Nachrichten – Bergedorf</title><link>https://www.ln-online.de/</link><description>LN-Lokales für Bergedorf (Kandidat – RSS in Phase 0 verifizieren)</description>
-<item><title>Bauprojekt: Neue Wohnungen in Bergedorf geplant</title><link>https://www.ln-online.de/lokales/bergedorf/wohnungen-bergedorf</link><guid>ln_bergedorf-b3-1</guid><pubDate>21 Dec 2026 10:00:00 GMT</pubDate><description>Ein Bauprojekt für neue Wohnungen ist in Bergedorf geplant.</description></item>
-<item><title>Stau auf der A1 bei Bergedorf nach Unfall</title><link>https://www.ln-online.de/lokales/bergedorf/a1-bergedorf-stau</link><guid>ln_bergedorf-b3-2</guid><pubDate>20 Dec 2026 08:00:00 GMT</pubDate><description>Stau auf der A1 bei Bergedorf nach einem Unfall.</description></item>
-<item><title>Weihnachtsmarkt in Bergedorf eröffnet</title><link>https://www.ln-online.de/lokales/bergedorf/weihnachtsmarkt-bergedorf-ln</link><guid>ln_bergedorf-b3-3</guid><pubDate>19 Dec 2026 13:00:00 GMT</pubDate><description>Der Weihnachtsmarkt in Bergedorf hat eröffnet.</description></item>
-<item><title>Fußballvereine aus Bergedorf in der Winterpause</title><link>https://www.ln-online.de/lokales/bergedorf/fussball-bergedorf-winter</link><guid>ln_bergedorf-b3-4</guid><pubDate>18 Dec 2026 17:00:00 GMT</pubDate><description>Fußballvereine aus Bergedorf gehen in die Winterpause.</description></item>
-<item><title>Ehrenamt: Tafel in Bergedorf sucht Helfer</title><link>https://www.ln-online.de/lokales/bergedorf/tafel-bergedorf</link><guid>ln_bergedorf-b3-5</guid><pubDate>17 Dec 2026 11:00:00 GMT</pubDate><description>Die Tafel in Bergedorf sucht ehrenamtliche Helfer.</description></item>
+<item><title>Bauprojekt: Neue Wohnungen in Bergedorf geplant</title><link>https://www.ln-online.de/lokales/bergedorf/wohnungen-bergedorf</link><guid>ln_bergedorf-b3-1</guid><pubDate>21 Dec 2026 10:00:00 GMT</pubDate><description>Ein Bauprojekt für neue Wohnungen ist in Bergedorf geplant.</description><enclosure url="https://placehold.co/640x400/2b6cb0/ffffff/png?text=Bauprojekt%3A%20Neue%20Wohnungen%20i" type="image/png" length="0"/></item>
+<item><title>Stau auf der A1 bei Bergedorf nach Unfall</title><link>https://www.ln-online.de/lokales/bergedorf/a1-bergedorf-stau</link><guid>ln_bergedorf-b3-2</guid><pubDate>20 Dec 2026 08:00:00 GMT</pubDate><description>Stau auf der A1 bei Bergedorf nach einem Unfall.</description><enclosure url="https://placehold.co/640x400/b7791f/ffffff/png?text=Stau%20auf%20der%20A1" type="image/png" length="0"/></item>
+<item><title>Weihnachtsmarkt in Bergedorf eröffnet</title><link>https://www.ln-online.de/lokales/bergedorf/weihnachtsmarkt-bergedorf-ln</link><guid>ln_bergedorf-b3-3</guid><pubDate>19 Dec 2026 13:00:00 GMT</pubDate><description>Der Weihnachtsmarkt in Bergedorf hat eröffnet.</description><enclosure url="https://placehold.co/640x400/276749/ffffff/png?text=Weihnachtsmarkt%20in%20Bergedorf" type="image/png" length="0"/></item>
+<item><title>Fußballvereine aus Bergedorf in der Winterpause</title><link>https://www.ln-online.de/lokales/bergedorf/fussball-bergedorf-winter</link><guid>ln_bergedorf-b3-4</guid><pubDate>18 Dec 2026 17:00:00 GMT</pubDate><description>Fußballvereine aus Bergedorf gehen in die Winterpause.</description><enclosure url="https://placehold.co/640x400/9b2c2c/ffffff/png?text=Fu%C3%9Fballvereine%20aus%20Bergedorf" type="image/png" length="0"/></item>
+<item><title>Ehrenamt: Tafel in Bergedorf sucht Helfer</title><link>https://www.ln-online.de/lokales/bergedorf/tafel-bergedorf</link><guid>ln_bergedorf-b3-5</guid><pubDate>17 Dec 2026 11:00:00 GMT</pubDate><description>Die Tafel in Bergedorf sucht ehrenamtliche Helfer.</description><enclosure url="https://placehold.co/640x400/553c9a/ffffff/png?text=Ehrenamt%3A%20Tafel%20in%20Bergedorf" type="image/png" length="0"/></item>
 <item>
 <title>Neue Initiative für Niendorf: Bürgerbeteiligung startet</title>
 <link>https://www.ln-online.de/news/b4-ln_bergedorf-1</link>
@@ -23,7 +23,7 @@
 <pubDate>Tue, 16 Dec 2026 11:40:00 GMT</pubDate>
 <description>Das Stadtteilfest in Schnelsen lockt mit Musik, Essen und Mitmach-Aktionen für Familien.</description>
 <category>Schnelsen</category><category>Batch4</category>
-</item>
+<enclosure url="https://placehold.co/640x400/2c5282/ffffff/png?text=Stadtteilfest%20in%20Schnelsen%20m" type="image/png" length="0"/></item>
 <item>
 <title>Ahrensburg: Neue Bücherzelle und Nachbarschaftsprojekt</title>
 <link>https://www.ln-online.de/news/b4-ln_bergedorf-3</link>
@@ -32,7 +32,7 @@
 <description>In Ahrensburg gibt es ab sofort eine neue Bücherzelle – ein Projekt von Anwohnerinnen und Anwohnern.</description>
 <author>Redaktion (Demo)</author>
 <category>Ahrensburg</category><category>Batch4</category>
-</item>
+<enclosure url="https://placehold.co/640x400/975a16/ffffff/png?text=Ahrensburg%3A%20Neue%20B%C3%BCcherzelle" type="image/png" length="0"/></item>
 <item>
 <title>Wetter in Barmbek: Frischer Wind und Schmuddelwetter</title>
 <link>https://www.ln-online.de/news/b4-ln_bergedorf-4</link>
@@ -40,7 +40,7 @@
 <pubDate>Thu, 18 Dec 2026 16:20:00 GMT</pubDate>
 <description>In Barmbek bleibt es wechselhaft. Der Wetterdienst meldet Schauer und später klarere Abschnitte.</description>
 <category>Barmbek</category><category>Batch4</category>
-</item>
+<enclosure url="https://placehold.co/640x400/285e61/ffffff/png?text=Wetter%20in%20Barmbek%3A%20Frischer" type="image/png" length="0"/></item>
 <item>
 <title>Kleine Meldung aus Hamm: Baumschnitt und Winterdienst</title>
 <link>https://www.ln-online.de/news/b4-ln_bergedorf-5</link>
@@ -49,7 +49,7 @@
 <description>In Hamm wurden letzte Baumschnitte abgeschlossen, der Winterdienst ist für die kommenden Nächte bereit.</description>
 <author>Redaktion (Demo)</author>
 <category>Hamm</category><category>Batch4</category>
-</item>
+<enclosure url="https://placehold.co/640x400/2b6cb0/ffffff/png?text=Kleine%20Meldung%20aus%20Hamm%3A" type="image/png" length="0"/></item>
 <item>
 <title>Eimsbüttel im Winterlicht: Fotospaziergang und Stadtgeschichte</title>
 <link>https://www.ln-online.de/news/b5-ln_bergedorf-1</link>
@@ -99,5 +99,55 @@
 <author>Sportredaktion (Demo)</author>
 <category>Veddel</category><category>Nachrichten</category>
 <enclosure url="https://placehold.co/640x400/2c5282/ffffff/png?text=Veddel" type="image/png" length="0"/>
+</item>
+<item>
+<title>Harburg stimmt sich auf die Feiertage ein</title>
+<link>https://www.ln-online.de/news/b6-ln_bergedorf-1</link>
+<guid>ln_bergedorf-b6-1</guid>
+<pubDate>Fri, 18 Dec 2026 10:15:00 GMT</pubDate>
+<description>In Harburg sind die Weihnachtsmärkte gut besucht, die Stände melden lange Schlangen am Punschstand. Die Stadt bittet darum, mit dem Rad oder zu Fuß zu kommen. Ordnungskräfte sind am Wochenende verstärkt im Einsatz.</description>
+<author>Redaktion (Demo)</author>
+<category>Harburg</category><category>Nachrichten</category>
+<enclosure url="https://placehold.co/640x400/b7791f/ffffff/png?text=Harburg" type="image/png" length="0"/>
+</item>
+<item>
+<title>Neues Gemeinschaftsprojekt in St. Pauli gestartet</title>
+<link>https://www.ln-online.de/news/b6-ln_bergedorf-2</link>
+<guid>ln_bergedorf-b6-2</guid>
+<pubDate>Sat, 19 Dec 2026 14:40:00 GMT</pubDate>
+<description>In St. Pauli ist ein neues Gemeinschaftsprojekt gestartet: Anwohnerinnen und Anwohner pflegen gemeinsam einen kleinen Platz. Zum Auftakt gab es Suppe aus der Nachbarschaftsküche. Weitere Helferinnen und Helfer sind willkommen.</description>
+<author>Lokalredaktion (Demo)</author>
+<category>St. Pauli</category><category>Nachrichten</category>
+<enclosure url="https://placehold.co/640x400/553c9a/ffffff/png?text=St.%20Pauli" type="image/png" length="0"/>
+</item>
+<item>
+<title>Lokstedt: Weihnachtsbaum vor dem Bürgerhaus aufgestellt</title>
+<link>https://www.ln-online.de/news/b6-ln_bergedorf-3</link>
+<guid>ln_bergedorf-b6-3</guid>
+<pubDate>Sun, 20 Dec 2026 09:05:00 GMT</pubDate>
+<description>Vor dem Bürgerhaus in Lokstedt steht jetzt der Weihnachtsbaum. Kinder aus zwei Kitas haben ihn am Morgen geschmückt. Am Freitag wird er feierlich mit einem kleinen Konzert beleuchtet.</description>
+<author>Nachrichtenredaktion (Demo)</author>
+<category>Lokstedt</category><category>Nachrichten</category>
+<enclosure url="https://placehold.co/640x400/285e61/ffffff/png?text=Lokstedt" type="image/png" length="0"/>
+</item>
+<item>
+<title>Stadtführung durch Rahlstedt zeigt versteckte Innenhöfe</title>
+<link>https://www.ln-online.de/news/b6-ln_bergedorf-4</link>
+<guid>ln_bergedorf-b6-4</guid>
+<pubDate>Mon, 21 Dec 2026 17:30:00 GMT</pubDate>
+<description>Eine Stadtführung durch Rahlstedt zeigt sonst verborgene Hinterhöfe und Werkstätten. Die Tour dauert rund zwei Stunden und endet am Marktplatz. Termine gibt es auch zwischen den Jahren.</description>
+<author>Kulturredaktion (Demo)</author>
+<category>Rahlstedt</category><category>Nachrichten</category>
+<enclosure url="https://placehold.co/640x400/276749/ffffff/png?text=Rahlstedt" type="image/png" length="0"/>
+</item>
+<item>
+<title>Eppendorf feierte Laternenfest mit neuem Rekord</title>
+<link>https://www.ln-online.de/news/b6-ln_bergedorf-5</link>
+<guid>ln_bergedorf-b6-5</guid>
+<pubDate>Sun, 25 Oct 2026 12:00:00 GMT</pubDate>
+<description>Das Laternenfest in Eppendorf meldet einen neuen Besucherrekord. Über tausend Laternen zogen durch die Straßen. Das Organisationsteam plant die Route für das nächste Jahr bereits jetzt.</description>
+<author>Sportredaktion (Demo)</author>
+<category>Eppendorf</category><category>Nachrichten</category>
+<enclosure url="https://placehold.co/640x400/2c5282/ffffff/png?text=Eppendorf" type="image/png" length="0"/>
 </item>
 </channel></rss>

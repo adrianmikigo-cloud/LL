@@ -7,33 +7,33 @@
 <guid>polizei-fixture-1</guid>
 <pubDate>21 Dec 2026 07:45:00 GMT</pubDate>
 <description>Am Morgen kam es in Harburg zu einem Verkehrsunfall. Eine Person wurde leicht verletzt, die Straße war zeitweise gesperrt.</description>
-</item>
+<enclosure url="https://placehold.co/640x400/2b6cb0/ffffff/png?text=Polizei%20Hamburg%3A%20Verkehrsunf" type="image/png" length="0"/></item>
 <item>
 <title>Einbruch in Pinneberg: Polizei bittet Zeugen um Hinweise</title>
 <link>https://www.presseportal.de/blaulicht/pressemeldung-pinneberg-fixture/</link>
 <guid>polizei-fixture-2</guid>
 <pubDate>20 Dec 2026 20:15:00 GMT</pubDate>
 <description>In Pinneberg kam es zu einem Einbruch. Die Polizei bittet Zeuginnen und Zeugen, sich beim Kommissariat zu melden.</description>
-</item>
-<item><title>Polizei Hamburg: Einbruchdiebstahl in Eimsbüttel</title><link>https://www.presseportal.de/blaulicht/pressemeldung-eimsbuettel-fixture</link><guid>presseportal_polizei_hamburg-ext-1</guid><pubDate>21 Dec 2026 08:00:00 GMT</pubDate><description>Die Polizei Hamburg ermittelt wegen eines Einbruchdiebstahls in Hamburg-Eimsbüttel.</description></item>
-<item><title>Verkehrsunfall mit Radfahrer in Winterhude</title><link>https://www.presseportal.de/blaulicht/pressemeldung-winterhude-fixture</link><guid>presseportal_polizei_hamburg-ext-2</guid><pubDate>21 Dec 2026 06:30:00 GMT</pubDate><description>In Winterhude kam es zu einem Verkehrsunfall zwischen Auto und Fahrrad.</description></item>
-<item><title>Demonstration in Hamburg-Mitte: Verkehrshinweise der Polizei</title><link>https://www.presseportal.de/blaulicht/pressemeldung-demo-mitte-fixture</link><guid>presseportal_polizei_hamburg-ext-3</guid><pubDate>20 Dec 2026 16:00:00 GMT</pubDate><description>Die Polizei gibt Verkehrshinweise zu einer Demonstration in Hamburg-Mitte.</description></item>
-<item><title>Diebstahl aus Fahrzeug in Barmbek</title><link>https://www.presseportal.de/blaulicht/pressemeldung-barmbek-fixture</link><guid>presseportal_polizei_hamburg-ext-4</guid><pubDate>20 Dec 2026 10:00:00 GMT</pubDate><description>Aus einem Fahrzeug in Barmbek wurden Gegenstände gestohlen. Zeugenhinweise erbeten.</description></item>
-<item><title>Brand in Mehrfamilienhaus in Billstedt</title><link>https://www.presseportal.de/blaulicht/pressemeldung-billstedt-fixture</link><guid>presseportal_polizei_hamburg-ext-5</guid><pubDate>19 Dec 2026 22:00:00 GMT</pubDate><description>In Billstedt in Hamburg-Mitte brannte es in einem Mehrfamilienhaus. Verletzt wurde niemand.</description></item>
-<item><title>Polizei sucht Zeugen nach Vorfall in Bergedorf</title><link>https://www.presseportal.de/blaulicht/pressemeldung-bergedorf-fixture</link><guid>presseportal_polizei_hamburg-ext-6</guid><pubDate>19 Dec 2026 09:00:00 GMT</pubDate><description>Die Polizei Bergedorf bittet nach einem Vorfall in Bergedorf um Zeugenhhinweise.</description></item>
-<item><title>Unfallflucht in Pinneberg: Zeugen gesucht</title><link>https://www.presseportal.de/blaulicht/pressemeldung-pinneberg-flucht-fixture</link><guid>presseportal_polizei_hamburg-ext-7</guid><pubDate>18 Dec 2026 20:00:00 GMT</pubDate><description>Nach einer Unfallflucht in Pinneberg sucht die Polizei Zeuginnen und Zeugen.</description></item>
-<item><title>Polizei Hamburg: Taschendiebstahl in der Innenstadt</title><link>https://www.presseportal.de/blaulicht/pressemeldung-taschendiebstahl-fixture</link><guid>presseportal_polizei_hamburg-b2-1</guid><pubDate>21 Dec 2026 09:00:00 GMT</pubDate><description>Die Polizei Hamburg warnt vor Taschendieben in der Innenstadt in Hamburg-Mitte.</description></item>
-<item><title>Verkehrsunfall auf der A7 bei Schnelsen</title><link>https://www.presseportal.de/blaulicht/pressemeldung-a7-schnelsen-fixture</link><guid>presseportal_polizei_hamburg-b2-2</guid><pubDate>21 Dec 2026 06:00:00 GMT</pubDate><description>Verkehrsunfall auf der A7 bei Schnelsen in Eimsbüttel.</description></item>
-<item><title>Einbruch in Einfamilienhaus in Reinbek</title><link>https://www.presseportal.de/blaulicht/pressemeldung-einbruch-reinbek-fixture</link><guid>presseportal_polizei_hamburg-b2-3</guid><pubDate>20 Dec 2026 15:00:00 GMT</pubDate><description>Einbruch in ein Einfamilienhaus in Reinbek – Polizei sucht Zeugen.</description></item>
-<item><title>Einsatz nach Fußballspiel auf St. Pauli</title><link>https://www.presseportal.de/blaulicht/pressemeldung-einsatz-stpauli-fixture</link><guid>presseportal_polizei_hamburg-b2-4</guid><pubDate>20 Dec 2026 09:00:00 GMT</pubDate><description>Polizeieinsatz nach einem Fußballspiel rund um das Millerntor in St. Pauli in Hamburg-Mitte.</description></item>
-<item><title>Fahrraddiebstahl in Winterhude</title><link>https://www.presseportal.de/blaulicht/pressemeldung-fahrraddiebstahl-fixture</link><guid>presseportal_polizei_hamburg-b2-5</guid><pubDate>19 Dec 2026 20:00:00 GMT</pubDate><description>Fahrraddiebstahl in Winterhude in Hamburg-Nord.</description></item>
-<item><title>Archiv: Zeugenaufruf nach Vorfall in Altona</title><link>https://www.presseportal.de/blaulicht/pressemeldung-archiv-altona-fixture</link><guid>presseportal_polizei_hamburg-b2-6</guid><pubDate>25 Nov 2026 12:00:00 GMT</pubDate><description>Archivmeldung: Zeugenaufruf nach einem Vorfall in Altona.</description></item>
-<item><title>Polizei Hamburg: Taschendieb am Hauptbahnhof gefasst</title><link>https://www.presseportal.de/blaulicht/pressemeldung-hauptbahnhof-fixture</link><guid>presseportal_polizei_hamburg-b3-1</guid><pubDate>21 Dec 2026 07:00:00 GMT</pubDate><description>Ein Taschendieb wurde am Hauptbahnhof in Hamburg-Mitte gefasst.</description></item>
-<item><title>Verkehrsunfall auf der A1 bei Barsbüttel</title><link>https://www.presseportal.de/blaulicht/pressemeldung-a1-barsbuettel-fixture</link><guid>presseportal_polizei_hamburg-b3-2</guid><pubDate>21 Dec 2026 06:00:00 GMT</pubDate><description>Verkehrsunfall auf der A1 bei Barsbüttel am frühen Morgen.</description></item>
-<item><title>Einbruch in Schule in Reinbek</title><link>https://www.presseportal.de/blaulicht/pressemeldung-schule-reinbek-fixture</link><guid>presseportal_polizei_hamburg-b3-3</guid><pubDate>20 Dec 2026 16:00:00 GMT</pubDate><description>Einbruch in eine Schule in Reinbek – Polizei ermittelt.</description></item>
-<item><title>Polizei sucht vermisste Frau in Bergedorf</title><link>https://www.presseportal.de/blaulicht/pressemeldung-vermisst-bergedorf-fixture</link><guid>presseportal_polizei_hamburg-b3-4</guid><pubDate>20 Dec 2026 10:00:00 GMT</pubDate><description>Die Polizei sucht eine vermisste Frau in Bergedorf.</description></item>
-<item><title>Fahrraddieb in Ottensen gefasst</title><link>https://www.presseportal.de/blaulicht/pressemeldung-fahrraddieb-ottensen-fixture</link><guid>presseportal_polizei_hamburg-b3-5</guid><pubDate>19 Dec 2026 21:00:00 GMT</pubDate><description>Ein Fahrraddieb wurde in Ottensen in Altona gefasst.</description></item>
-<item><title>Archiv: Zeugenaufruf nach Raub in Wandsbek</title><link>https://www.presseportal.de/blaulicht/pressemeldung-archiv-raub-wandsbek-fixture</link><guid>presseportal_polizei_hamburg-b3-6</guid><pubDate>28 Nov 2026 12:00:00 GMT</pubDate><description>Archivmeldung: Zeugenaufruf nach einem Raub in Wandsbek.</description></item>
+<enclosure url="https://placehold.co/640x400/b7791f/ffffff/png?text=Einbruch%20in%20Pinneberg%3A%20Poliz" type="image/png" length="0"/></item>
+<item><title>Polizei Hamburg: Einbruchdiebstahl in Eimsbüttel</title><link>https://www.presseportal.de/blaulicht/pressemeldung-eimsbuettel-fixture</link><guid>presseportal_polizei_hamburg-ext-1</guid><pubDate>21 Dec 2026 08:00:00 GMT</pubDate><description>Die Polizei Hamburg ermittelt wegen eines Einbruchdiebstahls in Hamburg-Eimsbüttel.</description><enclosure url="https://placehold.co/640x400/276749/ffffff/png?text=Polizei%20Hamburg%3A%20Einbruchdie" type="image/png" length="0"/></item>
+<item><title>Verkehrsunfall mit Radfahrer in Winterhude</title><link>https://www.presseportal.de/blaulicht/pressemeldung-winterhude-fixture</link><guid>presseportal_polizei_hamburg-ext-2</guid><pubDate>21 Dec 2026 06:30:00 GMT</pubDate><description>In Winterhude kam es zu einem Verkehrsunfall zwischen Auto und Fahrrad.</description><enclosure url="https://placehold.co/640x400/9b2c2c/ffffff/png?text=Verkehrsunfall%20mit%20Radfahrer" type="image/png" length="0"/></item>
+<item><title>Demonstration in Hamburg-Mitte: Verkehrshinweise der Polizei</title><link>https://www.presseportal.de/blaulicht/pressemeldung-demo-mitte-fixture</link><guid>presseportal_polizei_hamburg-ext-3</guid><pubDate>20 Dec 2026 16:00:00 GMT</pubDate><description>Die Polizei gibt Verkehrshinweise zu einer Demonstration in Hamburg-Mitte.</description><enclosure url="https://placehold.co/640x400/553c9a/ffffff/png?text=Demonstration%20in%20Hamburg-Mit" type="image/png" length="0"/></item>
+<item><title>Diebstahl aus Fahrzeug in Barmbek</title><link>https://www.presseportal.de/blaulicht/pressemeldung-barmbek-fixture</link><guid>presseportal_polizei_hamburg-ext-4</guid><pubDate>20 Dec 2026 10:00:00 GMT</pubDate><description>Aus einem Fahrzeug in Barmbek wurden Gegenstände gestohlen. Zeugenhinweise erbeten.</description><enclosure url="https://placehold.co/640x400/2c5282/ffffff/png?text=Diebstahl%20aus%20Fahrzeug%20in" type="image/png" length="0"/></item>
+<item><title>Brand in Mehrfamilienhaus in Billstedt</title><link>https://www.presseportal.de/blaulicht/pressemeldung-billstedt-fixture</link><guid>presseportal_polizei_hamburg-ext-5</guid><pubDate>19 Dec 2026 22:00:00 GMT</pubDate><description>In Billstedt in Hamburg-Mitte brannte es in einem Mehrfamilienhaus. Verletzt wurde niemand.</description><enclosure url="https://placehold.co/640x400/975a16/ffffff/png?text=Brand%20in%20Mehrfamilienhaus%20in" type="image/png" length="0"/></item>
+<item><title>Polizei sucht Zeugen nach Vorfall in Bergedorf</title><link>https://www.presseportal.de/blaulicht/pressemeldung-bergedorf-fixture</link><guid>presseportal_polizei_hamburg-ext-6</guid><pubDate>19 Dec 2026 09:00:00 GMT</pubDate><description>Die Polizei Bergedorf bittet nach einem Vorfall in Bergedorf um Zeugenhhinweise.</description><enclosure url="https://placehold.co/640x400/285e61/ffffff/png?text=Polizei%20sucht%20Zeugen%20nach" type="image/png" length="0"/></item>
+<item><title>Unfallflucht in Pinneberg: Zeugen gesucht</title><link>https://www.presseportal.de/blaulicht/pressemeldung-pinneberg-flucht-fixture</link><guid>presseportal_polizei_hamburg-ext-7</guid><pubDate>18 Dec 2026 20:00:00 GMT</pubDate><description>Nach einer Unfallflucht in Pinneberg sucht die Polizei Zeuginnen und Zeugen.</description><enclosure url="https://placehold.co/640x400/2b6cb0/ffffff/png?text=Unfallflucht%20in%20Pinneberg%3A%20Z" type="image/png" length="0"/></item>
+<item><title>Polizei Hamburg: Taschendiebstahl in der Innenstadt</title><link>https://www.presseportal.de/blaulicht/pressemeldung-taschendiebstahl-fixture</link><guid>presseportal_polizei_hamburg-b2-1</guid><pubDate>21 Dec 2026 09:00:00 GMT</pubDate><description>Die Polizei Hamburg warnt vor Taschendieben in der Innenstadt in Hamburg-Mitte.</description><enclosure url="https://placehold.co/640x400/b7791f/ffffff/png?text=Polizei%20Hamburg%3A%20Taschendieb" type="image/png" length="0"/></item>
+<item><title>Verkehrsunfall auf der A7 bei Schnelsen</title><link>https://www.presseportal.de/blaulicht/pressemeldung-a7-schnelsen-fixture</link><guid>presseportal_polizei_hamburg-b2-2</guid><pubDate>21 Dec 2026 06:00:00 GMT</pubDate><description>Verkehrsunfall auf der A7 bei Schnelsen in Eimsbüttel.</description><enclosure url="https://placehold.co/640x400/276749/ffffff/png?text=Verkehrsunfall%20auf%20der%20A7" type="image/png" length="0"/></item>
+<item><title>Einbruch in Einfamilienhaus in Reinbek</title><link>https://www.presseportal.de/blaulicht/pressemeldung-einbruch-reinbek-fixture</link><guid>presseportal_polizei_hamburg-b2-3</guid><pubDate>20 Dec 2026 15:00:00 GMT</pubDate><description>Einbruch in ein Einfamilienhaus in Reinbek – Polizei sucht Zeugen.</description><enclosure url="https://placehold.co/640x400/9b2c2c/ffffff/png?text=Einbruch%20in%20Einfamilienhaus%20" type="image/png" length="0"/></item>
+<item><title>Einsatz nach Fußballspiel auf St. Pauli</title><link>https://www.presseportal.de/blaulicht/pressemeldung-einsatz-stpauli-fixture</link><guid>presseportal_polizei_hamburg-b2-4</guid><pubDate>20 Dec 2026 09:00:00 GMT</pubDate><description>Polizeieinsatz nach einem Fußballspiel rund um das Millerntor in St. Pauli in Hamburg-Mitte.</description><enclosure url="https://placehold.co/640x400/553c9a/ffffff/png?text=Einsatz%20nach%20Fu%C3%9Fballspiel%20au" type="image/png" length="0"/></item>
+<item><title>Fahrraddiebstahl in Winterhude</title><link>https://www.presseportal.de/blaulicht/pressemeldung-fahrraddiebstahl-fixture</link><guid>presseportal_polizei_hamburg-b2-5</guid><pubDate>19 Dec 2026 20:00:00 GMT</pubDate><description>Fahrraddiebstahl in Winterhude in Hamburg-Nord.</description><enclosure url="https://placehold.co/640x400/2c5282/ffffff/png?text=Fahrraddiebstahl%20in%20Winterhu" type="image/png" length="0"/></item>
+<item><title>Archiv: Zeugenaufruf nach Vorfall in Altona</title><link>https://www.presseportal.de/blaulicht/pressemeldung-archiv-altona-fixture</link><guid>presseportal_polizei_hamburg-b2-6</guid><pubDate>25 Nov 2026 12:00:00 GMT</pubDate><description>Archivmeldung: Zeugenaufruf nach einem Vorfall in Altona.</description><enclosure url="https://placehold.co/640x400/975a16/ffffff/png?text=Archiv%3A%20Zeugenaufruf%20nach%20Vo" type="image/png" length="0"/></item>
+<item><title>Polizei Hamburg: Taschendieb am Hauptbahnhof gefasst</title><link>https://www.presseportal.de/blaulicht/pressemeldung-hauptbahnhof-fixture</link><guid>presseportal_polizei_hamburg-b3-1</guid><pubDate>21 Dec 2026 07:00:00 GMT</pubDate><description>Ein Taschendieb wurde am Hauptbahnhof in Hamburg-Mitte gefasst.</description><enclosure url="https://placehold.co/640x400/285e61/ffffff/png?text=Polizei%20Hamburg%3A%20Taschendieb" type="image/png" length="0"/></item>
+<item><title>Verkehrsunfall auf der A1 bei Barsbüttel</title><link>https://www.presseportal.de/blaulicht/pressemeldung-a1-barsbuettel-fixture</link><guid>presseportal_polizei_hamburg-b3-2</guid><pubDate>21 Dec 2026 06:00:00 GMT</pubDate><description>Verkehrsunfall auf der A1 bei Barsbüttel am frühen Morgen.</description><enclosure url="https://placehold.co/640x400/2b6cb0/ffffff/png?text=Verkehrsunfall%20auf%20der%20A1" type="image/png" length="0"/></item>
+<item><title>Einbruch in Schule in Reinbek</title><link>https://www.presseportal.de/blaulicht/pressemeldung-schule-reinbek-fixture</link><guid>presseportal_polizei_hamburg-b3-3</guid><pubDate>20 Dec 2026 16:00:00 GMT</pubDate><description>Einbruch in eine Schule in Reinbek – Polizei ermittelt.</description><enclosure url="https://placehold.co/640x400/b7791f/ffffff/png?text=Einbruch%20in%20Schule%20in" type="image/png" length="0"/></item>
+<item><title>Polizei sucht vermisste Frau in Bergedorf</title><link>https://www.presseportal.de/blaulicht/pressemeldung-vermisst-bergedorf-fixture</link><guid>presseportal_polizei_hamburg-b3-4</guid><pubDate>20 Dec 2026 10:00:00 GMT</pubDate><description>Die Polizei sucht eine vermisste Frau in Bergedorf.</description><enclosure url="https://placehold.co/640x400/276749/ffffff/png?text=Polizei%20sucht%20vermisste%20Frau" type="image/png" length="0"/></item>
+<item><title>Fahrraddieb in Ottensen gefasst</title><link>https://www.presseportal.de/blaulicht/pressemeldung-fahrraddieb-ottensen-fixture</link><guid>presseportal_polizei_hamburg-b3-5</guid><pubDate>19 Dec 2026 21:00:00 GMT</pubDate><description>Ein Fahrraddieb wurde in Ottensen in Altona gefasst.</description><enclosure url="https://placehold.co/640x400/9b2c2c/ffffff/png?text=Fahrraddieb%20in%20Ottensen%20gefa" type="image/png" length="0"/></item>
+<item><title>Archiv: Zeugenaufruf nach Raub in Wandsbek</title><link>https://www.presseportal.de/blaulicht/pressemeldung-archiv-raub-wandsbek-fixture</link><guid>presseportal_polizei_hamburg-b3-6</guid><pubDate>28 Nov 2026 12:00:00 GMT</pubDate><description>Archivmeldung: Zeugenaufruf nach einem Raub in Wandsbek.</description><enclosure url="https://placehold.co/640x400/553c9a/ffffff/png?text=Archiv%3A%20Zeugenaufruf%20nach%20Ra" type="image/png" length="0"/></item>
 <item>
 <title>Polizei Hamburg: Einbruch in Billstedt</title>
 <link>https://www.presseportal.de/news/b4-presseportal_polizei_hamburg-1</link>
@@ -51,7 +51,7 @@
 <pubDate>Tue, 16 Dec 2026 11:40:00 GMT</pubDate>
 <description>Am Morgen kam es in Norderstedt zu einem Verkehrsunfall. Eine Person wurde leicht verletzt, die Straße war zeitweise gesperrt.</description>
 <category>Norderstedt</category><category>Batch4</category>
-</item>
+<enclosure url="https://placehold.co/640x400/2c5282/ffffff/png?text=Polizei%20Hamburg%3A%20Verkehrsunf" type="image/png" length="0"/></item>
 <item>
 <title>Polizei Hamburg: Warnung vor Betrug in Harburg</title>
 <link>https://www.presseportal.de/news/b4-presseportal_polizei_hamburg-3</link>
@@ -60,7 +60,7 @@
 <description>Die Polizei Hamburg warnt in Harburg vor Trickbetrügern an der Haustür. Halten Sie keine Fremden in der Wohnung.</description>
 <author>Redaktion (Demo)</author>
 <category>Harburg</category><category>Batch4</category>
-</item>
+<enclosure url="https://placehold.co/640x400/975a16/ffffff/png?text=Polizei%20Hamburg%3A%20Warnung%20vor" type="image/png" length="0"/></item>
 <item>
 <title>Polizei Hamburg: Fahrrad-Diebstahl in Niendorf</title>
 <link>https://www.presseportal.de/news/b4-presseportal_polizei_hamburg-4</link>
@@ -68,7 +68,7 @@
 <pubDate>Thu, 18 Dec 2026 16:20:00 GMT</pubDate>
 <description>In Niendorf wurden vermehrt Fahrräder gestohlen. Die Polizei rät zu stabilen Schlössern.</description>
 <category>Niendorf</category><category>Batch4</category>
-</item>
+<enclosure url="https://placehold.co/640x400/285e61/ffffff/png?text=Polizei%20Hamburg%3A%20Fahrrad-Die" type="image/png" length="0"/></item>
 <item>
 <title>Polizei Hamburg: Randalierer in Schnelsen gestellt</title>
 <link>https://www.presseportal.de/news/b4-presseportal_polizei_hamburg-5</link>
@@ -77,7 +77,7 @@
 <description>In Schnelsen hat die Polizei mehrere Randalierer gestellt. Ermittlungen laufen, ein Sprecher bittet um Hinweise.</description>
 <author>Redaktion (Demo)</author>
 <category>Schnelsen</category><category>Batch4</category>
-</item>
+<enclosure url="https://placehold.co/640x400/2b6cb0/ffffff/png?text=Polizei%20Hamburg%3A%20Randalierer" type="image/png" length="0"/></item>
 <item>
 <title>Polizei Hamburg: Trickdiebe in St. Pauli unterwegs</title>
 <link>https://www.presseportal.de/news/b5-presseportal_polizei_hamburg-1</link>
@@ -127,5 +127,55 @@
 <author>Sportredaktion (Demo)</author>
 <category>Dulsberg</category><category>Polizei &amp; Warnungen</category>
 <enclosure url="https://placehold.co/640x400/2b6cb0/ffffff/png?text=Dulsberg" type="image/png" length="0"/>
+</item>
+<item>
+<title>Polizei Hamburg: Diebe in Fuhlsbüttel machen Beute</title>
+<link>https://www.presseportal.de/news/b6-presseportal_polizei_hamburg-1</link>
+<guid>presseportal_polizei_hamburg-b6-1</guid>
+<pubDate>Fri, 18 Dec 2026 10:15:00 GMT</pubDate>
+<description>Die Polizei Hamburg ermittelt in Fuhlsbüttel nach einem Einbruch in ein Geschäft. Die Täter flüchteten mit Bargeld und Elektronik. Zeugen werden gebeten, sich beim Polizeikommissariat zu melden.</description>
+<author>Redaktion (Demo)</author>
+<category>Fuhlsbüttel</category><category>Polizei &amp; Warnungen</category>
+<enclosure url="https://placehold.co/640x400/553c9a/ffffff/png?text=Fuhlsb%C3%BCttel" type="image/png" length="0"/>
+</item>
+<item>
+<title>Polizei Hamburg: Schwerer Unfall in Eimsbüttel</title>
+<link>https://www.presseportal.de/news/b6-presseportal_polizei_hamburg-2</link>
+<guid>presseportal_polizei_hamburg-b6-2</guid>
+<pubDate>Sat, 19 Dec 2026 14:40:00 GMT</pubDate>
+<description>Bei einem Verkehrsunfall in Eimsbüttel wurde eine Person schwer verletzt. Die Straße war mehrere Stunden gesperrt. Die Polizei sucht eine Zeugin, die den Vorfall beobachtet hat.</description>
+<author>Lokalredaktion (Demo)</author>
+<category>Eimsbüttel</category><category>Polizei &amp; Warnungen</category>
+<enclosure url="https://placehold.co/640x400/285e61/ffffff/png?text=Eimsb%C3%BCttel" type="image/png" length="0"/>
+</item>
+<item>
+<title>Polizei Hamburg: Randalierer in Hamm vorläufig festgenommen</title>
+<link>https://www.presseportal.de/news/b6-presseportal_polizei_hamburg-3</link>
+<guid>presseportal_polizei_hamburg-b6-3</guid>
+<pubDate>Sun, 20 Dec 2026 09:05:00 GMT</pubDate>
+<description>In Hamm nahm die Polizei mehrere Randalierer vorläufig fest. Es entstand Sachschaden an zwei Fahrzeugen. Die Ermittlungen zu den Hintergründen laufen.</description>
+<author>Nachrichtenredaktion (Demo)</author>
+<category>Hamm</category><category>Polizei &amp; Warnungen</category>
+<enclosure url="https://placehold.co/640x400/276749/ffffff/png?text=Hamm" type="image/png" length="0"/>
+</item>
+<item>
+<title>Polizei Hamburg: Betrüger am Telefon in Ottensen aktiv</title>
+<link>https://www.presseportal.de/news/b6-presseportal_polizei_hamburg-4</link>
+<guid>presseportal_polizei_hamburg-b6-4</guid>
+<pubDate>Mon, 21 Dec 2026 17:30:00 GMT</pubDate>
+<description>In Ottensen meldeten mehrere Seniorinnen und Senioren betrügerische Anrufe. Die Anrufer gaben sich als Bankmitarbeiter aus. Die Polizei warnt: keine Daten am Telefon weitergeben.</description>
+<author>Kulturredaktion (Demo)</author>
+<category>Ottensen</category><category>Polizei &amp; Warnungen</category>
+<enclosure url="https://placehold.co/640x400/2c5282/ffffff/png?text=Ottensen" type="image/png" length="0"/>
+</item>
+<item>
+<title>Polizei Hamburg: Fahrraddiebstahl in Niendorf aufgeklärt</title>
+<link>https://www.presseportal.de/news/b6-presseportal_polizei_hamburg-5</link>
+<guid>presseportal_polizei_hamburg-b6-5</guid>
+<pubDate>Sun, 25 Oct 2026 12:00:00 GMT</pubDate>
+<description>Der Polizei gelang in Niendorf die Aufklärung einer Fahrraddiebstahl-Serie. Mehrere gestohlene Räder konnten den Eigentümern zurückgegeben werden. Die Ermittlungen gegen die Tatverdächtigen dauern an.</description>
+<author>Sportredaktion (Demo)</author>
+<category>Niendorf</category><category>Polizei &amp; Warnungen</category>
+<enclosure url="https://placehold.co/640x400/2b6cb0/ffffff/png?text=Niendorf" type="image/png" length="0"/>
 </item>
 </channel></rss>

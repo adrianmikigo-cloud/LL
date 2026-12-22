@@ -7,22 +7,22 @@
 <guid>hamburg1-fixture-1</guid>
 <pubDate>19 Dec 2026 19:00:00 GMT</pubDate>
 <description>Die Alster in Hamburg-Mitte zeigt sich dieser Tage besonders stimmungsvoll.</description>
-</item>
-<item><title>Lokalschau: Lichterfest in der HafenCity</title><link>https://www.hamburg1.de/lichterfest-hafencity</link><guid>hamburg1-ext-1</guid><pubDate>20 Dec 2026 17:00:00 GMT</pubDate><description>Lichterfest in der HafenCity in Hamburg-Mitte mit Musik und Lichtinstallationen.</description></item>
-<item><title>Reportage: Die letzten Fischer von Blankenese</title><link>https://www.hamburg1.de/blankenese-fischer</link><guid>hamburg1-ext-2</guid><pubDate>19 Dec 2026 18:00:00 GMT</pubDate><description>Zu Besuch bei den Fischern in Blankenese in Altona.</description></item>
-<item><title>Sportstudio: Handball aus Hamburg live</title><link>https://www.hamburg1.de/handball-studio</link><guid>hamburg1-ext-3</guid><pubDate>18 Dec 2026 20:00:00 GMT</pubDate><description>Handball aus Hamburg: Das Sportstudio berichtet vom Spieltag in Bahrenfeld in Altona.</description></item>
-<item><title>Zu Besuch auf dem Isemarkt in Hoheluft</title><link>https://www.hamburg1.de/isemarkt</link><guid>hamburg1-ext-4</guid><pubDate>18 Dec 2026 11:00:00 GMT</pubDate><description>Der Wochenmarkt in Hoheluft in Eimsbüttel mit Weihnachtsständen.</description></item>
-<item><title>Baustellen-Check: S-Bahn-Station in Wedel wird saniert</title><link>https://www.hamburg1.de/s-bahn-wedel</link><guid>hamburg1-ext-5</guid><pubDate>17 Dec 2026 09:00:00 GMT</pubDate><description>Die S-Bahn-Station in Wedel wird saniert – Fahrgäste müssen Ersatzverkehr einplanen.</description></item>
-<item><title>Lokalschau: Eislaufen an der Binnenalster</title><link>https://www.hamburg1.de/eislaufen-alster</link><guid>hamburg1-b2-1</guid><pubDate>21 Dec 2026 12:00:00 GMT</pubDate><description>Eislaufen auf der Binnenalster in Hamburg-Mitte.</description></item>
-<item><title>Baustellen-Reportage: Umleitung in Barsbüttel</title><link>https://www.hamburg1.de/umleitung-barsbuettel</link><guid>hamburg1-b2-2</guid><pubDate>20 Dec 2026 16:00:00 GMT</pubDate><description>Baustelle und Umleitung in Barsbüttel – Reportage vor Ort.</description></item>
-<item><title>Sportstudio: Handball-Derby aus Hamburg</title><link>https://www.hamburg1.de/handball-derby</link><guid>hamburg1-b2-3</guid><pubDate>20 Dec 2026 19:00:00 GMT</pubDate><description>Handball aus der Sporthalle in Altona – Derbyatmosphäre in Hamburg.</description></item>
-<item><title>Zu Besuch auf dem Fischmarkt in Altona</title><link>https://www.hamburg1.de/fischmarkt-altona</link><guid>hamburg1-b2-4</guid><pubDate>19 Dec 2026 11:00:00 GMT</pubDate><description>Der Fischmarkt in Altona am Sonntagmorgen.</description></item>
-<item><title>Weihnachtsbeleuchtung in der Mönckebergstraße</title><link>https://www.hamburg1.de/moenckeberg-licht</link><guid>hamburg1-b2-5</guid><pubDate>18 Dec 2026 17:00:00 GMT</pubDate><description>Weihnachtsbeleuchtung in der Mönckebergstraße in Hamburg-Mitte.</description></item>
-<item><title>Lokalschau: Eisstockschießen in Eimsbüttel</title><link>https://www.hamburg1.de/eisstock-eimsbuettel</link><guid>hamburg1-b3-1</guid><pubDate>21 Dec 2026 12:00:00 GMT</pubDate><description>Eisstockschießen in Eimsbüttel in der Vorweihnachtszeit.</description></item>
-<item><title>Baustellen-Check: Umleitung in Neu Wulmstorf</title><link>https://www.hamburg1.de/umleitung-neu-wulmstorf</link><guid>hamburg1-b3-2</guid><pubDate>20 Dec 2026 11:00:00 GMT</pubDate><description>Baustelle und Umleitung in Neu Wulmstorf.</description></item>
-<item><title>Sportstudio: Handball-Spitzenspiel aus Hamburg</title><link>https://www.hamburg1.de/handball-spitzenspiel</link><guid>hamburg1-b3-3</guid><pubDate>19 Dec 2026 20:00:00 GMT</pubDate><description>Handball-Spitzenspiel aus der Sporthalle in Altona.</description></item>
-<item><title>Weihnachtsmarkt in Bergedorf mit neuen Ständen</title><link>https://www.hamburg1.de/weihnachtsmarkt-bergedorf-b3</link><guid>hamburg1-b3-4</guid><pubDate>18 Dec 2026 15:00:00 GMT</pubDate><description>Der Weihnachtsmarkt in Bergedorf mit neuen Ständen.</description></item>
-<item><title>Winteredition des Fischmarkts in Altona</title><link>https://www.hamburg1.de/fischmarkt-winter</link><guid>hamburg1-b3-5</guid><pubDate>17 Dec 2026 10:00:00 GMT</pubDate><description>Winteredition des Fischmarkts in Altona.</description></item>
+<enclosure url="https://placehold.co/640x400/553c9a/ffffff/png?text=Lokalschau%3A%20Winterstimmung%20a" type="image/png" length="0"/></item>
+<item><title>Lokalschau: Lichterfest in der HafenCity</title><link>https://www.hamburg1.de/lichterfest-hafencity</link><guid>hamburg1-ext-1</guid><pubDate>20 Dec 2026 17:00:00 GMT</pubDate><description>Lichterfest in der HafenCity in Hamburg-Mitte mit Musik und Lichtinstallationen.</description><enclosure url="https://placehold.co/640x400/2c5282/ffffff/png?text=Lokalschau%3A%20Lichterfest%20in%20d" type="image/png" length="0"/></item>
+<item><title>Reportage: Die letzten Fischer von Blankenese</title><link>https://www.hamburg1.de/blankenese-fischer</link><guid>hamburg1-ext-2</guid><pubDate>19 Dec 2026 18:00:00 GMT</pubDate><description>Zu Besuch bei den Fischern in Blankenese in Altona.</description><enclosure url="https://placehold.co/640x400/975a16/ffffff/png?text=Reportage%3A%20Die%20letzten%20Fisch" type="image/png" length="0"/></item>
+<item><title>Sportstudio: Handball aus Hamburg live</title><link>https://www.hamburg1.de/handball-studio</link><guid>hamburg1-ext-3</guid><pubDate>18 Dec 2026 20:00:00 GMT</pubDate><description>Handball aus Hamburg: Das Sportstudio berichtet vom Spieltag in Bahrenfeld in Altona.</description><enclosure url="https://placehold.co/640x400/285e61/ffffff/png?text=Sportstudio%3A%20Handball%20aus%20Ha" type="image/png" length="0"/></item>
+<item><title>Zu Besuch auf dem Isemarkt in Hoheluft</title><link>https://www.hamburg1.de/isemarkt</link><guid>hamburg1-ext-4</guid><pubDate>18 Dec 2026 11:00:00 GMT</pubDate><description>Der Wochenmarkt in Hoheluft in Eimsbüttel mit Weihnachtsständen.</description><enclosure url="https://placehold.co/640x400/2b6cb0/ffffff/png?text=Zu%20Besuch%20auf%20dem" type="image/png" length="0"/></item>
+<item><title>Baustellen-Check: S-Bahn-Station in Wedel wird saniert</title><link>https://www.hamburg1.de/s-bahn-wedel</link><guid>hamburg1-ext-5</guid><pubDate>17 Dec 2026 09:00:00 GMT</pubDate><description>Die S-Bahn-Station in Wedel wird saniert – Fahrgäste müssen Ersatzverkehr einplanen.</description><enclosure url="https://placehold.co/640x400/b7791f/ffffff/png?text=Baustellen-Check%3A%20S-Bahn-Sta" type="image/png" length="0"/></item>
+<item><title>Lokalschau: Eislaufen an der Binnenalster</title><link>https://www.hamburg1.de/eislaufen-alster</link><guid>hamburg1-b2-1</guid><pubDate>21 Dec 2026 12:00:00 GMT</pubDate><description>Eislaufen auf der Binnenalster in Hamburg-Mitte.</description><enclosure url="https://placehold.co/640x400/276749/ffffff/png?text=Lokalschau%3A%20Eislaufen%20an%20der" type="image/png" length="0"/></item>
+<item><title>Baustellen-Reportage: Umleitung in Barsbüttel</title><link>https://www.hamburg1.de/umleitung-barsbuettel</link><guid>hamburg1-b2-2</guid><pubDate>20 Dec 2026 16:00:00 GMT</pubDate><description>Baustelle und Umleitung in Barsbüttel – Reportage vor Ort.</description><enclosure url="https://placehold.co/640x400/9b2c2c/ffffff/png?text=Baustellen-Reportage%3A%20Umleit" type="image/png" length="0"/></item>
+<item><title>Sportstudio: Handball-Derby aus Hamburg</title><link>https://www.hamburg1.de/handball-derby</link><guid>hamburg1-b2-3</guid><pubDate>20 Dec 2026 19:00:00 GMT</pubDate><description>Handball aus der Sporthalle in Altona – Derbyatmosphäre in Hamburg.</description><enclosure url="https://placehold.co/640x400/553c9a/ffffff/png?text=Sportstudio%3A%20Handball-Derby%20" type="image/png" length="0"/></item>
+<item><title>Zu Besuch auf dem Fischmarkt in Altona</title><link>https://www.hamburg1.de/fischmarkt-altona</link><guid>hamburg1-b2-4</guid><pubDate>19 Dec 2026 11:00:00 GMT</pubDate><description>Der Fischmarkt in Altona am Sonntagmorgen.</description><enclosure url="https://placehold.co/640x400/2c5282/ffffff/png?text=Zu%20Besuch%20auf%20dem" type="image/png" length="0"/></item>
+<item><title>Weihnachtsbeleuchtung in der Mönckebergstraße</title><link>https://www.hamburg1.de/moenckeberg-licht</link><guid>hamburg1-b2-5</guid><pubDate>18 Dec 2026 17:00:00 GMT</pubDate><description>Weihnachtsbeleuchtung in der Mönckebergstraße in Hamburg-Mitte.</description><enclosure url="https://placehold.co/640x400/975a16/ffffff/png?text=Weihnachtsbeleuchtung%20in%20der" type="image/png" length="0"/></item>
+<item><title>Lokalschau: Eisstockschießen in Eimsbüttel</title><link>https://www.hamburg1.de/eisstock-eimsbuettel</link><guid>hamburg1-b3-1</guid><pubDate>21 Dec 2026 12:00:00 GMT</pubDate><description>Eisstockschießen in Eimsbüttel in der Vorweihnachtszeit.</description><enclosure url="https://placehold.co/640x400/285e61/ffffff/png?text=Lokalschau%3A%20Eisstockschie%C3%9Fen" type="image/png" length="0"/></item>
+<item><title>Baustellen-Check: Umleitung in Neu Wulmstorf</title><link>https://www.hamburg1.de/umleitung-neu-wulmstorf</link><guid>hamburg1-b3-2</guid><pubDate>20 Dec 2026 11:00:00 GMT</pubDate><description>Baustelle und Umleitung in Neu Wulmstorf.</description><enclosure url="https://placehold.co/640x400/2b6cb0/ffffff/png?text=Baustellen-Check%3A%20Umleitung%20" type="image/png" length="0"/></item>
+<item><title>Sportstudio: Handball-Spitzenspiel aus Hamburg</title><link>https://www.hamburg1.de/handball-spitzenspiel</link><guid>hamburg1-b3-3</guid><pubDate>19 Dec 2026 20:00:00 GMT</pubDate><description>Handball-Spitzenspiel aus der Sporthalle in Altona.</description><enclosure url="https://placehold.co/640x400/b7791f/ffffff/png?text=Sportstudio%3A%20Handball-Spitze" type="image/png" length="0"/></item>
+<item><title>Weihnachtsmarkt in Bergedorf mit neuen Ständen</title><link>https://www.hamburg1.de/weihnachtsmarkt-bergedorf-b3</link><guid>hamburg1-b3-4</guid><pubDate>18 Dec 2026 15:00:00 GMT</pubDate><description>Der Weihnachtsmarkt in Bergedorf mit neuen Ständen.</description><enclosure url="https://placehold.co/640x400/276749/ffffff/png?text=Weihnachtsmarkt%20in%20Bergedorf" type="image/png" length="0"/></item>
+<item><title>Winteredition des Fischmarkts in Altona</title><link>https://www.hamburg1.de/fischmarkt-winter</link><guid>hamburg1-b3-5</guid><pubDate>17 Dec 2026 10:00:00 GMT</pubDate><description>Winteredition des Fischmarkts in Altona.</description><enclosure url="https://placehold.co/640x400/9b2c2c/ffffff/png?text=Winteredition%20des%20Fischmarkt" type="image/png" length="0"/></item>
 <item>
 <title>Neue Initiative für Ahrensburg: Bürgerbeteiligung startet</title>
 <link>https://www.hamburg1.de/news/b4-hamburg1-1</link>
@@ -40,7 +40,7 @@
 <pubDate>Tue, 16 Dec 2026 11:40:00 GMT</pubDate>
 <description>Das Stadtteilfest in Barmbek lockt mit Musik, Essen und Mitmach-Aktionen für Familien.</description>
 <category>Barmbek</category><category>Batch4</category>
-</item>
+<enclosure url="https://placehold.co/640x400/553c9a/ffffff/png?text=Stadtteilfest%20in%20Barmbek%20mit" type="image/png" length="0"/></item>
 <item>
 <title>Hamm: Neue Bücherzelle und Nachbarschaftsprojekt</title>
 <link>https://www.hamburg1.de/news/b4-hamburg1-3</link>
@@ -49,7 +49,7 @@
 <description>In Hamm gibt es ab sofort eine neue Bücherzelle – ein Projekt von Anwohnerinnen und Anwohnern.</description>
 <author>Redaktion (Demo)</author>
 <category>Hamm</category><category>Batch4</category>
-</item>
+<enclosure url="https://placehold.co/640x400/2c5282/ffffff/png?text=Hamm%3A%20Neue%20B%C3%BCcherzelle%20und" type="image/png" length="0"/></item>
 <item>
 <title>Wetter in Pinneberg: Frischer Wind und Schmuddelwetter</title>
 <link>https://www.hamburg1.de/news/b4-hamburg1-4</link>
@@ -57,7 +57,7 @@
 <pubDate>Thu, 18 Dec 2026 16:20:00 GMT</pubDate>
 <description>In Pinneberg bleibt es wechselhaft. Der Wetterdienst meldet Schauer und später klarere Abschnitte.</description>
 <category>Pinneberg</category><category>Batch4</category>
-</item>
+<enclosure url="https://placehold.co/640x400/975a16/ffffff/png?text=Wetter%20in%20Pinneberg%3A%20Frische" type="image/png" length="0"/></item>
 <item>
 <title>Kleine Meldung aus Wandsbek: Baumschnitt und Winterdienst</title>
 <link>https://www.hamburg1.de/news/b4-hamburg1-5</link>
@@ -66,7 +66,7 @@
 <description>In Wandsbek wurden letzte Baumschnitte abgeschlossen, der Winterdienst ist für die kommenden Nächte bereit.</description>
 <author>Redaktion (Demo)</author>
 <category>Wandsbek</category><category>Batch4</category>
-</item>
+<enclosure url="https://placehold.co/640x400/285e61/ffffff/png?text=Kleine%20Meldung%20aus%20Wandsbek%3A" type="image/png" length="0"/></item>
 <item>
 <title>Veddel im Winterlicht: Fotospaziergang und Stadtgeschichte</title>
 <link>https://www.hamburg1.de/news/b5-hamburg1-1</link>
@@ -116,5 +116,55 @@
 <author>Sportredaktion (Demo)</author>
 <category>Lokstedt</category><category>Nachrichten</category>
 <enclosure url="https://placehold.co/640x400/9b2c2c/ffffff/png?text=Lokstedt" type="image/png" length="0"/>
+</item>
+<item>
+<title>Schnelsen stimmt sich auf die Feiertage ein</title>
+<link>https://www.hamburg1.de/news/b6-hamburg1-1</link>
+<guid>hamburg1-b6-1</guid>
+<pubDate>Fri, 18 Dec 2026 10:15:00 GMT</pubDate>
+<description>In Schnelsen sind die Weihnachtsmärkte gut besucht, die Stände melden lange Schlangen am Punschstand. Die Stadt bittet darum, mit dem Rad oder zu Fuß zu kommen. Ordnungskräfte sind am Wochenende verstärkt im Einsatz.</description>
+<author>Redaktion (Demo)</author>
+<category>Schnelsen</category><category>Nachrichten</category>
+<enclosure url="https://placehold.co/640x400/285e61/ffffff/png?text=Schnelsen" type="image/png" length="0"/>
+</item>
+<item>
+<title>Neues Gemeinschaftsprojekt in Dulsberg gestartet</title>
+<link>https://www.hamburg1.de/news/b6-hamburg1-2</link>
+<guid>hamburg1-b6-2</guid>
+<pubDate>Sat, 19 Dec 2026 14:40:00 GMT</pubDate>
+<description>In Dulsberg ist ein neues Gemeinschaftsprojekt gestartet: Anwohnerinnen und Anwohner pflegen gemeinsam einen kleinen Platz. Zum Auftakt gab es Suppe aus der Nachbarschaftsküche. Weitere Helferinnen und Helfer sind willkommen.</description>
+<author>Lokalredaktion (Demo)</author>
+<category>Dulsberg</category><category>Nachrichten</category>
+<enclosure url="https://placehold.co/640x400/276749/ffffff/png?text=Dulsberg" type="image/png" length="0"/>
+</item>
+<item>
+<title>Billstedt: Weihnachtsbaum vor dem Bürgerhaus aufgestellt</title>
+<link>https://www.hamburg1.de/news/b6-hamburg1-3</link>
+<guid>hamburg1-b6-3</guid>
+<pubDate>Sun, 20 Dec 2026 09:05:00 GMT</pubDate>
+<description>Vor dem Bürgerhaus in Billstedt steht jetzt der Weihnachtsbaum. Kinder aus zwei Kitas haben ihn am Morgen geschmückt. Am Freitag wird er feierlich mit einem kleinen Konzert beleuchtet.</description>
+<author>Nachrichtenredaktion (Demo)</author>
+<category>Billstedt</category><category>Nachrichten</category>
+<enclosure url="https://placehold.co/640x400/2c5282/ffffff/png?text=Billstedt" type="image/png" length="0"/>
+</item>
+<item>
+<title>Stadtführung durch Uhlenhorst zeigt versteckte Innenhöfe</title>
+<link>https://www.hamburg1.de/news/b6-hamburg1-4</link>
+<guid>hamburg1-b6-4</guid>
+<pubDate>Mon, 21 Dec 2026 17:30:00 GMT</pubDate>
+<description>Eine Stadtführung durch Uhlenhorst zeigt sonst verborgene Hinterhöfe und Werkstätten. Die Tour dauert rund zwei Stunden und endet am Marktplatz. Termine gibt es auch zwischen den Jahren.</description>
+<author>Kulturredaktion (Demo)</author>
+<category>Uhlenhorst</category><category>Nachrichten</category>
+<enclosure url="https://placehold.co/640x400/2b6cb0/ffffff/png?text=Uhlenhorst" type="image/png" length="0"/>
+</item>
+<item>
+<title>Wilhelmsburg feierte Laternenfest mit neuem Rekord</title>
+<link>https://www.hamburg1.de/news/b6-hamburg1-5</link>
+<guid>hamburg1-b6-5</guid>
+<pubDate>Sun, 25 Oct 2026 12:00:00 GMT</pubDate>
+<description>Das Laternenfest in Wilhelmsburg meldet einen neuen Besucherrekord. Über tausend Laternen zogen durch die Straßen. Das Organisationsteam plant die Route für das nächste Jahr bereits jetzt.</description>
+<author>Sportredaktion (Demo)</author>
+<category>Wilhelmsburg</category><category>Nachrichten</category>
+<enclosure url="https://placehold.co/640x400/9b2c2c/ffffff/png?text=Wilhelmsburg" type="image/png" length="0"/>
 </item>
 </channel></rss>
