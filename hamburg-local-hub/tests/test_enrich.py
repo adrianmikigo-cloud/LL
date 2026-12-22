@@ -286,3 +286,44 @@ def test_short_paywall_snippet_not_stored(monkeypatch):
     assert items[0]["content_text"].startswith("Feedtext")
     assert cleaned == set()
     assert attempts == {"x1": 1}
+
+
+def test_fetch_falls_back_to_amp_on_http_error(monkeypatch):
+    import enrich
+    import urllib.error
+
+    calls = []
+
+    class Resp:
+        def __init__(self, body):
+            self._body = body
+            self.headers = self
+
+        def get_content_charset(self):
+            return "utf-8"
+
+        def read(self, n=-1):
+            return self._body
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *a):
+            return False
+
+    def fake(req, timeout=0):
+        url = req.full_url
+        calls.append(url)
+        if "output=amp" in url:
+            html = ("<html><head><meta property='og:image' "
+                    "content='https://example.de/amp.jpg'></head><body><article><p>"
+                    + ("Amp Artikeltext mit Inhalt. " * 30)
+                    + "</p></article></body></html>")
+            return Resp(html.encode())
+        raise urllib.error.HTTPError(url, 500, "Internal Server Error", {}, None)
+
+    monkeypatch.setattr(enrich.urllib.request, "urlopen", fake)
+    img, text = enrich.fetch_article_excerpt("https://example.de/artikel.html", "UA")
+    assert text is not None and "Amp Artikeltext" in text
+    assert img == "https://example.de/amp.jpg"
+    assert len(calls) == 2  # erst Original (500), dann AMP-Fallback
