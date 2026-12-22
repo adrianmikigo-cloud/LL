@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T18:40:39.179013Z",
+  "generated_at": "2026-12-22T18:45:14.212878Z",
   "mode": "live",
   "archive_items": 1085,
   "sources": [
@@ -57,11 +57,11 @@
       "url": "https://www.presseportal.de/rss/dienststelle_6337.rss2",
       "category": "polizei",
       "interval_minutes": 15,
-      "last_attempt_at": null,
-      "last_success_at": "2026-12-22T18:27:49.265984Z",
+      "last_attempt_at": "2026-12-22T18:45:14.212878Z",
+      "last_success_at": "2026-12-22T18:45:14.212878Z",
       "last_error": null,
-      "items_fetched": 0,
-      "status": "skipped_not_due"
+      "items_fetched": 15,
+      "status": "ok"
     },
     {
       "id": "mopo_hamburg",
@@ -225,11 +225,11 @@
       "url": "https://www.presseportal.de/rss/dienststelle_82522.rss2",
       "category": "polizei",
       "interval_minutes": 15,
-      "last_attempt_at": null,
-      "last_success_at": "2026-12-22T18:27:49.265984Z",
+      "last_attempt_at": "2026-12-22T18:45:14.212878Z",
+      "last_success_at": "2026-12-22T18:45:14.212878Z",
       "last_error": null,
-      "items_fetched": 0,
-      "status": "skipped_not_due"
+      "items_fetched": 15,
+      "status": "ok"
     },
     {
       "id": "ln_luebeck",
