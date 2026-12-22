@@ -106,9 +106,9 @@
       "language": "de",
       "default_category": "nachrichten",
       "official": false,
-      "enabled": true,
+      "enabled": false,
       "interval_minutes": 60,
-      "notes": "HTTP statt HTTPS: Das TLS-Zertifikat des Servers ist ungültig (Hostname-Mismatch im Live-Lauf) – Collect-Test muss bestätigen."
+      "notes": "DEAKTIVIERT (Phase 0): Feed über HTTP liefert 403 (Bot-Schutz), HTTPS-Zertifikat ist ungültig (Hostname-Mismatch) – im Collect-Test nicht erreichbar. Erneut prüfen, sobald ein Feed angeboten wird."
     },
     {
       "id": "hinz_und_kunzt",
@@ -202,9 +202,9 @@
       "language": "de",
       "default_category": "leben",
       "official": false,
-      "enabled": true,
+      "enabled": false,
       "interval_minutes": 60,
-      "notes": "Domain korrigiert: altona-info.de existiert per DNS nicht mehr; die Webzeitung läuft unter altona.info – /feed/ im Collect-Test bestätigen."
+      "notes": "DEAKTIVIERT (Phase 0): altona.info stellt den News-Dienst seit 2016 ein (keine neuen Artikel), /feed/ liefert 404 – kein aktiver Feed. Erneut prüfen, sobald ein Feed angeboten wird."
     },
     {
       "id": "hamburg_de_presse",
@@ -221,14 +221,14 @@
     {
       "id": "ln_stormarn",
       "name": "Lübecker Nachrichten – Stormarn",
-      "url": "https://www.ln-online.de/arc/outboundfeeds/rss/stormarn/",
+      "url": "https://www.ln-online.de/arc/outboundfeeds/rss/category/stormarn/",
       "type": "rss",
       "language": "de",
       "default_category": "nachrichten",
       "official": false,
       "enabled": true,
       "interval_minutes": 60,
-      "notes": "Arc-Outboundfeed vermutet (Muster lt. LN-Hilfeseite: /arc/outboundfeeds/rss/...) – Collect-Test muss bestätigen (Bot-Schutz/403 möglich)."
+      "notes": "Arc-Resolver-Muster /category/<slug>/ (Arc-Doku) – Slug-Vermutung, Collect-Test muss bestätigen; LN-Hilfeseite listet Stormarn als Feed-Sektion."
     },
     {
       "id": "stader_tageblatt",
@@ -238,9 +238,9 @@
       "language": "de",
       "default_category": "nachrichten",
       "official": false,
-      "enabled": true,
+      "enabled": false,
       "interval_minutes": 60,
-      "notes": "Dokumentierter Tageblatt-Feed /feed/6-lokales.xml (Lokales) – Collect-Test muss bestätigen (alter Pfad, ggf. abgeschaltet)."
+      "notes": "DEAKTIVIERT (Phase 0): alter Feed /feed/6-lokales.xml liefert 404 (abgeschaltet), kein neuer Feed gefunden. Erneut prüfen, sobald ein Feed angeboten wird."
     },
     {
       "id": "altona93",
@@ -317,26 +317,26 @@
     {
       "id": "ln_bergedorf",
       "name": "Lübecker Nachrichten – Bergedorf",
-      "url": "https://www.ln-online.de/arc/outboundfeeds/rss/bergedorf/",
+      "url": "https://www.ln-online.de/arc/outboundfeeds/rss/category/bergedorf/",
       "type": "rss",
       "language": "de",
       "default_category": "nachrichten",
       "official": false,
       "enabled": true,
       "interval_minutes": 60,
-      "notes": "Arc-Outboundfeed vermutet (Muster lt. LN-Hilfeseite) – Collect-Test muss bestätigen (Bot-Schutz/403 möglich)."
+      "notes": "Arc-Resolver-Muster /category/<slug>/ – Slug-Vermutung, Collect-Test muss bestätigen."
     },
     {
       "id": "winsener_anzeiger",
       "name": "Winsener Anzeiger",
-      "url": "https://www.landeszeitung.de/arc/outboundfeeds/rss/winsen/",
+      "url": "https://www.landeszeitung.de/arc/outboundfeeds/rss/category/winsen/",
       "type": "rss",
       "language": "de",
       "default_category": "nachrichten",
       "official": false,
       "enabled": true,
       "interval_minutes": 60,
-      "notes": "Winsener Anzeiger gehört zur Landeszeitung (LZ/WA, Arc-System): Outboundfeed der Sektion Winsen vermutet – Collect-Test muss bestätigen."
+      "notes": "LZ/WA-Arc-Resolver-Muster /category/<slug>/ – Slug-Vermutung aus der LZ-Feedliste (Winsen Stadt), Collect-Test muss bestätigen."
     },
     {
       "id": "radio_hamburg",
@@ -353,14 +353,14 @@
     {
       "id": "bild_hamburg",
       "name": "Bild Hamburg",
-      "url": "https://rss.bild.de/bild-hamburg.xml",
+      "url": "https://www.bild.de/feed/regional-hamburg.xml",
       "type": "rss",
       "language": "de",
       "default_category": "nachrichten",
       "official": false,
       "enabled": true,
       "interval_minutes": 30,
-      "notes": "BILD-Regionalfeed rss.bild.de/bild-hamburg.xml (in mehreren Feed-Verzeichnissen gelistet) – Collect-Test muss 200 + Einträge bestätigen."
+      "notes": "Verifiziert am 22.12.: BILD-Regionalfeed Hamburg (Redirect von rss-feeds/...feed=hamburg.bild.html) liefert aktuelle Einträge mit Bildnachweisen (picture alliance u. a.). rss.bild.de existiert per DNS nicht."
     },
     {
       "id": "ndr_kultur",
