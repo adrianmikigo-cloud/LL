@@ -172,5 +172,107 @@ oznaczonych sondą jako CAPTCHA miało status 200 i długi tekst — to fałszyw
   Pitchfork (`/feed/rss`), Spektrum (alias), Smithsonian (science-nature), Phys.org
   (tylko abstrakty; artykuły 403), Kwestia Smaku (feed OK, artykuł 403).
 
+## III tura — nowe kandydatury (2026-12-22)
+
+35 kolejnych kandydatów. Pełne teksty w feedzie dodatkowo: **Big Think, EarthSky,
+Earth.com, The Drive, MotorBiscuit, BrooklynVegan**; długa treść w opisie: Slashdot,
+Chip.pl. Ekstrakcja OK: Digital Trends, Niebezpiecznik, Universe Today, AKC.
+Feed działa, artykuł blokada/słaby: Science News (403), PetMD (krótki), Kuchnia Lidla
+(artykuł niezweryfikowany). Odrzucone: VentureBeat (429), Toms Guide/Space.com/
+New Atlas/Chip.de/PC-Welt/Top Gear/Kerrang/Eska/Urania/NetDoktor (404),
+Treehugger/Auto Bild/Real Simple/Apartment Therapy/EatingWell/Healthline/
+Przepisy.pl/AllKpop (403), PCWorld.pl (timeout).
+
+Dokładne liczby (status, mediana znaków, pola) dla każdej rundy zdejmowano sondami
+diagnostycznymi z GitHub Actions; tabele rund I–II powyżej, runda III w kompletnej
+liście poniżej (wiersze z rundy III są w niej oznaczone oceną).
+
+## Kompletna lista działających RSS (I–III tury)
+
+### AI WORLD
+
+- Golem.de (DE) — https://rss.golem.de/rss.php?feed=RSS2.0 · ekstrakcja OK
+- heise online (atom) (DE) — https://www.heise.de/newsticker/heise-atom.xml · ekstrakcja OK
+- t3n (DE) — https://t3n.de/rss.xml · feed OK, artykuł niezweryfikowany
+- Ars Technica (EN) — https://feeds.arstechnica.com/arstechnica/index · pełny/długi tekst w feedzie
+- Digital Trends (EN) — https://www.digitaltrends.com/feed/ · ekstrakcja OK
+- How-To Geek (EN) — https://feeds.howtogeek.com/howtogeek · ekstrakcja OK
+- Hugging Face Blog (EN) — https://huggingface.co/blog/feed.xml · ekstrakcja OK
+- MIT Technology Review (EN) — https://www.technologyreview.com/feed/ · pełny/długi tekst w feedzie
+- Rest of World (EN) — https://restofworld.org/feed/ · ekstrakcja OK
+- Slashdot (EN) — https://slashdot.org/index.rss · pełny/długi tekst w feedzie
+- TechCrunch (EN) — https://techcrunch.com/feed/ · ekstrakcja OK
+- The Verge (EN) — https://www.theverge.com/rss/index.xml · ekstrakcja OK
+- Wired (EN) — https://www.wired.com/feed/rss · ekstrakcja OK
+- Antyweb (PL) — https://antyweb.pl/feed · ekstrakcja OK
+- Chip.pl (PL) — https://www.chip.pl/feed · pełny/długi tekst w feedzie
+- Niebezpiecznik (PL) — https://niebezpiecznik.pl/feed · ekstrakcja OK
+- Spiders Web (PL) — https://www.spidersweb.pl/feed · ekstrakcja OK
+
+### UNKNOWN WORLD
+
+- scinexx (DE) — https://www.scinexx.de/feed/ · pełny/długi tekst w feedzie
+- Spektrum.de (DE) — https://www.spektrum.de/alias/rss/spektrum-de-rss-feed/996406 · feed OK, artykuł niezweryfikowany
+- Archaeology.org (EN) — https://www.archaeology.org/feed/ · pełny/długi tekst w feedzie
+- Ars Technica Science (EN) — https://feeds.arstechnica.com/arstechnica/science · pełny/długi tekst w feedzie
+- Big Think (EN) — https://bigthink.com/feed/ · pełny/długi tekst w feedzie
+- EarthSky (EN) — https://earthsky.org/feed · pełny/długi tekst w feedzie
+- Live Science (EN) — https://www.livescience.com/feeds.xml · pełny/długi tekst w feedzie
+- Mental Floss (EN) — https://www.mentalfloss.com/rss.xml · ekstrakcja OK
+- Phys.org Biology (EN) — https://phys.org/rss-feed/breaking/biology-news/ · feed OK, artykuł blokada
+- Phys.org Ecology (EN) — https://phys.org/rss-feed/biology-news/ecology/ · feed OK, artykuł blokada
+- Science News (EN) — https://www.sciencenews.org/feed · feed OK, artykuł blokada
+- ScienceAlert (EN) — https://www.sciencealert.com/feed · ekstrakcja OK
+- Smithsonian Science (EN) — https://www.smithsonianmag.com/rss/science-nature/ · ekstrakcja OK
+- Universe Today (EN) — https://www.universetoday.com/feed/ · ekstrakcja OK
+- Focus (PL) — https://www.focus.pl/feed · pełny/długi tekst w feedzie
+- Nauka w Polsce (rss.xml) (PL) — https://naukawpolsce.pap.pl/rss.xml · pełny/długi tekst w feedzie
+
+### ANIMAL PLANET
+
+- AKC (EN) — https://www.akc.org/feed · ekstrakcja OK
+- Catster (EN) — https://www.catster.com/feed · ekstrakcja OK
+- Dogster (EN) — https://www.dogster.com/feed · ekstrakcja OK
+- Earth.com (EN) — https://www.earth.com/feed/ · pełny/długi tekst w feedzie
+- Mongabay (EN) — https://news.mongabay.com/feed/ · pełny/długi tekst w feedzie
+- PetMD (EN) — https://www.petmd.com/feed · feed OK, artykuł niezweryfikowany
+- The Dodo (EN) — https://www.thedodo.com/feed · ekstrakcja OK
+- ZME Science (EN) — https://www.zmescience.com/feed · ekstrakcja OK
+- Ekologia.pl (PL) — https://ekologia.pl/feed · feed OK, artykuł niezweryfikowany
+
+### AUTO FUTURE
+
+- ecomento (DE) — https://ecomento.de/feed/ · feed OK, artykuł niezweryfikowany
+- Elektroauto-News (DE) — https://www.elektroauto-news.net/feed · pełny/długi tekst w feedzie
+- Car and Driver (EN) — https://www.caranddriver.com/rss/all.xml · ekstrakcja OK
+- Electrek (EN) — https://electrek.co/feed/ · ekstrakcja OK
+- InsideEVs (EN) — https://insideevs.com/rss/ · feed OK, artykuł niezweryfikowany
+- Jalopnik (EN) — https://jalopnik.com/rss · ekstrakcja OK
+- MotorBiscuit (EN) — https://www.motorbiscuit.com/feed · pełny/długi tekst w feedzie
+- The Drive (EN) — https://www.thedrive.com/feed · pełny/długi tekst w feedzie
+- Elektrowoz (PL) — https://elektrowoz.pl/feed/ · ekstrakcja OK
+- WysokieNapiecie (PL) — https://wysokienapiecie.pl/rss · pełny/długi tekst w feedzie
+
+### SMART LIFE
+
+- Lifehacker (EN) — https://lifehacker.com/feed · pełny/długi tekst w feedzie
+- The Penny Hoarder (EN) — https://www.thepennyhoarder.com/feed/ · feed OK, artykuł niezweryfikowany
+- Well+Good (EN) — https://www.wellandgood.com/feed/ · ekstrakcja OK
+- Ania Gotuje (PL) — https://aniagotuje.pl/feed · feed OK, artykuł niezweryfikowany
+- Kuchnia Lidla (PL) — https://kuchnialidla.pl/feed · feed OK, artykuł niezweryfikowany
+- Kwestia Smaku (rss.xml) (PL) — https://www.kwestiasmaku.com/rss.xml · feed OK, artykuł blokada
+
+### POP CULTURE
+
+- Billboard (EN) — https://www.billboard.com/feed/ · pełny/długi tekst w feedzie
+- BrooklynVegan (EN) — https://www.brooklynvegan.com/feed/ · pełny/długi tekst w feedzie
+- Koreaboo (EN) — https://www.koreaboo.com/feed/ · ekstrakcja OK
+- NME (EN) — https://www.nme.com/feed · pełny/długi tekst w feedzie
+- Pitchfork (main) (EN) — https://pitchfork.com/feed/rss · ekstrakcja OK
+- Rolling Stone (EN) — https://www.rollingstone.com/feed/ · ekstrakcja OK
+- Soompi (EN) — https://www.soompi.com/feed · ekstrakcja OK
+- Stereogum (EN) — https://www.stereogum.com/feed/ · ekstrakcja OK
+- CGM (PL) — https://www.cgm.pl/feed · ekstrakcja OK
+
 Następny krok (opcjonalnie): zamienić ten katalog w przeszukiwalną stronę portalu
 (filtrowanie po marce/języku/ocenie) — dane są już w formacie tabeli powyżej.
