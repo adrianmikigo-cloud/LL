@@ -33,6 +33,11 @@ BRAND_FEEDS = {
         {"name": "Elektroauto-News", "lang": "DE", "url": "https://www.elektroauto-news.net/feed"},
         {"name": "The Drive", "lang": "EN", "url": "https://www.thedrive.com/feed"},
     ],
+    "AI WORLD": [
+        {"name": "Ars Technica", "lang": "EN", "url": "https://feeds.arstechnica.com/arstechnica/index"},
+        {"name": "Digital Trends", "lang": "EN", "url": "https://www.digitaltrends.com/feed/"},
+        {"name": "How-To Geek", "lang": "EN", "url": "https://feeds.howtogeek.com/howtogeek"},
+    ],
 }
 
 JUNK_MARKERS = ("meistgeklickt", "meistgelesen", "most read", "related articles",
