@@ -120,4 +120,11 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add hamburg-local-hub/data/source-block-probe.json
-          if git diff --cached --quiet; then echo "keine Aenderung"; else git commit -m "Source-Block-Probe: Ergebnis (automatisch, nur Diagnose)" && git push origin HEAD:main; fi
+          if git diff --cached --quiet; then echo "keine Aenderung"; else
+            git commit -m "Source-Block-Probe: Ergebnis (automatisch, nur Diagnose)"
+            for i in 1 2 3 4 5; do
+              git push origin HEAD:main && break
+              echo "Push abgelehnt (main bewegt sich durch Collects), Rebase-Versuch $i ..."
+              git pull --rebase origin main || break
+            done
+          fi
