@@ -144,6 +144,63 @@ def _extract_guid(entry: dict) -> str | None:
     return None
 
 
+def _extract_image_credit(entry: dict) -> str | None:
+    """Bildnachweis/Copyright aus dem Feed (media:credit), falls geliefert."""
+    credit = entry.get("media_credit")
+    if credit:
+        text = str(credit).strip()
+        if text:
+            return text[:300]
+    for media in entry.get("media_content") or []:
+        for key in ("credit", "copyright"):
+            val = media.get(key)
+            if isinstance(val, list):
+                for item in val:
+                    txt = (item.get("content") or item.get("value") or "") if isinstance(item, dict) else str(item)
+                    if str(txt).strip():
+                        return str(txt).strip()[:300]
+            elif val and str(val).strip():
+                return str(val).strip()[:300]
+    return None
+
+
+def _extract_geo(entry: dict) -> tuple[float | None, float | None]:
+    """Geo-Koordinaten aus dem Feed (geo:lat/lon, georss:point), falls vorhanden."""
+    lat = None
+    lng = None
+    for key in ("geo_latitude", "geo_lat", " latitude"):
+        val = entry.get(key.strip())
+        if val is not None:
+            try:
+                lat = float(val)
+            except (TypeError, ValueError):
+                pass
+            break
+    for key in ("geo_longitude", "geo_long", "geo_lng", "longitude"):
+        val = entry.get(key)
+        if val is not None:
+            try:
+                lng = float(val)
+            except (TypeError, ValueError):
+                pass
+            break
+    if (lat is None or lng is None) and entry.get("georss_point"):
+        parts = str(entry["georss_point"]).replace(",", " ").split()
+        if len(parts) >= 2:
+            try:
+                lat = float(parts[0])
+                lng = float(parts[1])
+            except ValueError:
+                pass
+    if lat is not None and not (-90 <= lat <= 90):
+        lat = None
+    if lng is not None and not (-180 <= lng <= 180):
+        lng = None
+    if lat is None or lng is None:
+        return None, None
+    return lat, lng
+
+
 def _extract_updated_at(entry: dict) -> str | None:
     iso = _struct_time_to_iso(entry.get("updated_parsed"))
     if iso:
@@ -195,6 +252,10 @@ def normalize_entry(entry: dict, source: dict, *, fetched_at: datetime,
     region = match["region"] if match else None
     lat = match["lat"] if match else None
     lng = match["lng"] if match else None
+    # Geo-Koordinaten direkt aus dem Feed haben Vorrang vor der Text-Zuordnung.
+    feed_lat, feed_lng = _extract_geo(entry)
+    if feed_lat is not None:
+        lat, lng = feed_lat, feed_lng
 
     category = assign_category(source.get("default_category", "nachrichten"), title, description, categories)
 
@@ -231,6 +292,7 @@ def normalize_entry(entry: dict, source: dict, *, fetched_at: datetime,
         "address": None,
         "price": None,
         "image_url": _extract_image_url(entry),
+        "image_credit": _extract_image_credit(entry),
         "author": _extract_author(entry),
         "guid": _extract_guid(entry),
         "tags": _extract_tags(entry),

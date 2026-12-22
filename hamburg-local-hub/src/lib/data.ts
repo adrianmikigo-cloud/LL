@@ -22,6 +22,7 @@ export interface Item {
   address: string | null;
   price: string | null;
   image_url: string | null;
+  image_credit: string | null;
   author: string | null;
   guid: string | null;
   tags: string[];

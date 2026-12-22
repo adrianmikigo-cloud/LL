@@ -1,7 +1,9 @@
 """Normalisierung: HTML, URLs, Location-Matching, Kategorie, Status."""
 from normalize import (
     _extract_author,
+    _extract_geo,
     _extract_guid,
+    _extract_image_credit,
     _extract_tags,
     assign_category,
     canonicalize_url,
@@ -71,6 +73,9 @@ def test_normalize_entry_keeps_feed_metadata(places, categories):
         "id": "g-1",
         "tags": [{"term": "Altona"}],
         "enclosures": [{"href": "https://example.de/img/fest.jpg", "type": "image/jpeg"}],
+        "media_content": [{"url": "https://example.de/img/fest.jpg", "credit": "picture alliance"}],
+        "geo_latitude": "53.5511",
+        "geo_longitude": "9.9937",
         "published": "Mon, 21 Dec 2026 10:00:00 GMT",
     }
     source = {"id": "demo", "name": "Demo", "default_category": "veranstaltungen", "language": "de"}
@@ -82,7 +87,18 @@ def test_normalize_entry_keeps_feed_metadata(places, categories):
     assert item["guid"] == "g-1"
     assert item["tags"] == ["Altona"]
     assert item["image_url"] == "https://example.de/img/fest.jpg"
+    assert item["image_credit"] == "picture alliance"
+    assert item["lat"] == 53.5511 and item["lng"] == 9.9937
     assert item["updated_at"] is None
+
+
+def test_extract_geo_variants():
+    assert _extract_geo({"geo_latitude": "53.5", "geo_longitude": "10.0"}) == (53.5, 10.0)
+    assert _extract_geo({"georss_point": "53.5 10.0"}) == (53.5, 10.0)
+    assert _extract_geo({"geo_latitude": "999", "geo_longitude": "10"}) == (None, None)
+    assert _extract_geo({}) == (None, None)
+    assert _extract_image_credit({"media_credit": "dpa"}) == "dpa"
+    assert _extract_image_credit({}) is None
 
 
 def test_status_rules():

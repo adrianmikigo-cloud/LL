@@ -142,9 +142,9 @@
       "language": "de",
       "default_category": "sport",
       "official": false,
-      "enabled": true,
+      "enabled": false,
       "interval_minutes": 60,
-      "notes": "KANDIDAT: Kein bestätigter RSS-URL gefunden – News-Seite als Platzhalter. Echten Feed in Phase 0 finden/ersetzen; bis dahin zeigt die Status-Seite einen Fehler statt zu brechen."
+      "notes": "DEAKTIVIERT (Phase 0): Konfigurierte URL ist eine HTML-Seite (kein RSS, 0 Einträge im Live-Lauf); offizieller HSV-RSS-Feed nicht gefunden. Erneut prüfen."
     },
     {
       "id": "hochbahn_presse",
