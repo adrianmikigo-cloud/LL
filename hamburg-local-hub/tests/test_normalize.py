@@ -147,10 +147,8 @@ def test_normalize_entry_extracts_all_feed_fields(places, categories):
     assert "Absatz eins mit Detail." in item["content_text"]
     assert "Absatz zwei." in item["content_text"]
     assert "\n\n" in item["content_text"]
-    # Alle Bilder (Duplikat per URL nur einmal), Kredite + Maße
-    assert [im["url"] for im in item["images"]] == [
-        "https://example.de/img/1.jpg", "https://example.de/img/2.jpg",
-        "https://example.de/img/inline.jpg"]
+    # Nur das Hauptbild (Portal-Regel), Kredit + Maße bleiben
+    assert [im["url"] for im in item["images"]] == ["https://example.de/img/1.jpg"]
     assert item["images"][0]["credit"] == "picture alliance"
     assert item["images"][0]["width"] == 1200 and item["images"][0]["height"] == 800
     assert item["image_width"] == 1200 and item["image_height"] == 800

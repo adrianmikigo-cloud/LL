@@ -28,6 +28,7 @@ import feedparser  # noqa: E402
 
 from build_database import build  # noqa: E402
 from geocode import load_place_index  # noqa: E402
+from enrich import fetch_article_excerpt  # noqa: E402
 from normalize import normalize_entry  # noqa: E402
 from validate import load_json, make_validator  # noqa: E402
 
@@ -90,6 +91,36 @@ def fetch_fixture(source: dict, fixtures_dir: Path) -> tuple[list, str | None]:
     if not path.exists():
         return [], f"Fixture fehlt: {path.name}"
     return parse_feed_bytes(path.read_bytes())
+
+
+ENRICH_MAX_PER_RUN = 50
+
+
+def enrich_new_items(new_items: list[dict], existing_ids: set,
+                     sources_by_id: dict) -> int:
+    """Neue Eintraege von der Originalseite anreichern: nur Hauptbild
+    (og:image) + erste 400 Zeichen des Artikels. Nur fuer Eintraege, die
+    noch nicht im Bestand sind; gedeckelt pro Lauf. Fehler (403, Timeout)
+    lassen die Feed-Werte unveraendert."""
+    changed = 0
+    fetched = 0
+    for item in new_items:
+        if item.get("id") in existing_ids or fetched >= ENRICH_MAX_PER_RUN:
+            continue
+        fetched += 1
+        source = sources_by_id.get(item.get("source_id"), {})
+        img, text = fetch_article_excerpt(item.get("source_url") or "",
+                                          user_agent_for(source))
+        if img:
+            item["image_url"] = img
+            item["images"] = [{"url": img, "credit": None, "width": None, "height": None}]
+            item["image_width"] = None
+            item["image_height"] = None
+            changed += 1
+        if text:
+            item["content_text"] = text
+            item["description"] = text
+    return changed
 
 
 def run(args) -> int:
@@ -203,6 +234,11 @@ def run(args) -> int:
     if live_successes > 0:
         # Sobald echte Daten fließen, verschwinden Demo-Fixtures aus dem Bestand.
         base_items = [i for i in base_items if i.get("content_origin") != "fixture"]
+
+    if not args.use_fixtures and new_items:
+        known_ids = {i.get("id") for i in existing_items} | {i.get("id") for i in existing_archive}
+        enriched = enrich_new_items(new_items, known_ids, {s["id"]: s for s in sources})
+        print(f"fetch_rss: Originalseiten angereichert: {enriched}")
 
     validator = make_validator(load_json(args.schema))
     built, stats, archive_list = build(base_items + new_items, manual_items, now=now,

@@ -31,6 +31,26 @@ def _parse_iso(value):
         return None
 
 
+def _trim_item(item: dict) -> dict:
+    """Portal-Regel: nur Hauptbild + erste 400 Zeichen Text (idempotent,
+    gilt auch fuer bereits gespeicherte Eintraege und das Archiv)."""
+    for field in ("content_text", "description"):
+        val = item.get(field)
+        if isinstance(val, str) and len(val) > 400:
+            item[field] = val[:400].rstrip()
+    imgs = item.get("images") or []
+    main_url = item.get("image_url")
+    chosen = ([im for im in imgs if isinstance(im, dict) and im.get("url") == main_url][:1]
+              if main_url else list(imgs[:1]))
+    if not chosen and main_url:
+        chosen = [{"url": main_url, "credit": item.get("image_credit"),
+                   "width": item.get("image_width"), "height": item.get("image_height")}]
+    item["images"] = chosen
+    if not item.get("image_url") and chosen:
+        item["image_url"] = chosen[0].get("url")
+    return item
+
+
 def prune_items(items: list[dict], now: datetime, retention_days: dict, default_days: int) -> tuple[list[dict], int]:
     kept, removed = [], 0
     for item in items:
@@ -83,6 +103,8 @@ def build(items: list[dict], manual: list[dict], *, now, retention: dict,
     retention_days = {k: int(v) for k, v in retention.get("retention_days_by_category", {}).items()}
 
     merged = list(manual) + list(items)
+    for _it in merged:
+        _trim_item(_it)
     deduped, removed_items = deduplicate(merged)
     kept_after_prune, pruned_count = prune_items(deduped, now, retention_days, default_days)
     kept_obj_ids = {id(x) for x in kept_after_prune}
@@ -101,6 +123,8 @@ def build(items: list[dict], manual: list[dict], *, now, retention: dict,
     # weiterhin live sind (z. B. identischer Re-Fetch), werden nicht doppelt
     # ins Archiv gelegt. So geht kein Eintrag verloren.
     previous_archive_ids = {a.get("id") for a in (archive or [])}
+    for _a in (archive or []):
+        _trim_item(_a)
     archive_by_id = {a["id"]: a for a in (archive or []) if a.get("id")}
     extras = pruned_items + removed_items + overflow_items
     for extra in extras:
