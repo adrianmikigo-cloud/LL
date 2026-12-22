@@ -437,6 +437,38 @@
       "aliases": [
         "Tostedt"
       ]
+    },
+    {
+      "name": "Starogard Gdański",
+      "kind": "town",
+      "region": "Kociewie",
+      "lat": 53.967,
+      "lng": 18.533,
+      "aliases": [
+        "Starogard Gdański",
+        "Starogard Gd.",
+        "Starogard"
+      ]
+    },
+    {
+      "name": "Tczew",
+      "kind": "town",
+      "region": "Kociewie",
+      "lat": 54.091,
+      "lng": 18.79,
+      "aliases": [
+        "Tczew"
+      ]
+    },
+    {
+      "name": "Pelplin",
+      "kind": "town",
+      "region": "Kociewie",
+      "lat": 53.926,
+      "lng": 18.699,
+      "aliases": [
+        "Pelplin"
+      ]
     }
   ]
 }
