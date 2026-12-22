@@ -37,3 +37,13 @@ def test_distinct_items_kept():
     b = make_item("s1-2", "Zwei", "https://x.de/2")
     kept, removed = deduplicate([a, b])
     assert len(kept) == 2 and removed == 0
+
+
+def test_more_complete_duplicate_wins():
+    old = make_item("n-1", "Meldung", "https://x.de/1")
+    new = make_item("n-1", "Meldung", "https://x.de/1")
+    new["image_credit"] = "picture alliance"
+    new["author"] = "dpa"
+    kept, removed = deduplicate([old, new])
+    assert len(kept) == 1 and removed == 1
+    assert kept[0].get("image_credit") == "picture alliance"
