@@ -118,6 +118,16 @@ def _store_original(item: dict, img: str | None, text: str | None,
     return changed
 
 
+def _accept_original_text(item: dict, text: str | None) -> bool:
+    """Original-Text nur uebernehmen, wenn er ein echter Artikeltext ist:
+    mindestens 400 Zeichen oder laenger als der bisherige Feed-Text.
+    Knappe Paywall-/Teaser-Schnipsel (80-300 Zeichen) ersetzen sonst den
+    Feed-Text und wuerden faelschlich als 'sauber geholt' markiert."""
+    if not text:
+        return False
+    return len(text) >= 400 or len(text) > _item_text_len(item)
+
+
 def _round_robin_by_source(items: list[dict]) -> list[dict]:
     """Eintraege quellenfair mischen: so deckt das Versuchs-Budget pro Lauf
     alle Quellen ab, statt nur die erste (z. B. Kurslisten mit hunderten
@@ -162,6 +172,8 @@ def enrich_new_items(new_items: list[dict], existing_ids: set,
         source = sources_by_id.get(item.get("source_id"), {})
         img, text = fetch_article_excerpt(item.get("source_url") or "",
                                           user_agent_for(source))
+        if not _accept_original_text(item, text):
+            text = None  # Schnipsel: Feed-Text bleibt, Retry-Queue greift
         if _store_original(item, img, text, cleaned):
             changed += 1
         if attempts is not None:
@@ -253,6 +265,8 @@ def retry_failed_enrichments(items: list[dict], sources_by_id: dict,
         source = sources_by_id.get(item.get("source_id"), {})
         img, text = fetch_article_excerpt(item.get("source_url") or "",
                                           user_agent_for(source))
+        if not _accept_original_text(item, text):
+            text = None
         if _store_original(item, img, text, cleaned):
             changed += 1
         if text:
@@ -291,7 +305,7 @@ def reenrich_existing(items: list[dict], sources_by_id: dict, cleaned: set,
         cleaned.add(item["id"])
         source = sources_by_id.get(item.get("source_id"), {})
         img, text = fetch_article_excerpt(item.get("source_url") or "", user_agent_for(source))
-        if text:
+        if _accept_original_text(item, text):
             item["content_text"] = text
             item["description"] = text[:600].rstrip()
             changed += 1
