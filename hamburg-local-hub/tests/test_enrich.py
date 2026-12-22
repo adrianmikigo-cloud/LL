@@ -85,3 +85,32 @@ def test_enrich_sets_full_content_and_short_description(monkeypatch):
     assert len(items[0]["description"]) <= 600  # Schema-Limit
     assert items[0]["image_url"].endswith("haupt.jpg")
     assert len(items[0]["images"]) == 1  # nur Hauptbild
+
+
+def test_sidebar_junk_excluded():
+    html = ("<main><article><p>" + ("Echter Artikeltext Satz. " * 40) + "</p></article>"
+            '<div class="sidebar meistgeklickt"><h3>Meistgeklickt</h3>'
+            "<p>Anderer Titel</p><p>Noch ein Titel</p></div></main>")
+    img, text = parse_article_html(html, "https://example.de/a")
+    assert text is not None and text.startswith("Echter Artikeltext")
+    assert "Meistgeklickt" not in text and "Anderer Titel" not in text
+
+
+def test_paragraph_breaks_preserved():
+    html = ("<article><p>" + ("Erster Absatz mit Inhalt. " * 6) + "</p><p>"
+            + ("Zweiter Absatz mit Inhalt. " * 6) + "</p></article>")
+    img, text = parse_article_html(html, "https://example.de/a")
+    assert text is not None and "\n\n" in text
+
+
+def test_reenrich_candidates_only_marked():
+    from fetch_rss import select_reenrich_candidates
+    full = "Wort " * 300
+    items = [
+        {"id": "m1", "content_text": full, "description": full[:600].rstrip(), "published_at": "2026-12-22T10:00:00Z"},
+        {"id": "m2", "content_text": full, "description": full[:600].rstrip(), "published_at": "2026-12-21T10:00:00Z"},
+        {"id": "f1", "content_text": full, "description": "Teaser", "published_at": "2026-12-22T11:00:00Z"},
+        {"id": "s1", "content_text": "kurz", "description": "kurz", "published_at": "2026-12-22T12:00:00Z"},
+    ]
+    got = [i["id"] for i in select_reenrich_candidates(items, {"m2"}, cap=120)]
+    assert got == ["m1"]  # nur markierte + noch nicht bereinigte
