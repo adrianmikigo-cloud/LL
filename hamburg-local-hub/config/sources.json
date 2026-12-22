@@ -81,9 +81,9 @@
       "language": "de",
       "default_category": "nachrichten",
       "official": false,
-      "enabled": true,
+      "enabled": false,
       "interval_minutes": 30,
-      "notes": "Regionaler Fernsehsender."
+      "notes": "DEAKTIVIERT (Phase 0): kein RSS-Feed gefunden (TV-Sender; Website ohne Artikel-Feed). Erneut prüfen, sobald ein Feed angeboten wird."
     },
     {
       "id": "eimsbuetteler_nachrichten",
@@ -101,14 +101,14 @@
     {
       "id": "elbe_wochenblatt",
       "name": "Elbe Wochenblatt",
-      "url": "https://www.elbe-wochenblatt.de/feed/action/mode/realm/ID/0/",
+      "url": "http://www.elbe-wochenblatt.de/feed/action/mode/realm/ID/0/",
       "type": "rss",
       "language": "de",
       "default_category": "nachrichten",
       "official": false,
       "enabled": true,
       "interval_minutes": 60,
-      "notes": "Achtung: fragiler CMS-URL, in Phase 0 zu verifizieren. Bei Fehlern deaktivieren (enabled=false)."
+      "notes": "HTTP statt HTTPS: Das TLS-Zertifikat des Servers ist ungültig (Hostname-Mismatch im Live-Lauf) – Collect-Test muss bestätigen."
     },
     {
       "id": "hinz_und_kunzt",
@@ -154,9 +154,9 @@
       "language": "de",
       "default_category": "verkehr",
       "official": false,
-      "enabled": true,
+      "enabled": false,
       "interval_minutes": 60,
-      "notes": "KANDIDAT: Presseseite der HOCHBAHN (per Recherche existiert). RSS-URL in Phase 0 verifizieren/ersetzen."
+      "notes": "DEAKTIVIERT (Phase 0): kein RSS-Feed gefunden (nur Presseseite ohne Feed). Erneut prüfen, sobald ein Feed angeboten wird."
     },
     {
       "id": "hvv_meldungen",
@@ -166,9 +166,9 @@
       "language": "de",
       "default_category": "verkehr",
       "official": false,
-      "enabled": true,
+      "enabled": false,
       "interval_minutes": 30,
-      "notes": "KANDIDAT: Seite mit Fahrplan-/Störungsmeldungen des hvv. RSS in Phase 0 verifizieren; ggf. durch Geofox/hvv-API ersetzen."
+      "notes": "DEAKTIVIERT (Phase 0): kein RSS-Feed gefunden (Störungen nur in App/Webseite). Erneut prüfen, sobald ein Feed angeboten wird."
     },
     {
       "id": "elbphilharmonie",
@@ -178,33 +178,33 @@
       "language": "de",
       "default_category": "kultur",
       "official": false,
-      "enabled": true,
+      "enabled": false,
       "interval_minutes": 60,
-      "notes": "KANDIDAT: Programmseiten der Elbphilharmonie/Laeiszhalle. RSS/ICS in Phase 0 verifizieren."
+      "notes": "DEAKTIVIERT (Phase 0): kein RSS-Feed gefunden (Programm nur auf der Website). Erneut prüfen, sobald ein Feed angeboten wird."
     },
     {
       "id": "shz_pinneberg",
       "name": "SHZ – Pinneberg/Schenefeld",
-      "url": "https://www.shz.de/lokales/pinneberg-schenefeld",
+      "url": "https://www.shz.de/lokales/pinneberg-schenefeld/rss",
       "type": "rss",
       "language": "de",
       "default_category": "nachrichten",
       "official": false,
       "enabled": true,
       "interval_minutes": 60,
-      "notes": "KANDIDAT: SHZ bietet RSS-Feed an (laut Recherche), konkrete URL in Phase 0 verifizieren. Deckt Pinneberg, Schenefeld, Quickborn, Norderstedt, Wedel ab."
+      "notes": "Verifiziert am 22.12.: /lokales/pinneberg-schenefeld/rss liefert aktuelle Einträge mit Autoren und Bildnachweisen (IMAGO u. a.)."
     },
     {
       "id": "altona_info",
       "name": "Altona Info",
-      "url": "https://www.altona-info.de/feed/",
+      "url": "https://www.altona.info/feed/",
       "type": "rss",
       "language": "de",
       "default_category": "leben",
       "official": false,
       "enabled": true,
       "interval_minutes": 60,
-      "notes": "KANDIDAT: Stadtteilportal Altona, WordPress-typischer /feed/-Pfad – in Phase 0 verifizieren."
+      "notes": "Domain korrigiert: altona-info.de existiert per DNS nicht mehr; die Webzeitung läuft unter altona.info – /feed/ im Collect-Test bestätigen."
     },
     {
       "id": "hamburg_de_presse",
@@ -214,33 +214,33 @@
       "language": "de",
       "default_category": "stadtentwicklung",
       "official": true,
-      "enabled": true,
+      "enabled": false,
       "interval_minutes": 60,
-      "notes": "KANDIDAT: Pressemitteilungen der Freien und Hansestadt Hamburg. RSS-URL in Phase 0 verifizieren/ersetzen."
+      "notes": "DEAKTIVIERT (Phase 0): kein RSS-Feed gefunden (hamburg.de ohne RSS). Erneut prüfen, sobald ein Feed angeboten wird."
     },
     {
       "id": "ln_stormarn",
       "name": "Lübecker Nachrichten – Stormarn",
-      "url": "https://www.ln-online.de/lokales/stormarn/",
+      "url": "https://www.ln-online.de/arc/outboundfeeds/rss/stormarn/",
       "type": "rss",
       "language": "de",
       "default_category": "nachrichten",
       "official": false,
       "enabled": true,
       "interval_minutes": 60,
-      "notes": "KANDIDAT: LN-Lokalausgabe Stormarn (Ahrensburg, Reinbek, Barsbüttel, Glinde). RSS-URL in Phase 0 verifizieren."
+      "notes": "Arc-Outboundfeed vermutet (Muster lt. LN-Hilfeseite: /arc/outboundfeeds/rss/...) – Collect-Test muss bestätigen (Bot-Schutz/403 möglich)."
     },
     {
       "id": "stader_tageblatt",
       "name": "Stader Tageblatt",
-      "url": "https://www.tageblatt.de/lokales/",
+      "url": "https://www.tageblatt.de/feed/6-lokales.xml",
       "type": "rss",
       "language": "de",
       "default_category": "nachrichten",
       "official": false,
       "enabled": true,
       "interval_minutes": 60,
-      "notes": "KANDIDAT: Lokalnachrichten aus Stade und Buxtehude. RSS-URL in Phase 0 verifizieren."
+      "notes": "Dokumentierter Tageblatt-Feed /feed/6-lokales.xml (Lokales) – Collect-Test muss bestätigen (alter Pfad, ggf. abgeschaltet)."
     },
     {
       "id": "altona93",
@@ -276,7 +276,7 @@
       "official": false,
       "enabled": true,
       "interval_minutes": 60,
-      "notes": "KANDIDAT: Basketballclub Hamburg Towers, WordPress-typischer /feed/-Pfad – in Phase 0 verifizieren."
+      "notes": "www-Variante der Domain (ohne www: Network unreachable im Live-Lauf) – Collect-Test muss bestätigen."
     },
     {
       "id": "thalia_theater",
@@ -286,9 +286,9 @@
       "language": "de",
       "default_category": "kultur",
       "official": false,
-      "enabled": true,
+      "enabled": false,
       "interval_minutes": 60,
-      "notes": "KANDIDAT: Spielplan/News des Thalia Theaters – /feed/ in Phase 0 verifizieren."
+      "notes": "DEAKTIVIERT (Phase 0): kein RSS-Feed gefunden (Spielplan nur auf der Website). Erneut prüfen, sobald ein Feed angeboten wird."
     },
     {
       "id": "kampnagel",
@@ -298,9 +298,9 @@
       "language": "de",
       "default_category": "kultur",
       "official": false,
-      "enabled": true,
+      "enabled": false,
       "interval_minutes": 60,
-      "notes": "KANDIDAT: Programm von Kampnagel (Winterhude) – /feed/ in Phase 0 verifizieren."
+      "notes": "DEAKTIVIERT (Phase 0): kein RSS-Feed gefunden (Programm nur auf der Website). Erneut prüfen, sobald ein Feed angeboten wird."
     },
     {
       "id": "hamburger_kunsthalle",
@@ -310,33 +310,33 @@
       "language": "de",
       "default_category": "kultur",
       "official": false,
-      "enabled": true,
+      "enabled": false,
       "interval_minutes": 60,
-      "notes": "KANDIDAT: News der Hamburger Kunsthalle – /feed/ in Phase 0 verifizieren."
+      "notes": "DEAKTIVIERT (Phase 0): kein RSS-Feed gefunden (nur Newsletter). Erneut prüfen, sobald ein Feed angeboten wird."
     },
     {
       "id": "ln_bergedorf",
       "name": "Lübecker Nachrichten – Bergedorf",
-      "url": "https://www.ln-online.de/lokales/bergedorf/",
+      "url": "https://www.ln-online.de/arc/outboundfeeds/rss/bergedorf/",
       "type": "rss",
       "language": "de",
       "default_category": "nachrichten",
       "official": false,
       "enabled": true,
       "interval_minutes": 60,
-      "notes": "KANDIDAT: LN-Lokalausgabe Bergedorf – RSS-URL in Phase 0 verifizieren."
+      "notes": "Arc-Outboundfeed vermutet (Muster lt. LN-Hilfeseite) – Collect-Test muss bestätigen (Bot-Schutz/403 möglich)."
     },
     {
       "id": "winsener_anzeiger",
       "name": "Winsener Anzeiger",
-      "url": "https://www.winsener-anzeiger.de/feed/",
+      "url": "https://www.landeszeitung.de/arc/outboundfeeds/rss/winsen/",
       "type": "rss",
       "language": "de",
       "default_category": "nachrichten",
       "official": false,
       "enabled": true,
       "interval_minutes": 60,
-      "notes": "KANDIDAT: Lokalnachrichten für Winsen (Luhe) und Südregion – /feed/ in Phase 0 verifizieren."
+      "notes": "Winsener Anzeiger gehört zur Landeszeitung (LZ/WA, Arc-System): Outboundfeed der Sektion Winsen vermutet – Collect-Test muss bestätigen."
     },
     {
       "id": "radio_hamburg",
@@ -346,33 +346,33 @@
       "language": "de",
       "default_category": "nachrichten",
       "official": false,
-      "enabled": true,
+      "enabled": false,
       "interval_minutes": 30,
-      "notes": "KANDIDAT: Nachrichten von Radio Hamburg – /feed/ in Phase 0 verifizieren."
+      "notes": "DEAKTIVIERT (Phase 0): kein Artikel-RSS gefunden (nur Nachrichten-Podcast/Audio). Erneut prüfen, sobald ein Feed angeboten wird."
     },
     {
       "id": "bild_hamburg",
       "name": "Bild Hamburg",
-      "url": "https://www.bild.de/rss/hamburg/index.xml",
+      "url": "https://rss.bild.de/bild-hamburg.xml",
       "type": "rss",
       "language": "de",
       "default_category": "nachrichten",
       "official": false,
       "enabled": true,
       "interval_minutes": 30,
-      "notes": "KANDIDAT: BILD-Regionalausgabe Hamburg – RSS-URL in Phase 0 verifizieren."
+      "notes": "BILD-Regionalfeed rss.bild.de/bild-hamburg.xml (in mehreren Feed-Verzeichnissen gelistet) – Collect-Test muss 200 + Einträge bestätigen."
     },
     {
       "id": "ndr_kultur",
       "name": "NDR Kultur",
-      "url": "https://www.ndr.de/kultur/rss/index.xml",
+      "url": "https://www.ndr.de/kultur/index~rss2.xml",
       "type": "rss",
       "language": "de",
       "default_category": "kultur",
       "official": false,
       "enabled": true,
       "interval_minutes": 60,
-      "notes": "KANDIDAT: Kulturangebot des NDR – RSS-URL in Phase 0 verifizieren."
+      "notes": "Offizielle RSS-Liste von ndr.de (Service: RSS-NDR-Schlagzeilen): Kultur-Feed index~rss2.xml – gleiches Muster wie der live funktionierende Hamburg-Feed."
     },
     {
       "id": "fink_hamburg",
@@ -394,9 +394,9 @@
       "language": "de",
       "default_category": "veranstaltungen",
       "official": true,
-      "enabled": true,
+      "enabled": false,
       "interval_minutes": 60,
-      "notes": "KANDIDAT (amtlich): Veranstaltungskalender der Stadt Hamburg – /feed/ in Phase 0 verifizieren."
+      "notes": "DEAKTIVIERT (Phase 0): kein RSS-Feed gefunden (hamburg.de ohne RSS). Erneut prüfen, sobald ein Feed angeboten wird."
     }
   ]
 }
