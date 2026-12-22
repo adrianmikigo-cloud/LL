@@ -23,14 +23,25 @@ _ORIGIN_RANK = {"manual": 0, "rss": 1, "api": 1, "fixture": 3}
 _OPTIONAL_FIELDS = ("image_credit", "author", "image_url", "updated_at", "guid", "event_start", "lat", "lng", "tags")
 
 
+def _fetched_ts(item: dict) -> float:
+    raw = item.get("fetched_at") or ""
+    try:
+        from datetime import datetime
+        return datetime.fromisoformat(str(raw).replace("Z", "+00:00")).timestamp()
+    except Exception:
+        return 0.0
+
+
 def _rank(item: dict) -> tuple:
     # Tiebreaker: vollständigere Datensätze gewinnen (z. B. frisch geholte
-    # Einträge mit Bildnachweis schlagen den gespeicherten Bestand ohne).
+    # Einträge mit Bildnachweis schlagen den gespeicherten Bestand ohne);
+    # danach entscheidet Aktualität (jüngerer Abruf gewinnt).
     completeness = sum(1 for k in _OPTIONAL_FIELDS if item.get(k))
     return (
         0 if item.get("status") == "official" else 1,
         _ORIGIN_RANK.get(item.get("content_origin", "rss"), 2),
         -completeness,
+        -_fetched_ts(item),
     )
 
 
