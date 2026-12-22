@@ -187,10 +187,24 @@ Dokładne liczby (status, mediana znaków, pola) dla każdej rundy zdejmowano so
 diagnostycznymi z GitHub Actions; tabele rund I–II powyżej, runda III w kompletnej
 liście poniżej (wiersze z rundy III są w niej oznaczone oceną).
 
-## Kompletna lista działających RSS (I–III tury)
+## IV tura — nowe kandydatury (2026-12-22)
+
+30 kolejnych kandydatów; 14 feedów działa. Pełne/długie teksty w feedzie dodatkowo:
+**One Useful Thing (Substack, mediana 11 188 znaków)**, Guardian Science (728),
+Guardian Environment (854), Guardian Lifeandstyle (925), Guardian Music (1 509),
+Lifeline (608, DE — pierwszy działający DE kanał Smart Life).
+Ekstrakcja OK: Chip.de (DE), BasicThinking (DE), The Rundown AI, BBC Science,
+NASA APOD, Wissenschaft.de (DE), CleanTechnica, Interia Muzyka (PL).
+Odrzucone: Netzwelt/MIT News/MPG/DLR/ADAC/NetDoktor/Smaker/PoradnikZdrowie/
+Antyradio/Kerrang (404), Stanford News/Herz für Tiere/Swiat-Zwierzat.pl/
+Import AI (403/401), NPR Health (404 przy tym ID).
+
+## Kompletna lista działających RSS (I–IV tury)
 
 ### AI WORLD
 
+- BasicThinking (DE) — https://www.basicthinking.de/feed · ekstrakcja OK
+- Chip.de (DE) — https://www.chip.de/rss/chip_komplett.xml · ekstrakcja OK
 - Golem.de (DE) — https://rss.golem.de/rss.php?feed=RSS2.0 · ekstrakcja OK
 - heise online (atom) (DE) — https://www.heise.de/newsticker/heise-atom.xml · ekstrakcja OK
 - t3n (DE) — https://t3n.de/rss.xml · feed OK, artykuł niezweryfikowany
@@ -199,9 +213,11 @@ liście poniżej (wiersze z rundy III są w niej oznaczone oceną).
 - How-To Geek (EN) — https://feeds.howtogeek.com/howtogeek · ekstrakcja OK
 - Hugging Face Blog (EN) — https://huggingface.co/blog/feed.xml · ekstrakcja OK
 - MIT Technology Review (EN) — https://www.technologyreview.com/feed/ · pełny/długi tekst w feedzie
+- One Useful Thing (Substack) (EN) — https://www.oneusefulthing.org/feed · pełny/długi tekst w feedzie
 - Rest of World (EN) — https://restofworld.org/feed/ · ekstrakcja OK
 - Slashdot (EN) — https://slashdot.org/index.rss · pełny/długi tekst w feedzie
 - TechCrunch (EN) — https://techcrunch.com/feed/ · ekstrakcja OK
+- The Rundown AI (Substack) (EN) — https://www.therundown.ai/feed · ekstrakcja OK
 - The Verge (EN) — https://www.theverge.com/rss/index.xml · ekstrakcja OK
 - Wired (EN) — https://www.wired.com/feed/rss · ekstrakcja OK
 - Antyweb (PL) — https://antyweb.pl/feed · ekstrakcja OK
@@ -213,12 +229,16 @@ liście poniżej (wiersze z rundy III są w niej oznaczone oceną).
 
 - scinexx (DE) — https://www.scinexx.de/feed/ · pełny/długi tekst w feedzie
 - Spektrum.de (DE) — https://www.spektrum.de/alias/rss/spektrum-de-rss-feed/996406 · feed OK, artykuł niezweryfikowany
+- Wissenschaft.de (DE) — https://www.wissenschaft.de/feed · ekstrakcja OK
 - Archaeology.org (EN) — https://www.archaeology.org/feed/ · pełny/długi tekst w feedzie
 - Ars Technica Science (EN) — https://feeds.arstechnica.com/arstechnica/science · pełny/długi tekst w feedzie
+- BBC Science (EN) — https://feeds.bbci.co.uk/news/science_and_environment/rss.xml · ekstrakcja OK
 - Big Think (EN) — https://bigthink.com/feed/ · pełny/długi tekst w feedzie
 - EarthSky (EN) — https://earthsky.org/feed · pełny/długi tekst w feedzie
+- Guardian Science (EN) — https://www.theguardian.com/science/rss · pełny/długi tekst w feedzie
 - Live Science (EN) — https://www.livescience.com/feeds.xml · pełny/długi tekst w feedzie
 - Mental Floss (EN) — https://www.mentalfloss.com/rss.xml · ekstrakcja OK
+- NASA APOD (EN) — https://apod.nasa.gov/apod.rss · ekstrakcja OK
 - Phys.org Biology (EN) — https://phys.org/rss-feed/breaking/biology-news/ · feed OK, artykuł blokada
 - Phys.org Ecology (EN) — https://phys.org/rss-feed/biology-news/ecology/ · feed OK, artykuł blokada
 - Science News (EN) — https://www.sciencenews.org/feed · feed OK, artykuł blokada
@@ -234,6 +254,7 @@ liście poniżej (wiersze z rundy III są w niej oznaczone oceną).
 - Catster (EN) — https://www.catster.com/feed · ekstrakcja OK
 - Dogster (EN) — https://www.dogster.com/feed · ekstrakcja OK
 - Earth.com (EN) — https://www.earth.com/feed/ · pełny/długi tekst w feedzie
+- Guardian Environment (EN) — https://www.theguardian.com/environment/rss · pełny/długi tekst w feedzie
 - Mongabay (EN) — https://news.mongabay.com/feed/ · pełny/długi tekst w feedzie
 - PetMD (EN) — https://www.petmd.com/feed · feed OK, artykuł niezweryfikowany
 - The Dodo (EN) — https://www.thedodo.com/feed · ekstrakcja OK
@@ -245,6 +266,7 @@ liście poniżej (wiersze z rundy III są w niej oznaczone oceną).
 - ecomento (DE) — https://ecomento.de/feed/ · feed OK, artykuł niezweryfikowany
 - Elektroauto-News (DE) — https://www.elektroauto-news.net/feed · pełny/długi tekst w feedzie
 - Car and Driver (EN) — https://www.caranddriver.com/rss/all.xml · ekstrakcja OK
+- CleanTechnica (EN) — https://cleantechnica.com/feed/ · ekstrakcja OK
 - Electrek (EN) — https://electrek.co/feed/ · ekstrakcja OK
 - InsideEVs (EN) — https://insideevs.com/rss/ · feed OK, artykuł niezweryfikowany
 - Jalopnik (EN) — https://jalopnik.com/rss · ekstrakcja OK
@@ -255,6 +277,8 @@ liście poniżej (wiersze z rundy III są w niej oznaczone oceną).
 
 ### SMART LIFE
 
+- Lifeline (DE) — https://www.lifeline.de/rss · pełny/długi tekst w feedzie
+- Guardian Lifeandstyle (EN) — https://www.theguardian.com/lifeandstyle/rss · pełny/długi tekst w feedzie
 - Lifehacker (EN) — https://lifehacker.com/feed · pełny/długi tekst w feedzie
 - The Penny Hoarder (EN) — https://www.thepennyhoarder.com/feed/ · feed OK, artykuł niezweryfikowany
 - Well+Good (EN) — https://www.wellandgood.com/feed/ · ekstrakcja OK
@@ -266,6 +290,7 @@ liście poniżej (wiersze z rundy III są w niej oznaczone oceną).
 
 - Billboard (EN) — https://www.billboard.com/feed/ · pełny/długi tekst w feedzie
 - BrooklynVegan (EN) — https://www.brooklynvegan.com/feed/ · pełny/długi tekst w feedzie
+- Guardian Music (EN) — https://www.theguardian.com/music/rss · pełny/długi tekst w feedzie
 - Koreaboo (EN) — https://www.koreaboo.com/feed/ · ekstrakcja OK
 - NME (EN) — https://www.nme.com/feed · pełny/długi tekst w feedzie
 - Pitchfork (main) (EN) — https://pitchfork.com/feed/rss · ekstrakcja OK
@@ -273,6 +298,7 @@ liście poniżej (wiersze z rundy III są w niej oznaczone oceną).
 - Soompi (EN) — https://www.soompi.com/feed · ekstrakcja OK
 - Stereogum (EN) — https://www.stereogum.com/feed/ · ekstrakcja OK
 - CGM (PL) — https://www.cgm.pl/feed · ekstrakcja OK
+- Interia Muzyka (PL) — https://muzyka.interia.pl/feed · ekstrakcja OK
 
 Następny krok (opcjonalnie): zamienić ten katalog w przeszukiwalną stronę portalu
 (filtrowanie po marce/języku/ocenie) — dane są już w formacie tabeli powyżej.
