@@ -700,9 +700,9 @@
       "default_category": "nachrichten",
       "region": "kociewie",
       "official": false,
-      "enabled": true,
+      "enabled": false,
       "interval_minutes": 60,
-      "notes": "Nachrichtenportal fuer Starogard Gdanski, Kreis Starogard und Tczew (Kociewie). RSS mit Volltexten; per fetch_page am 22.12.2026 verifiziert (aktuelle Eintraege). WAF blockt Bot-UA von GitHub-IPs (403) -> Browser-UA pro Quelle.",
+      "notes": "Nachrichtenportal fuer Starogard Gdanski, Kreis Starogard und Tczew (Kociewie). RSS mit Volltexten; per fetch_page am 22.12.2026 verifiziert (aktuelle Eintraege). WAF blockt Bot-UA von GitHub-IPs (403) -> Browser-UA pro Quelle. AKTUALIZACJA 22.12.2026: WAF blokuje siec GitHub Actions (403, takze z Browser-UA) -> deaktiviert; Feed ist oeffentlich erreichbar, Re-Aktivierung moeglich falls sich die WAF-Regeln aendern.",
       "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
     },
     {
