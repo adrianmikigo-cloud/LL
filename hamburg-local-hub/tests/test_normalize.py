@@ -181,3 +181,89 @@ def test_description_fallback_from_content(places, categories):
     assert item is not None
     assert item["description"] and "Ein langer Artikeltext" in item["description"]
     assert item["content_text"] and "Ein langer Artikeltext" in item["content_text"]
+
+
+def _event_item(places, categories, *, title, category, fetched="2026-12-22T10:00:00+00:00", summary=None):
+    from datetime import datetime
+    entry = {
+        "title": title,
+        "link": "https://example.de/termin/1",
+        "summary": summary,
+        "published": "Mon, 21 Dec 2026 10:00:00 GMT",
+    }
+    source = {"id": "demo", "name": "Demo", "default_category": category, "language": "de"}
+    return normalize_entry(
+        entry, source, fetched_at=datetime.fromisoformat(fetched),
+        places=places, categories=categories, retention_days=60, content_origin="fixture",
+    )
+
+
+def test_event_start_from_title_numeric_yearless_with_time(places, categories):
+    # Kultur-Hamburg-Format: "Di. 22.12. · 18:30 Uhr: ..." (Berlin-Zeit -> UTC)
+    item = _event_item(
+        places, categories,
+        title="Di. 22.12. · 18:30 Uhr: Tanzabend im Kulturhaus",
+        category="veranstaltungen",
+    )
+    assert item is not None
+    assert item["event_start"] == "2026-12-22T17:30:00Z"
+
+
+def test_event_start_month_name_yearless_rollover_to_next_year(places, categories):
+    item = _event_item(
+        places, categories,
+        title="Konzert am 5. Januar im Kulturhaus",
+        category="kultur",
+    )
+    assert item is not None
+    # 5.1. liegt beim Fetch am 22.12. mehr als 60 Tage in der Vergangenheit -> naechstes Jahr
+    assert item["event_start"] == "2027-01-04T23:00:00Z"
+
+
+def test_event_start_month_name_with_year_and_time(places, categories):
+    item = _event_item(
+        places, categories,
+        title="Konzert am 5. Januar 2027, 20:00 Uhr im Kulturhaus",
+        category="kultur",
+    )
+    assert item is not None
+    assert item["event_start"] == "2027-01-05T19:00:00Z"
+
+
+def test_event_start_past_within_window_keeps_year(places, categories):
+    item = _event_item(
+        places, categories,
+        title="Rueckblick: Konzert am 20. Dezember 2026",
+        category="kultur",
+    )
+    assert item is not None
+    assert item["event_start"] == "2026-12-19T23:00:00Z"
+
+
+def test_event_start_none_for_news_and_invalid_date(places, categories):
+    news_item = _event_item(
+        places, categories,
+        title="Di. 22.12. · 18:30 Uhr: Treffen im Buergerhaus",
+        category="nachrichten",
+    )
+    assert news_item is not None
+    assert news_item["event_start"] is None
+
+    invalid = _event_item(
+        places, categories,
+        title="Termin am 32.12.2026 im Kulturhaus",
+        category="veranstaltungen",
+    )
+    assert invalid is not None
+    assert invalid["event_start"] is None
+
+
+def test_event_start_from_description_when_title_has_none(places, categories):
+    item = _event_item(
+        places, categories,
+        title="Fussball: Heimspiel am Samstag",
+        category="sport",
+        summary="Das naechste Heimspiel findet am 27.12.2026 um 15:30 Uhr statt.",
+    )
+    assert item is not None
+    assert item["event_start"] == "2026-12-27T14:30:00Z"

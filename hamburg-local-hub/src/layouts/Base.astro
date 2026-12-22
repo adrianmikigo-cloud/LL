@@ -49,6 +49,7 @@ const themes = [
         </a>
         <nav class="main-nav" aria-label="Bereiche">
           {categories.map((c) => <a href={withBase(c.slug)}>{c.label_de}</a>)}
+          <a href={withBase('termine')}>📅 Zukünftige Termine</a>
           <a href={withBase('kalender')}>📅 Kalender</a>
           <a href={withBase('quellen')}>Quellen</a>
           <a href={withBase('ueber')}>Über uns</a>

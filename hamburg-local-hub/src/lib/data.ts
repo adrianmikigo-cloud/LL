@@ -149,6 +149,33 @@ export const categoryLabel = (slug: string) =>
 export const byCategory = (slug: string) =>
   items.filter((i) => i.category === slug);
 
+const berlinDateFmt = new Intl.DateTimeFormat('en-CA', {
+  timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit',
+});
+/** Heutiges Datum (Europe/Berlin) als YYYY-MM-DD. */
+export const berlinToday = () => berlinDateFmt.format(new Date());
+/** Kalenderdatum (Europe/Berlin) eines ISO-Zeitpunkts, z. B. fuer Termin-Vergleiche. */
+export const berlinDateOf = (iso: string | null | undefined): string | null =>
+  iso ? berlinDateFmt.format(new Date(iso)) : null;
+
+export const EVENT_CATEGORIES = ['veranstaltungen', 'kultur', 'sport'];
+
+/**
+ * Nur zukuenftige Termine: Eintraege der Event-Kategorien mit erkanntem
+ * event_start ab heute (Berliner Datum), aufsteigend nach Termin sortiert.
+ * "Nur Quelle"-Meldungen ohne Datum gehoeren nicht hierher, sondern in ihre
+ * Bereiche (Nachrichten/Polizei bleiben unveraendert).
+ */
+export const upcomingEvents: Item[] = items
+  .filter((i) => {
+    if (!i.event_start || !EVENT_CATEGORIES.includes(i.category)) return false;
+    const d = berlinDateOf(i.event_start);
+    return d !== null && d >= berlinToday();
+  })
+  .sort((a, b) =>
+    (a.event_start ?? '').localeCompare(b.event_start ?? '') ||
+    sortKey(b).localeCompare(sortKey(a)));
+
 export const withCoords = items.filter((i) => i.lat != null && i.lng != null);
 
 export const statusBySourceId = new Map<string, any>(

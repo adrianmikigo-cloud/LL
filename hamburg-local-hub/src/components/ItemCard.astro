@@ -15,6 +15,7 @@ const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
   data-category={item.category}
   data-source={item.source_id}
   data-archived={item.archived ? 'true' : 'false'}
+  data-event-start={item.event_start ?? ''}
 >
   <div class="card-top">
     <a class="badge badge-cat" href={`${base}/${item.category}`}>
@@ -39,6 +40,7 @@ const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
   {item.description && <p class="card-desc">{item.description}</p>}
   <ul class="card-meta">
     <li>📍 {item.location ? item.location : 'Region nicht angegeben'}</li>
+    {item.event_start && <li>📅 {formatDateTime(item.event_start)}</li>}
     <li>🕒 {formatDateTime(item.published_at)}</li>
     <li>Quelle: <a href={`${base}/quelle/${item.source_id}`}>{item.source_name}</a></li>
   </ul>

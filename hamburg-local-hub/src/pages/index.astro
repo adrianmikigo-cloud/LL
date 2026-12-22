@@ -3,15 +3,15 @@ import Base from '../layouts/Base.astro';
 import ItemCard from '../components/ItemCard.astro';
 import MapHamburg from '../components/MapHamburg.astro';
 import Calendar from '../components/Calendar.astro';
-import { items, categories, byCategory, places, status, formatDate, sources, sourceCount, regionList, regionBySlug, regionEnabledSourceCount, regionItemCount } from '../lib/data';
+import { items, categories, byCategory, places, status, formatDate, sources, sourceCount, regionList, regionBySlug, regionEnabledSourceCount, regionItemCount, upcomingEvents } from '../lib/data';
 
 const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
 const withBase = (p: string) => `${base}/${p.replace(/^\/+/, '')}`;
 
 const alerts = byCategory('polizei');
 const news = byCategory('nachrichten');
-const events = byCategory('veranstaltungen');
 const culture = byCategory('kultur');
+const sport = byCategory('sport');
 const sourcesOk = (status?.sources ?? []).filter((s: any) => s.status === 'ok' || s.status === 'skipped_not_due').length;
 const sourcesTotal = (status?.sources ?? []).length;
 const locationsKnown = new Set(items.map((i) => i.location).filter(Boolean)).size;
@@ -99,17 +99,40 @@ const featuredRegions = featuredRegionSlugs
       )}
     </section>
 
-    <section class="sec-events" aria-labelledby="events-h">
+    <section class="sec-upcoming" aria-labelledby="upcoming-h">
       <div class="section-head">
-        <h2 id="events-h">🎉 Veranstaltungen &amp; Kultur</h2>
-        <a href={withBase('veranstaltungen')}>Alle Veranstaltungen →</a>
+        <h2 id="upcoming-h">📅 Nächste Termine – nur zukünftig</h2>
+        <a href={withBase('termine')}>Alle zukünftigen Termine →</a>
+        <p>Veranstaltungen, Kultur und Sport mit erkanntem Termin ab heute, nach Datum sortiert. Nachrichten und Polizei bleiben in ihren eigenen Bereichen oben.</p>
       </div>
-      {(events.length || culture.length) ? (
-        <div class="grid">
-          {[...events, ...culture].slice(0, 6).map((item) => <ItemCard item={item} />)}
-        </div>
+      {upcomingEvents.length ? (
+        <div class="grid">{upcomingEvents.slice(0, 6).map((item) => <ItemCard item={item} />)}</div>
       ) : (
-        <div class="empty-state">Noch keine Veranstaltungen eingetragen.</div>
+        <div class="empty-state">Aktuell keine zukünftigen Termine mit Datum. Sobald ein Termin im Feed steht, erscheint er hier automatisch.</div>
+      )}
+    </section>
+
+    <section class="sec-culture" aria-labelledby="culture-h">
+      <div class="section-head">
+        <h2 id="culture-h">🎭 Kultur</h2>
+        <a href={withBase('kultur')}>Alle Kultur-Einträge →</a>
+      </div>
+      {culture.length ? (
+        <div class="grid">{culture.slice(0, 6).map((item) => <ItemCard item={item} />)}</div>
+      ) : (
+        <div class="empty-state">Noch keine Kultur-Einträge eingetragen.</div>
+      )}
+    </section>
+
+    <section class="sec-sport" aria-labelledby="sport-h">
+      <div class="section-head">
+        <h2 id="sport-h">⚽ Sport</h2>
+        <a href={withBase('sport')}>Alle Sport-Einträge →</a>
+      </div>
+      {sport.length ? (
+        <div class="grid">{sport.slice(0, 6).map((item) => <ItemCard item={item} />)}</div>
+      ) : (
+        <div class="empty-state">Noch keine Sport-Einträge eingetragen.</div>
       )}
     </section>
 
@@ -141,6 +164,10 @@ const featuredRegions = featuredRegionSlugs
         <p>Stöbere nach Bereich oder entdecke die abgedeckten Stadtteile und Orte.</p>
       </div>
       <div class="directory-grid">
+        <a class="directory-tile" href={withBase('termine')}>
+          <strong>📅 Zukünftige Termine</strong>
+          <span>{upcomingEvents.length} Termine ab heute (Veranstaltungen, Kultur, Sport)</span>
+        </a>
         {categories.map((c) => (
           <a class="directory-tile" href={withBase(c.slug)}>
             <strong>{c.icon} {c.label_de}</strong>
