@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-22T07:19:52.438385Z",
+  "generated_at": "2026-12-22T07:35:57.715516Z",
   "mode": "live",
-  "archive_items": 237,
+  "archive_items": 242,
   "sources": [
     {
       "id": "ndr_hamburg",
@@ -9,11 +9,11 @@
       "url": "https://www.ndr.de/nachrichten/hamburg/index~rss2.xml",
       "category": "nachrichten",
       "interval_minutes": 30,
-      "last_attempt_at": null,
-      "last_success_at": "2026-12-22T07:03:45.173065Z",
+      "last_attempt_at": "2026-12-22T07:35:57.715516Z",
+      "last_success_at": "2026-12-22T07:35:57.715516Z",
       "last_error": null,
-      "items_fetched": 0,
-      "status": "skipped_not_due"
+      "items_fetched": 65,
+      "status": "ok"
     },
     {
       "id": "abendblatt_hamburg",
@@ -21,11 +21,11 @@
       "url": "https://www.abendblatt.de/hamburg/rss",
       "category": "nachrichten",
       "interval_minutes": 30,
-      "last_attempt_at": null,
-      "last_success_at": "2026-12-22T07:03:45.173065Z",
+      "last_attempt_at": "2026-12-22T07:35:57.715516Z",
+      "last_success_at": "2026-12-22T07:35:57.715516Z",
       "last_error": null,
-      "items_fetched": 0,
-      "status": "skipped_not_due"
+      "items_fetched": 100,
+      "status": "ok"
     },
     {
       "id": "kultur_hamburg_veranstaltungen",
@@ -57,8 +57,8 @@
       "url": "https://www.presseportal.de/rss/dienststelle_6337.rss2",
       "category": "polizei",
       "interval_minutes": 15,
-      "last_attempt_at": "2026-12-22T07:19:52.438385Z",
-      "last_success_at": "2026-12-22T07:19:52.438385Z",
+      "last_attempt_at": "2026-12-22T07:35:57.715516Z",
+      "last_success_at": "2026-12-22T07:35:57.715516Z",
       "last_error": null,
       "items_fetched": 15,
       "status": "ok"
@@ -69,11 +69,11 @@
       "url": "https://www.mopo.de/feed/index.rss",
       "category": "nachrichten",
       "interval_minutes": 30,
-      "last_attempt_at": null,
-      "last_success_at": "2026-12-22T07:03:45.173065Z",
+      "last_attempt_at": "2026-12-22T07:35:57.715516Z",
+      "last_success_at": "2026-12-22T07:35:57.715516Z",
       "last_error": null,
-      "items_fetched": 0,
-      "status": "skipped_not_due"
+      "items_fetched": 80,
+      "status": "ok"
     },
     {
       "id": "eimsbuetteler_nachrichten",
@@ -177,11 +177,11 @@
       "url": "https://www.bild.de/feed/regional-hamburg.xml",
       "category": "nachrichten",
       "interval_minutes": 30,
-      "last_attempt_at": null,
-      "last_success_at": "2026-12-22T07:03:45.173065Z",
+      "last_attempt_at": "2026-12-22T07:35:57.715516Z",
+      "last_success_at": "2026-12-22T07:35:57.715516Z",
       "last_error": null,
-      "items_fetched": 0,
-      "status": "skipped_not_due"
+      "items_fetched": 50,
+      "status": "ok"
     },
     {
       "id": "ndr_kultur",
@@ -225,8 +225,8 @@
       "url": "https://www.presseportal.de/rss/dienststelle_82522.rss2",
       "category": "polizei",
       "interval_minutes": 15,
-      "last_attempt_at": "2026-12-22T07:19:52.438385Z",
-      "last_success_at": "2026-12-22T07:19:52.438385Z",
+      "last_attempt_at": "2026-12-22T07:35:57.715516Z",
+      "last_success_at": "2026-12-22T07:35:57.715516Z",
       "last_error": null,
       "items_fetched": 15,
       "status": "ok"
@@ -237,11 +237,11 @@
       "url": "https://www.ln-online.de/arc/outboundfeeds/rss/category/lokales/luebeck/",
       "category": "nachrichten",
       "interval_minutes": 60,
-      "last_attempt_at": "2026-12-22T07:19:52.438385Z",
+      "last_attempt_at": null,
       "last_success_at": "2026-12-22T07:19:52.438385Z",
       "last_error": null,
-      "items_fetched": 24,
-      "status": "ok"
+      "items_fetched": 0,
+      "status": "skipped_not_due"
     },
     {
       "id": "ln_herzogtum_lauenburg",
@@ -249,11 +249,11 @@
       "url": "https://www.ln-online.de/arc/outboundfeeds/rss/category/lokales/herzogtum-lauenburg/",
       "category": "nachrichten",
       "interval_minutes": 60,
-      "last_attempt_at": "2026-12-22T07:19:52.438385Z",
+      "last_attempt_at": null,
       "last_success_at": "2026-12-22T07:19:52.438385Z",
       "last_error": null,
-      "items_fetched": 14,
-      "status": "ok"
+      "items_fetched": 0,
+      "status": "skipped_not_due"
     },
     {
       "id": "ln_ostholstein",
@@ -261,11 +261,11 @@
       "url": "https://www.ln-online.de/arc/outboundfeeds/rss/category/lokales/ostholstein/",
       "category": "nachrichten",
       "interval_minutes": 60,
-      "last_attempt_at": "2026-12-22T07:19:52.438385Z",
+      "last_attempt_at": null,
       "last_success_at": "2026-12-22T07:19:52.438385Z",
       "last_error": null,
-      "items_fetched": 15,
-      "status": "ok"
+      "items_fetched": 0,
+      "status": "skipped_not_due"
     },
     {
       "id": "kn_kiel",
@@ -273,11 +273,11 @@
       "url": "https://www.kn-online.de/arc/outboundfeeds/rss/category/lokales/kiel/",
       "category": "nachrichten",
       "interval_minutes": 60,
-      "last_attempt_at": "2026-12-22T07:19:52.438385Z",
+      "last_attempt_at": null,
       "last_success_at": "2026-12-22T07:19:52.438385Z",
       "last_error": null,
-      "items_fetched": 24,
-      "status": "ok"
+      "items_fetched": 0,
+      "status": "skipped_not_due"
     },
     {
       "id": "shz_kiel",
@@ -285,10 +285,34 @@
       "url": "https://www.shz.de/lokales/kiel/rss",
       "category": "nachrichten",
       "interval_minutes": 60,
-      "last_attempt_at": "2026-12-22T07:19:52.438385Z",
+      "last_attempt_at": null,
       "last_success_at": "2026-12-22T07:19:52.438385Z",
       "last_error": null,
+      "items_fetched": 0,
+      "status": "skipped_not_due"
+    },
+    {
+      "id": "shz_rendsburg",
+      "name": "SHZ – Rendsburg",
+      "url": "https://www.shz.de/lokales/rendsburg/rss",
+      "category": "nachrichten",
+      "interval_minutes": 60,
+      "last_attempt_at": "2026-12-22T07:35:57.715516Z",
+      "last_success_at": "2026-12-22T07:35:57.715516Z",
+      "last_error": null,
       "items_fetched": 11,
+      "status": "ok"
+    },
+    {
+      "id": "kn_ploen",
+      "name": "Kieler Nachrichten – Kreis Plön",
+      "url": "https://www.kn-online.de/arc/outboundfeeds/rss/category/lokales/ploen/",
+      "category": "nachrichten",
+      "interval_minutes": 60,
+      "last_attempt_at": "2026-12-22T07:35:57.715516Z",
+      "last_success_at": "2026-12-22T07:35:57.715516Z",
+      "last_error": null,
+      "items_fetched": 9,
       "status": "ok"
     },
     {
