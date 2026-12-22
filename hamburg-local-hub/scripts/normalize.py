@@ -594,6 +594,23 @@ def normalize_entry(entry: dict, source: dict, *, fetched_at: datetime,
     image_url = _extract_image_url(entry)
     image_width, image_height = _extract_image_dimensions(entry, image_url)
 
+    # Portal-Regel: nur Hauptbild + erste 400 Zeichen Text. Fuer neue
+    # Eintraege kann fetch_rss.py beides durch Werte von der Originalseite
+    # (og:image + Artikelanfang) ersetzen.
+    if content_text and len(content_text) > 400:
+        content_text = content_text[:400].rstrip()
+    if description and len(description) > 400:
+        description = description[:400].rstrip()
+    if image_url:
+        main_imgs = [im for im in images if im.get("url") == image_url]
+        images = main_imgs[:1] if main_imgs else [
+            {"url": image_url, "credit": _extract_image_credit(entry),
+             "width": image_width, "height": image_height}
+        ]
+    elif images:
+        images = images[:1]
+        image_url = images[0].get("url")
+
     return {
         "id": item_id,
         "title": title,
