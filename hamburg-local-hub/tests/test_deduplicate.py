@@ -47,3 +47,14 @@ def test_more_complete_duplicate_wins():
     kept, removed = deduplicate([old, new])
     assert len(kept) == 1 and removed == 1
     assert kept[0].get("image_credit") == "picture alliance"
+
+
+def test_newer_fetch_wins_on_equal_completeness():
+    old = make_item("n-2", "Neuigkeit", "https://x.de/2")
+    old["fetched_at"] = "2026-12-20T08:00:00+00:00"
+    new = make_item("n-2", "Neuigkeit", "https://x.de/2")
+    new["fetched_at"] = "2026-12-22T08:00:00+00:00"
+    new["title"] = "Neuigkeit (aktualisiert)"
+    kept, removed = deduplicate([old, new])
+    assert len(kept) == 1
+    assert kept[0]["title"] == "Neuigkeit (aktualisiert)"

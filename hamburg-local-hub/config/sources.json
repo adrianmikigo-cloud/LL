@@ -409,6 +409,18 @@
       "enabled": true,
       "interval_minutes": 60,
       "notes": "Arc-Basisfed der LZ (LZ/WA, RND-Mix inkl. Region Harburg/Buchholz/Winsen) – verifiziert am 22.12. via Fetch (aktuelle Einträge mit Autoren/Bildnachweisen). Ersetzt den leeren Winsen-Kategorie-Feed funktional mit ab."
+    },
+    {
+      "id": "presseportal_feuerwehr_hamburg",
+      "name": "Feuerwehr Hamburg (Presseportal)",
+      "url": "https://www.presseportal.de/rss/dienststelle_82522.rss2",
+      "type": "rss",
+      "language": "de",
+      "default_category": "polizei",
+      "official": true,
+      "enabled": true,
+      "interval_minutes": 15,
+      "notes": "Dienststelle 82522 = Feuerwehr Hamburg (FW-HH). Per fetch_page verifiziert 22.12.2026 (lebender Feed mit aktuellen Meldungen); Blaulicht-Kategorie wie Polizei."
     }
   ]
 }

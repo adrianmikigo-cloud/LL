@@ -159,7 +159,9 @@ def _credit_text(val) -> str | None:
                 return _credit_text(val[key])
         return None
     text = str(val).strip()
-    return text[:300] if text else None
+    if not text or re.fullmatch(r"[\s\-–—/\.]+", text):
+        return None  # Platzhalter wie "---" aus manchen Feeds verwerfen
+    return text[:300]
 
 
 def _extract_image_credit(entry: dict) -> str | None:

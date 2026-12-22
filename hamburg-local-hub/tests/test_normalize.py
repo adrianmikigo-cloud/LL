@@ -110,3 +110,4 @@ def test_status_rules():
     assert determine_status(official=False, description=None, published_at="2026-12-21T00:00:00Z", location="Altona") == "incomplete"
     assert determine_status(official=False, description="x", published_at=None, location="Altona") == "incomplete"
     assert determine_status(official=False, description="x", published_at="2026-12-21T00:00:00Z", location=None) == "incomplete"
+    assert _extract_image_credit({"media_credit": "---"}) is None
