@@ -99,7 +99,7 @@ ENRICH_MAX_PER_RUN = 50
 def enrich_new_items(new_items: list[dict], existing_ids: set,
                      sources_by_id: dict) -> int:
     """Neue Eintraege von der Originalseite anreichern: nur Hauptbild
-    (og:image) + erste 400 Zeichen des Artikels. Nur fuer Eintraege, die
+    (og:image) + vollstaendigen Artikeltext. Nur fuer Eintraege, die
     noch nicht im Bestand sind; gedeckelt pro Lauf. Fehler (403, Timeout)
     lassen die Feed-Werte unveraendert."""
     changed = 0
@@ -123,7 +123,7 @@ def enrich_new_items(new_items: list[dict], existing_ids: set,
     return changed
 
 
-BACKFILL_MAX_PER_RUN = 40
+BACKFILL_MAX_PER_RUN = 60
 ENRICH_MAX_ATTEMPTS = 2
 
 
@@ -132,19 +132,25 @@ def _item_text_len(item: dict) -> int:
 
 
 def select_backfill_candidates(items: list[dict], attempts: dict, cap: int) -> list[dict]:
-    """Zu kurze Bestandseintraege (< 400 Zeichen), neueste zuerst,
-    hoechstens ENRICH_MAX_ATTEMPTS Versuche pro Eintrag."""
+    """Bestandseintraege, deren Text noch nicht vollstaendig ist:
+    gekuerzte (genau 400 Zeichen, aus dem frueheren 400er-Regime) zuerst,
+    dann neueste. Eintraege mit mehr als 400 Zeichen sind bereits
+    vollstaendig. Hoechstens ENRICH_MAX_ATTEMPTS Versuche pro Eintrag."""
+    def _key(i):
+        truncated = 1 if _item_text_len(i) >= 400 else 0
+        return (truncated, i.get("published_at") or i.get("fetched_at") or "")
+
     cands = [i for i in items
-             if _item_text_len(i) < 400
+             if _item_text_len(i) <= 400
              and i.get("content_origin") != "fixture"
              and int(attempts.get(i.get("id"), 0)) < ENRICH_MAX_ATTEMPTS]
-    cands.sort(key=lambda i: (i.get("published_at") or i.get("fetched_at") or ""), reverse=True)
+    cands.sort(key=_key, reverse=True)
     return cands[:cap]
 
 
 def backfill_existing(items: list[dict], sources_by_id: dict, attempts: dict) -> int:
-    """Zu kurze Bestandseintraege vom Original auf bis zu 400 Zeichen
-    bringen. Jeder Versuch zaehlt (auch Fehlschlaege) – hoechstens 2 pro
+    """Bestandseintraege vom Original mit dem vollstaendigen Text
+    versorgen. Jeder Versuch zaehlt (auch Fehlschlaege) – hoechstens 2 pro
     Eintrag, damit blockierte Quellen die Warteschlange nicht blockieren."""
     changed = 0
     for item in select_backfill_candidates(items, attempts, BACKFILL_MAX_PER_RUN):

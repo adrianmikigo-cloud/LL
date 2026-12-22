@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Originalseite eines Eintrags: NUR das Hauptbild (og:image) und die
-ersten 400 Zeichen des Artikeltexts. Keine Logos, Header oder sonstige
-Grafiken, kein Volltext. Fehler (403/Timeout) -> (None, None), dann
-behaelt der Eintrag seine Feed-Werte."""
+"""Originalseite eines Eintrags: NUR das Hauptbild (og:image) und der
+vollstaendige Artikeltext. Keine Logos, Header oder sonstigen Grafiken.
+Fehler (403/Timeout) -> (None, None), dann behaelt der Eintrag seine
+Feed-Werte."""
 from __future__ import annotations
 
 import re
@@ -10,7 +10,6 @@ import urllib.parse
 import urllib.request
 from html.parser import HTMLParser
 
-MAX_CHARS = 400
 _MIN_TEXT = 80  # kuerzere Schnipsel (Paywall-Hinweise o. ae.) nicht uebernehmen
 _SKIP_TAGS = {"script", "style", "nav", "header", "footer", "aside",
               "form", "noscript", "button", "svg", "iframe"}
@@ -128,19 +127,18 @@ def _ldjson_article_body(parts: list[str]) -> str:
 
 
 def _pick_text(article: str, ldjson: str, main: str, body: str) -> str | None:
-    for text in (article, ldjson, main):
-        if len(text) >= MAX_CHARS:
-            return text[:MAX_CHARS].strip()
+    """Laengster der Kandidaten (article/JSON-LD/main) – der eigentliche
+    Artikeltext; Body nur als Notnagel. Rueckgabe: VOLLSTAENDIGER Text."""
     best = max((article, ldjson, main), key=len)
     if len(best) >= _MIN_TEXT:
-        return best[:MAX_CHARS].strip()
+        return best
     if len(body) >= _MIN_TEXT:
-        return body[:MAX_CHARS].strip()
+        return body
     return None
 
 
 def parse_article_html(html_text: str, base_url: str) -> tuple[str | None, str | None]:
-    """Gibt (hauptbild_url, erste_400_zeichen) zurueck; beides kann None sein."""
+    """Gibt (hauptbild_url, volltext) zurueck; beides kann None sein."""
     parser = ArticleParser()
     try:
         parser.feed(html_text or "")
@@ -157,7 +155,7 @@ def parse_article_html(html_text: str, base_url: str) -> tuple[str | None, str |
 
 
 def fetch_article_excerpt(url: str, user_agent: str, timeout: float = 10) -> tuple[str | None, str | None]:
-    """Laedt die Originalseite und gibt (Hauptbild, 400 Zeichen) zurueck.
+    """Laedt die Originalseite und gibt (Hauptbild, Volltext) zurueck.
     Jeder Fehler (403, Timeout, Parse) -> (None, None)."""
     if not url:
         return None, None

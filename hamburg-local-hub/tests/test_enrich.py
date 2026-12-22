@@ -15,23 +15,24 @@ HTML = """<html><head>
 </body></html>"""
 
 
-def test_only_main_image_and_first_400_chars():
+def test_only_main_image_and_full_text():
     img, text = parse_article_html(HTML, "https://example.de/nachricht/1")
     # og:image gewinnt (relativ aufgeloest) – keine anderen Grafiken/Logos
     assert img == "https://example.de/bilder/haupt.jpg"
-    assert text is not None and 350 < len(text) <= 400
+    # vollstaendiger Artikeltext (H1 + 200x "Wort"), nicht gekuerzt
+    assert text is not None and len(text) > 900
     assert text.startswith("Titel im Artikel")
     assert "KOPFZEILE" not in text
     assert "Navigation" not in text
     assert "Fusszeile" not in text
 
 
-def test_exact_400_and_fallbacks():
+def test_full_text_and_fallbacks():
     html = ('<meta name="twitter:image" content="https://cdn.example.de/t.jpg">'
             "<main><p>" + ("x" * 500) + "</p></main>")
     img, text = parse_article_html(html, "https://example.de/a")
     assert img == "https://cdn.example.de/t.jpg"  # twitter:image als Fallback
-    assert text == "x" * 400
+    assert text == "x" * 500
 
 
 def test_short_text_rejected():
@@ -47,7 +48,7 @@ def test_ldjson_body_used_when_article_short():
             "</script>")
     img, text = parse_article_html(html, "https://example.de/a")
     assert text is not None and text.startswith("Satz Satz")
-    assert len(text) <= 400
+    assert len(text) > 400  # voller JSON-LD-Text, keine Kappung
 
 
 def test_main_text_used_when_longer_than_article():
@@ -64,7 +65,9 @@ def test_backfill_selection_rules():
         {"id": "c", "content_text": "x" * 100, "published_at": "2026-12-22T00:00:00Z"},
         {"id": "d", "content_text": "x" * 50, "published_at": "2026-12-22T10:00:00Z"},
         {"id": "e", "description": "x" * 200, "published_at": "2026-12-21T10:00:00Z"},
+        {"id": "f", "content_text": "x" * 400, "published_at": "2026-12-20T10:00:00Z"},
     ]
     got = [i["id"] for i in select_backfill_candidates(items, {"c": 2}, cap=40)]
-    assert got == ["d", "e"]  # lang/fixture/2-Versuche raus, neueste zuerst
-    assert [i["id"] for i in select_backfill_candidates(items, {"c": 2}, cap=1)] == ["d"]
+    # gekuerzte (genau 400) zuerst, dann neueste; voll/fixture/2-Versuche raus
+    assert got == ["f", "d", "e"]
+    assert [i["id"] for i in select_backfill_candidates(items, {"c": 2}, cap=1)] == ["f"]
