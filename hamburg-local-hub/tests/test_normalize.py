@@ -119,7 +119,7 @@ def test_normalize_entry_extracts_all_feed_fields(places, categories):
         "title": "Große Meldung aus Hamburg",
         "link": "https://example.de/meldung",
         "summary": "Kurze Zusammenfassung.",
-        "content": [{"type": "text/html", "value": "<p>Absatz eins mit <b>Detail</b>.</p><p>Absatz zwei.</p>"}],
+        "content": [{"type": "text/html", "value": "<p>Absatz eins mit <b>Detail</b>.</p><p>Absatz zwei.</p><p><img src=\"https://example.de/img/inline.jpg\" /></p>"}],
         "author": "Redaktion",
         "authors": [{"name": "Anna A"}, {"name": "Ben B"}],
         "id": "g-42",
@@ -149,7 +149,8 @@ def test_normalize_entry_extracts_all_feed_fields(places, categories):
     assert "\n\n" in item["content_text"]
     # Alle Bilder (Duplikat per URL nur einmal), Kredite + Maße
     assert [im["url"] for im in item["images"]] == [
-        "https://example.de/img/1.jpg", "https://example.de/img/2.jpg"]
+        "https://example.de/img/1.jpg", "https://example.de/img/2.jpg",
+        "https://example.de/img/inline.jpg"]
     assert item["images"][0]["credit"] == "picture alliance"
     assert item["images"][0]["width"] == 1200 and item["images"][0]["height"] == 800
     assert item["image_width"] == 1200 and item["image_height"] == 800
@@ -162,3 +163,21 @@ def test_normalize_entry_extracts_all_feed_fields(places, categories):
     # Nicht-Bild-Anhang separat
     assert item["enclosures"] == [
         {"url": "https://example.de/video.mp4", "type": "video/mp4", "length": 12345}]
+
+
+def test_description_fallback_from_content(places, categories):
+    from datetime import datetime, timezone
+    entry = {
+        "title": "Nur Volltext ohne Summary",
+        "link": "https://example.de/nur-volltext",
+        "content": [{"type": "text/html", "value": "<p>Ein langer Artikeltext ohne kurze Zusammenfassung im Kanal.</p>"}],
+        "published": "Mon, 21 Dec 2026 10:00:00 GMT",
+    }
+    source = {"id": "demo", "name": "Demo", "default_category": "nachrichten", "language": "de"}
+    item = normalize_entry(
+        entry, source, fetched_at=datetime.now(timezone.utc),
+        places=places, categories=categories, retention_days=30, content_origin="fixture",
+    )
+    assert item is not None
+    assert item["description"] and "Ein langer Artikeltext" in item["description"]
+    assert item["content_text"] and "Ein langer Artikeltext" in item["content_text"]
