@@ -99,6 +99,9 @@ def test_extract_geo_variants():
     assert _extract_geo({}) == (None, None)
     assert _extract_image_credit({"media_credit": "dpa"}) == "dpa"
     assert _extract_image_credit({}) is None
+    assert _extract_image_credit(
+        {"media_content": [{"url": "x", "credits": [{"content": "picture alliance/dpa"}]}]}
+    ) == "picture alliance/dpa"
 
 
 def test_status_rules():
