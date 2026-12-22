@@ -1,0 +1,134 @@
+name: RSS-Candidates-Probe-4 (nur Diagnose, keine Inhalte)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kandidaten Runde 4 pruefen (Status + Textlaengen, keine Inhalte speichern)
+        run: |
+          python3 - <<'PY'
+          import html, json, os, re, statistics, urllib.request, urllib.error
+          UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+          CANDIDATES = [
+              ("Chip.de","AI WORLD","DE","https://www.chip.de/rss/chip_komplett.xml"),
+              ("Netzwelt.de","AI WORLD","DE","https://www.netzwelt.de/rss.xml"),
+              ("BasicThinking","AI WORLD","DE","https://www.basicthinking.de/feed"),
+              ("MIT News","AI WORLD","EN","https://news.mit.edu/rss.xml"),
+              ("Stanford News","AI WORLD","EN","https://news.stanford.edu/feed/"),
+              ("One Useful Thing (Substack)","AI WORLD","EN","https://www.oneusefulthing.org/feed"),
+              ("Import AI (Substack)","AI WORLD","EN","https://importai.substack.com/feed"),
+              ("The Rundown AI (Substack)","AI WORLD","EN","https://www.therundown.ai/feed"),
+              ("Guardian Science","UNKNOWN WORLD","EN","https://www.theguardian.com/science/rss"),
+              ("BBC Science","UNKNOWN WORLD","EN","https://feeds.bbci.co.uk/news/science_and_environment/rss.xml"),
+              ("NASA APOD","UNKNOWN WORLD","EN","https://apod.nasa.gov/apod.rss"),
+              ("MPG (Max Planck)","UNKNOWN WORLD","DE","https://www.mpg.de/rss.xml"),
+              ("DLR","UNKNOWN WORLD","DE","https://www.dlr.de/de/rss.xml"),
+              ("Wissenschaft.de","UNKNOWN WORLD","DE","https://www.wissenschaft.de/feed"),
+              ("Guardian Environment","ANIMAL PLANET","EN","https://www.theguardian.com/environment/rss"),
+              ("Herz fuer Tiere","ANIMAL PLANET","DE","https://www.herz-fuer-tiere.de/feed"),
+              ("Zwierzaki.pl","ANIMAL PLANET","PL","https://zwierzaki.pl/feed"),
+              ("Swiat-Zwierzat.pl","ANIMAL PLANET","PL","https://swiat-zwierzat.pl/feed"),
+              ("CleanTechnica","AUTO FUTURE","EN","https://cleantechnica.com/feed/"),
+              ("ADAC","AUTO FUTURE","DE","https://www.adac.de/rss.xml"),
+              ("Lifeline","SMART LIFE","DE","https://www.lifeline.de/rss"),
+              ("NetDoktor (news/rss)","SMART LIFE","DE","https://www.netdoktor.de/news/rss.xml"),
+              ("Smaker.pl","SMART LIFE","PL","https://smaker.pl/rss.xml"),
+              ("PoradnikZdrowie","SMART LIFE","PL","https://www.poradnikzdrowie.pl/rss.xml"),
+              ("Guardian Lifeandstyle","SMART LIFE","EN","https://www.theguardian.com/lifeandstyle/rss"),
+              ("NPR Health","SMART LIFE","EN","https://feeds.npr.org/510004/rss.xml"),
+              ("Guardian Music","POP CULTURE","EN","https://www.theguardian.com/music/rss"),
+              ("Antyradio","POP CULTURE","PL","https://www.antyradio.pl/feed"),
+              ("Interia Muzyka","POP CULTURE","PL","https://muzyka.interia.pl/feed"),
+              ("Kerrang (rss.xml)","POP CULTURE","EN","https://www.kerrang.com/rss.xml"),
+          ]
+          def fetch(url, limit=3_000_000, timeout=15):
+              req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*", "Accept-Language": "de-DE,de;q=0.9"})
+              with urllib.request.urlopen(req, timeout=timeout) as r:
+                  return r.status, r.headers.get_content_charset() or "utf-8", r.read(limit)
+          def clean(x):
+              x = re.sub(r"<!\[CDATA\[|\]\]>", "", x)
+              x = re.sub(r"(?is)<script.*?</script>|<style.*?</style>", " ", x)
+              x = re.sub(r"<[^>]+>", " ", x)
+              x = html.unescape(x)
+              return re.sub(r"\s+", " ", x).strip()
+          def first_link(text):
+              i = text.find("<item")
+              seg = text[i:i+30000] if i >= 0 else text[:30000]
+              m = re.search(r"<link[^>]*>(.*?)</link>", seg, re.S) or re.search(r'<link[^>]*href="(https?://[^"]+)"', seg)
+              return html.unescape(m.group(1).strip()) if m else None
+          CAPTCHA = ["captcha", "are you a robot", "checking your browser", "access denied"]
+          out = []
+          for name, brand, lang, url in CANDIDATES:
+              row = {"name": name, "brand": brand, "lang": lang, "url": url}
+              try:
+                  code, cs, raw = fetch(url)
+                  text = raw.decode(cs, errors="replace")
+                  blocks = re.findall(r"<content:encoded[^>]*>(.*?)</content:encoded>", text, re.S)
+                  kind = "content_encoded"
+                  if not blocks:
+                      blocks = re.findall(r"<description[^>]*>(.*?)</description>", text, re.S)
+                      kind = "description"
+                  if not blocks:
+                      blocks = re.findall(r"<summary[^>]*>(.*?)</summary>", text, re.S)
+                      kind = "summary"
+                  lens = [len(clean(b)) for b in blocks]
+                  row["feed_status"] = code
+                  row["feed_items"] = len(lens)
+                  row["feed_field"] = kind
+                  row["feed_median_chars"] = int(statistics.median(lens)) if lens else 0
+                  row["feed_max_chars"] = max(lens) if lens else 0
+                  link = first_link(text)
+                  if link:
+                      try:
+                          acode, acs, araw = fetch(link, limit=2_000_000)
+                          atext = araw.decode(acs, errors="replace")
+                          chars = len(clean(atext))
+                          row["article_status"] = acode
+                          row["article_chars"] = chars
+                          low = atext.lower()
+                          if any(m in low for m in CAPTCHA):
+                              row["class"] = "CAPTCHA"
+                          elif chars >= 400:
+                              row["class"] = "OK"
+                          elif chars >= 80:
+                              row["class"] = "SHORT"
+                          else:
+                              row["class"] = "EMPTY200"
+                      except urllib.error.HTTPError as e:
+                          row["article_status"] = e.code
+                          row["class"] = "BLOCK_HTTP"
+                      except Exception as e:
+                          row["class"] = "ERROR_" + type(e).__name__
+                  else:
+                      row["class"] = "NO_LINK"
+              except urllib.error.HTTPError as e:
+                  row["feed_status"] = e.code
+                  row["class"] = "FEED_HTTP_" + str(e.code)
+              except Exception as e:
+                  row["class"] = "FEED_ERROR_" + type(e).__name__
+              out.append(row)
+              print(row.get("class"), brand, name, "feed=", row.get("feed_status"), "med=", row.get("feed_median_chars"), "art=", row.get("article_status"), row.get("article_chars"))
+          os.makedirs("hamburg-local-hub/data", exist_ok=True)
+          with open("hamburg-local-hub/data/rss-candidates-probe4.json", "w") as fh:
+              json.dump(out, fh, ensure_ascii=False, indent=2)
+          PY
+      - name: Ergebnis committen
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add hamburg-local-hub/data/rss-candidates-probe4.json
+          if git diff --cached --quiet; then echo "keine Aenderung"; else
+            git commit -m "RSS-Candidates-Probe-4: Ergebnis (automatisch, nur Diagnose)"
+            for i in 1 2 3 4 5; do
+              git push origin HEAD:main && break
+              echo "Push abgelehnt, Rebase-Versuch $i ..."
+              git pull --rebase origin main || break
+            done
+          fi
