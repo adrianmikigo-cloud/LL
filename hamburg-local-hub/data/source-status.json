@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T07:13:12.980959Z",
+  "generated_at": "2026-12-22T07:19:52.438385Z",
   "mode": "live",
   "archive_items": 237,
   "sources": [
@@ -57,11 +57,11 @@
       "url": "https://www.presseportal.de/rss/dienststelle_6337.rss2",
       "category": "polizei",
       "interval_minutes": 15,
-      "last_attempt_at": null,
-      "last_success_at": "2026-12-22T07:03:45.173065Z",
+      "last_attempt_at": "2026-12-22T07:19:52.438385Z",
+      "last_success_at": "2026-12-22T07:19:52.438385Z",
       "last_error": null,
-      "items_fetched": 0,
-      "status": "skipped_not_due"
+      "items_fetched": 15,
+      "status": "ok"
     },
     {
       "id": "mopo_hamburg",
@@ -225,11 +225,71 @@
       "url": "https://www.presseportal.de/rss/dienststelle_82522.rss2",
       "category": "polizei",
       "interval_minutes": 15,
-      "last_attempt_at": null,
-      "last_success_at": "2026-12-22T07:03:45.173065Z",
+      "last_attempt_at": "2026-12-22T07:19:52.438385Z",
+      "last_success_at": "2026-12-22T07:19:52.438385Z",
       "last_error": null,
-      "items_fetched": 0,
-      "status": "skipped_not_due"
+      "items_fetched": 15,
+      "status": "ok"
+    },
+    {
+      "id": "ln_luebeck",
+      "name": "Lübecker Nachrichten – Lübeck",
+      "url": "https://www.ln-online.de/arc/outboundfeeds/rss/category/lokales/luebeck/",
+      "category": "nachrichten",
+      "interval_minutes": 60,
+      "last_attempt_at": "2026-12-22T07:19:52.438385Z",
+      "last_success_at": "2026-12-22T07:19:52.438385Z",
+      "last_error": null,
+      "items_fetched": 24,
+      "status": "ok"
+    },
+    {
+      "id": "ln_herzogtum_lauenburg",
+      "name": "Lübecker Nachrichten – Herzogtum Lauenburg",
+      "url": "https://www.ln-online.de/arc/outboundfeeds/rss/category/lokales/herzogtum-lauenburg/",
+      "category": "nachrichten",
+      "interval_minutes": 60,
+      "last_attempt_at": "2026-12-22T07:19:52.438385Z",
+      "last_success_at": "2026-12-22T07:19:52.438385Z",
+      "last_error": null,
+      "items_fetched": 14,
+      "status": "ok"
+    },
+    {
+      "id": "ln_ostholstein",
+      "name": "Lübecker Nachrichten – Ostholstein",
+      "url": "https://www.ln-online.de/arc/outboundfeeds/rss/category/lokales/ostholstein/",
+      "category": "nachrichten",
+      "interval_minutes": 60,
+      "last_attempt_at": "2026-12-22T07:19:52.438385Z",
+      "last_success_at": "2026-12-22T07:19:52.438385Z",
+      "last_error": null,
+      "items_fetched": 15,
+      "status": "ok"
+    },
+    {
+      "id": "kn_kiel",
+      "name": "Kieler Nachrichten – Kiel",
+      "url": "https://www.kn-online.de/arc/outboundfeeds/rss/category/lokales/kiel/",
+      "category": "nachrichten",
+      "interval_minutes": 60,
+      "last_attempt_at": "2026-12-22T07:19:52.438385Z",
+      "last_success_at": "2026-12-22T07:19:52.438385Z",
+      "last_error": null,
+      "items_fetched": 24,
+      "status": "ok"
+    },
+    {
+      "id": "shz_kiel",
+      "name": "SHZ – Kiel",
+      "url": "https://www.shz.de/lokales/kiel/rss",
+      "category": "nachrichten",
+      "interval_minutes": 60,
+      "last_attempt_at": "2026-12-22T07:19:52.438385Z",
+      "last_success_at": "2026-12-22T07:19:52.438385Z",
+      "last_error": null,
+      "items_fetched": 11,
+      "status": "ok"
     },
     {
       "id": "hamburg1",
