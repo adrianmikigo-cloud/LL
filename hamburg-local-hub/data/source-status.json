@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T18:04:08.215471Z",
+  "generated_at": "2026-12-22T18:11:24.952223Z",
   "mode": "live",
   "archive_items": 300,
   "sources": [
@@ -386,6 +386,66 @@
       "last_error": null,
       "items_fetched": 0,
       "status": "skipped_not_due"
+    },
+    {
+      "id": "kreiszeitung_nordheide",
+      "name": "Kreiszeitung Wochenblatt – Nordheide",
+      "url": "https://www.kreiszeitung-wochenblatt.de/nordheide-wochenblatt/rss",
+      "category": "nachrichten",
+      "interval_minutes": 60,
+      "last_attempt_at": "2026-12-22T18:11:24.952223Z",
+      "last_success_at": "2026-12-22T18:11:24.952223Z",
+      "last_error": null,
+      "items_fetched": 25,
+      "status": "ok"
+    },
+    {
+      "id": "kreiszeitung_stade",
+      "name": "Kreiszeitung Wochenblatt – Neue Stader",
+      "url": "https://www.kreiszeitung-wochenblatt.de/neue-stader-wochenblatt/rss",
+      "category": "nachrichten",
+      "interval_minutes": 60,
+      "last_attempt_at": "2026-12-22T18:11:24.952223Z",
+      "last_success_at": "2026-12-22T18:11:24.952223Z",
+      "last_error": null,
+      "items_fetched": 25,
+      "status": "ok"
+    },
+    {
+      "id": "kreiszeitung_buxtehude",
+      "name": "Kreiszeitung Wochenblatt – Neue Buxtehuder",
+      "url": "https://www.kreiszeitung-wochenblatt.de/neue-buxtehuder-wochenblatt/rss",
+      "category": "nachrichten",
+      "interval_minutes": 60,
+      "last_attempt_at": "2026-12-22T18:11:24.952223Z",
+      "last_success_at": "2026-12-22T18:11:24.952223Z",
+      "last_error": null,
+      "items_fetched": 25,
+      "status": "ok"
+    },
+    {
+      "id": "landkreis_harburg",
+      "name": "Landkreis Harburg (Meldungen)",
+      "url": "https://www.landkreis-harburg.de/portal/rss.xml",
+      "category": "nachrichten",
+      "interval_minutes": 60,
+      "last_attempt_at": "2026-12-22T18:11:24.952223Z",
+      "last_success_at": "2026-12-22T18:11:24.952223Z",
+      "last_error": null,
+      "items_fetched": 10,
+      "status": "ok"
+    },
+    {
+      "id": "buchholz_aktuell",
+      "name": "Buchholz aktuell",
+      "url": "https://buchholz-aktuell.de/feed/",
+      "category": "nachrichten",
+      "interval_minutes": 60,
+      "last_attempt_at": "2026-12-22T18:11:24.952223Z",
+      "last_success_at": "2026-12-22T18:11:24.952223Z",
+      "last_error": null,
+      "items_fetched": 10,
+      "status": "ok"
     },
     {
       "id": "hamburg1",
