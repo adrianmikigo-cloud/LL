@@ -7,10 +7,12 @@ from enrich import parse_article_html
 
 @pytest.fixture(autouse=True)
 def _no_traf(request, monkeypatch):
-    """Fallback-Parser-Tests deterministisch ohne Trafilatura testen."""
-    if "trafilatura" in request.node.name:
+    """Fallback-Parser-Tests deterministisch ohne Trafilatura/Readability testen."""
+    if "trafilatura" in request.node.name or "readability" in request.node.name:
         return
-    monkeypatch.setattr(enrich_mod, "_trafilatura_text", lambda html: "")
+    monkeypatch.setattr(enrich_mod, "_trafilatura_text",
+                        lambda html, favor_recall=False: "")
+    monkeypatch.setattr(enrich_mod, "_readability_text", lambda html: "")
 
 HTML = """<html><head>
 <meta property="og:image" content="/bilder/haupt.jpg">
@@ -182,3 +184,88 @@ def test_trafilatura_real_extraction():
     assert text is not None and len(text) > 200
     assert "Fremder Teaser" not in text
     assert "eigentliche Artikeltext" in text
+
+
+def test_readability_used_when_trafilatura_empty(monkeypatch):
+    import enrich
+    clean = "Lesbarer Haupttext aus Readability. " * 40
+    monkeypatch.setattr(enrich, "_trafilatura_text",
+                        lambda html, favor_recall=False: "")
+    monkeypatch.setattr(enrich, "_readability_text", lambda html: clean)
+    html = "<article><p>Kurz.</p></article>"
+    img, text = enrich.parse_article_html(html, "https://example.de/a")
+    assert text == clean.strip()
+
+
+def test_readability_real_extraction():
+    pytest.importorskip("readability")
+    html = ("<html><head><title>T</title></head><body>"
+            "<header><p>Kopfzeile Navigation</p></header>"
+            "<article><h1>Echter Titel</h1>"
+            "<p>" + ("Der eigentliche Artikeltext steht hier. " * 30) + "</p>"
+            "</article><aside>Empfehlungen Werbung</aside></body></html>")
+    img, text = parse_article_html(html, "https://example.de/a")
+    assert text is not None and len(text) > 200
+    assert "eigentliche Artikeltext" in text
+    assert "Kopfzeile Navigation" not in text
+
+
+def test_enrich_new_items_records_failed_attempts(monkeypatch):
+    import fetch_rss
+    monkeypatch.setattr(fetch_rss, "fetch_article_excerpt",
+                        lambda url, ua: (None, None))
+    items = [{"id": "x1", "source_id": "demo", "source_url": "https://example.de/a",
+              "content_text": "kurz", "description": "kurz"}]
+    attempts = {}
+    changed = fetch_rss.enrich_new_items(items, set(), {}, attempts=attempts)
+    assert changed == 0
+    assert attempts == {"x1": 1}  # Retry-Queue im naechsten Lauf
+    assert items[0]["content_text"] == "kurz"  # Feed-Text bleibt
+
+
+def test_retry_failed_enrichments_succeeds_second_time(monkeypatch):
+    import fetch_rss
+    monkeypatch.setattr(fetch_rss, "fetch_article_excerpt",
+                        lambda url, ua: (None, "Wort " * 200))
+    items = [{"id": "x1", "source_id": "demo", "source_url": "https://example.de/a",
+              "content_text": "kurz", "description": "kurz",
+              "fetched_at": "2026-12-22T20:00:00Z"}]
+    attempts = {"x1": 1}
+    cleaned = set()
+    changed = fetch_rss.retry_failed_enrichments(items, {}, attempts, cleaned)
+    assert changed == 1
+    assert len(items[0]["content_text"]) == 1000
+    assert attempts == {}  # Erfolg -> keine weitere Wiederholung
+    assert cleaned == {"x1"}
+
+
+def test_select_retry_candidates_rules():
+    from fetch_rss import select_retry_candidates
+    items = [
+        {"id": "a", "fetched_at": "2026-12-22T10:00:00Z"},
+        {"id": "b", "fetched_at": "2026-12-22T12:00:00Z"},
+        {"id": "c", "fetched_at": "2026-12-22T13:00:00Z"},
+        {"id": "d", "fetched_at": "2026-12-22T14:00:00Z", "content_origin": "fixture"},
+    ]
+    attempts = {"a": 1, "b": 1, "c": 2, "d": 1}
+    got = [i["id"] for i in select_retry_candidates(items, attempts, {"b"}, cap=10)]
+    assert got == ["a"]  # nur 1 Fehlversuch, nicht bereinigt, kein Fixture-Eintrag
+
+
+def test_enrich_budget_is_shared_across_sources(monkeypatch):
+    import fetch_rss
+    calls = []
+
+    def fake(url, ua):
+        calls.append(url)
+        return None, None
+
+    monkeypatch.setattr(fetch_rss, "fetch_article_excerpt", fake)
+    cap = fetch_rss.ENRICH_MAX_PER_RUN
+    items = ([{"id": f"a{i}", "source_id": "a", "source_url": f"https://a.de/{i}"}
+              for i in range(cap + 20)]
+             + [{"id": f"b{i}", "source_id": "b", "source_url": f"https://b.de/{i}"}
+                for i in range(cap + 20)])
+    fetch_rss.enrich_new_items(items, set(), {}, attempts={})
+    assert len(calls) == cap
+    assert sum(u.startswith("https://b.de") for u in calls) == cap // 2

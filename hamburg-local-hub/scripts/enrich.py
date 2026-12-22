@@ -6,6 +6,7 @@ Fehler (403/Timeout) -> (None, None), dann behaelt der Eintrag seine
 Feed-Werte."""
 from __future__ import annotations
 
+import html as html_lib
 import json
 import re
 import urllib.parse
@@ -220,20 +221,50 @@ def _ldjson_article_body(parts: list[str]) -> str:
     return ""
 
 
-def _trafilatura_text(html_text: str) -> str:
+def _trafilatura_text(html_text: str, favor_recall: bool = False) -> str:
     """Hauptinhalt per Trafilatura (Main-Content-Extraction wie Mozilla
     Readability): erkennt den Artikel, entfernt Rails/Werbung/Navi.
-    Fehler oder kein Ergebnis -> "" (Fallback auf den eigenen Parser)."""
+    Fehler oder kein Ergebnis -> "" (Fallback auf den eigenen Parser).
+    favor_recall=True als zweite Chance, wenn der Standardlauf leer bleibt
+    (liefert eher mehr Text, wird aber wie jeder Kandidat geprueft)."""
     try:
         import trafilatura
     except Exception:
         return ""
     try:
         text = trafilatura.extract(html_text, include_comments=False,
-                                   include_tables=False)
+                                   include_tables=False,
+                                   favor_recall=favor_recall)
     except Exception:
         return ""
     return (text or "").strip()
+
+
+def _readability_text(html_text: str) -> str:
+    """Zweiter, unabhaengiger Extraktor: Mozilla-Readability-Port (lxml,
+    Paket readability-lxml). Liefert haeufig Text, wo Trafilatura leer
+    ausgeht – und umgekehrt. Rueckgabe ist reiner Text mit Absatzumbruechen.
+    Fehler oder kein Ergebnis -> ""."""
+    if not html_text:
+        return ""
+    try:
+        from readability.readability import Document
+    except Exception:
+        return ""
+    try:
+        summary = Document(html_text).summary()
+    except Exception:
+        return ""
+    if not summary:
+        return ""
+    text = re.sub(r"(?is)<script.*?</script>|<style.*?</style>", " ", summary)
+    text = re.sub(r"(?i)<br\s*/?>", "\n", text)
+    text = re.sub(r"(?i)</(p|div|h[1-6]|li|blockquote|section|article|tr)>",
+                  "\n\n", text)
+    text = re.sub(r"<[^>]+>", " ", text)
+    text = html_lib.unescape(text)
+    lines = [re.sub(r"[ \t]+", " ", line).strip() for line in text.splitlines()]
+    return re.sub(r"\n{3,}", "\n\n", "\n".join(lines)).strip()
 
 
 def _starts_with_junk(text: str) -> bool:
@@ -243,22 +274,32 @@ def _starts_with_junk(text: str) -> bool:
 
 
 def _pick_text(article: str, ldjson: str, main: str, body: str,
-               traf: str = "") -> str | None:
-    """Strikte Prioritaet statt 'laengster Kandidat': <article> zuerst
-    (dort steht der echte Text, keine Seitenleisten), dann JSON-LD,
-    dann <main>. Erster Kandidat mit substanzieller Laenge gewinnt;
-    sonst der laengste der drei, Body nur als Notnagel. Beginnt der
-    Artikeltext mit einer Rail-Ueberschrift, ist JSON-LD sauberer."""
+               traf: str = "", read: str = "") -> str | None:
+    """Strikte Prioritaet statt 'laengster Kandidat': JSON-LD bei Rail-Start
+    des <article>, dann die beiden Haupt-Extraktoren (Trafilatura, danach
+    Readability), dann der eigene Parser (<article> > JSON-LD > <main>).
+    Erster Kandidat mit substanzieller Laenge gewinnt; Body nur als
+    Notnagel. Beginnt der Artikeltext mit einer Rail-Ueberschrift, ist
+    JSON-LD sauberer."""
     head = article[:800].lower()
     if len(ldjson) >= _MIN_TEXT and any(
             m in head for m in ("meistgeklickt", "meistgelesen", "most read")):
         return ldjson
     if len(traf) >= _MIN_TEXT and not _starts_with_junk(traf):
-        return traf  # Trafilatura-Hauptinhalt gewinnt (Rails entfernt)
+        # Trafilatura gewinnt – ausser sie liefert nur einen Schnipsel und
+        # Readability deutlich mehr Haupttext.
+        if not (len(traf) < 400 and len(read) >= 400
+                and len(read) > len(traf) * 2 and not _starts_with_junk(read)):
+            return traf
+    if len(read) >= 400 and not _starts_with_junk(read):
+        return read  # Readability-Haupttext vor dem eigenen Parser
     for text in (article, ldjson, main):
         if len(text) >= 400:
             return text
-    best = max((article, ldjson, main), key=len)
+    candidates = [article, ldjson, main]
+    if len(read) >= _MIN_TEXT and not _starts_with_junk(read):
+        candidates.append(read)
+    best = max(candidates, key=len)
     if len(best) >= _MIN_TEXT:
         return best
     if len(body) >= _MIN_TEXT:
@@ -278,11 +319,20 @@ def parse_article_html(html_text: str, base_url: str) -> tuple[str | None, str |
         img = urllib.parse.urljoin(base_url, img)
         # Schema verlangt eine gueltige URI (z. B. keine Leerzeichen)
         img = urllib.parse.quote(img, safe=":/?#[]@!$&'()*+,;=%~")
+    traf = _trafilatura_text(html_text)
+    if len(traf) < _MIN_TEXT or _starts_with_junk(traf):
+        try:
+            traf_recall = _trafilatura_text(html_text, favor_recall=True)
+        except TypeError:
+            traf_recall = ""
+        if len(traf_recall) > len(traf):
+            traf = traf_recall
     text = _pick_text(_clean(parser.article_parts),
                       _ldjson_article_body(parser.ld_parts),
                       _clean(parser.main_parts),
                       _clean(parser.body_parts),
-                      traf=_trafilatura_text(html_text))
+                      traf=traf,
+                      read=_readability_text(html_text))
     if text:
         text = _drop_junk_paragraphs(text)
     if text and _starts_with_junk(text):
@@ -317,7 +367,8 @@ def fetch_article_excerpt(url: str, user_agent: str, timeout: float = 10) -> tup
         request = urllib.request.Request(
             url,
             headers={"User-Agent": user_agent,
-                     "Accept": "text/html,application/xhtml+xml,*/*"},
+                     "Accept": "text/html,application/xhtml+xml,*/*",
+                     "Accept-Language": "de-DE,de;q=0.9,en;q=0.8"},
         )
         with urllib.request.urlopen(request, timeout=timeout) as response:  # noqa: S310 (Quelle aus eigener Config)
             charset = response.headers.get_content_charset() or "utf-8"
