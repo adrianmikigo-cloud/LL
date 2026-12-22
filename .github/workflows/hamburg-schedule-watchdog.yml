@@ -1,8 +1,11 @@
 name: "Hamburg Local Hub – Schedule Watchdog"
 
 # GitHub fuehrt Zeitplaene nur "best effort" aus - ein geplanter Lauf kann
-# verzoegert werden oder ganz ausfallen. Dieser Watchdog laeuft mit versetzten
-# Minuten (2 Minuten nach den Collect-Terminen) und prueft, ob der
+# verzoegert werden oder ganz ausfallen. Dieser Watchdog laeuft alle 5 Minuten
+# (GitHub-Minimum fuer Zeitplaene): Dichte Slots erhoehen die Chance, dass trotz
+# verlorener Slots einer ankommt und nach einer Scheduler-Stoerung schnell
+# wieder gegriffen wird. Der Lauf selbst ist guenstig (nur Pruefung, kein Build)
+# und prueft, ob der
 # Collect-Workflow in den letzten 18 Minuten gestartet wurde. Falls nicht,
 # loest er ihn erneut aus - bis zu drei Versuche mit Wartezeit dazwischen.
 # So bleibt die Portal-Aktualisierung auch dann bestehen, wenn GitHub einen
@@ -10,7 +13,7 @@ name: "Hamburg Local Hub – Schedule Watchdog"
 # gleichzeitig fuer laengere Zeit aus, greift nur noch der manuelle Start.)
 on:
   schedule:
-    - cron: "2,17,32,47 * * * *"
+    - cron: "*/5 * * * *"
   workflow_dispatch:
     inputs:
       max_age_minutes:

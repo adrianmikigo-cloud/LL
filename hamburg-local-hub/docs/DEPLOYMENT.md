@@ -47,7 +47,7 @@ Push- und manuelle Starts sind davon nicht betroffen.
 
 **Wiederholung bis zum Erfolg:** (1) Der Feed-Abruf im Collect-Workflow wird bei
 Fehlern bis zu dreimal wiederholt (60 s Abstand). (2) Ein separater
-Watchdog-Zeitplan (versetzte Minuten) prüft das Alter des letzten Collect-Laufs
+Watchdog-Zeitplan (alle 5 Minuten; dichte Slots = mehr Chancen trotz verlorener Slots, der Lauf prüft nur das Alter und baut nichts) prüft das Alter des letzten Collect-Laufs
 und löst ihn bei > 18 Minuten erneut aus (bis zu 3 Versuche). So bleibt die
 Aktualisierung auch bestehen, wenn GitHub einen geplanten Lauf vergisst –
 Restrisiko: Fallen beide Zeitpläne gleichzeitig länger aus, hilft nur der
