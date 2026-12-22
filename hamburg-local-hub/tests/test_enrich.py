@@ -269,3 +269,20 @@ def test_enrich_budget_is_shared_across_sources(monkeypatch):
     fetch_rss.enrich_new_items(items, set(), {}, attempts={})
     assert len(calls) == cap
     assert sum(u.startswith("https://b.de") for u in calls) == cap // 2
+
+
+def test_short_paywall_snippet_not_stored(monkeypatch):
+    import fetch_rss
+    # Extractor liefert nur einen 150-Zeichen-Schnipsel (Paywall-Teaser):
+    # Feed-Text (200 Zeichen) bleibt stehen und der Eintrag wird NICHT als
+    # sauber geholt markiert – die Retry-Queue darf es erneut versuchen.
+    monkeypatch.setattr(fetch_rss, "fetch_article_excerpt",
+                        lambda url, ua: (None, "Schnipsel " * 15))
+    items = [{"id": "x1", "source_id": "demo", "source_url": "https://example.de/a",
+              "content_text": "Feedtext " * 20, "description": "Feedtext"}]
+    attempts = {}
+    cleaned = set()
+    fetch_rss.enrich_new_items(items, set(), {}, cleaned=cleaned, attempts=attempts)
+    assert items[0]["content_text"].startswith("Feedtext")
+    assert cleaned == set()
+    assert attempts == {"x1": 1}

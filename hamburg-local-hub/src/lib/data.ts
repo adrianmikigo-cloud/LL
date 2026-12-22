@@ -166,10 +166,14 @@ export const EVENT_CATEGORIES = ['veranstaltungen', 'kultur', 'sport'];
  * "Nur Quelle"-Meldungen ohne Datum gehoeren nicht hierher, sondern in ihre
  * Bereiche (Nachrichten/Polizei bleiben unveraendert).
  */
-/** Zuletzt hinzugefuegte Live-Eintraege (nach Abruf-/Hinzufuegezeit). */
+/** Zuletzt hinzugefuegte Live-Eintraege (nach Abruf-/Hinzufuegezeit).
+ * Tie-Break bewusst nach published_at (NICHT sortKey): sonst gewinnen
+ * Zukunfts-Termine (event_start) wie Kultur-Kurse jeden Force-Lauf.
+ */
 export const newestByAddition: Item[] = [...liveItems]
   .sort((a, b) => (b.fetched_at ?? '').localeCompare(a.fetched_at ?? '')
-    || sortKey(b).localeCompare(sortKey(a)))
+    || (b.published_at ?? '').localeCompare(a.published_at ?? '')
+    || (b.updated_at ?? '').localeCompare(a.updated_at ?? ''))
   .slice(0, 12);
 
 export const upcomingEvents: Item[] = items
