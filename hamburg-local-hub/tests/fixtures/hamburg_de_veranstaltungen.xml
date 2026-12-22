@@ -18,7 +18,7 @@
 <pubDate>Tue, 16 Dec 2026 11:40:00 GMT</pubDate>
 <description>In Hamm gibt es einen Familiennachmittag mit Bastelaktionen und Kinderprogramm.</description>
 <category>Hamm</category><category>Batch4</category>
-</item>
+<enclosure url="https://placehold.co/640x400/975a16/ffffff/png?text=Familiennachmittag%20in%20Hamm" type="image/png" length="0"/></item>
 <item>
 <title>Flohmarkt in Pinneberg: Stände noch verfügbar</title>
 <link>https://www.hamburg.de/news/b4-hamburg_de_veranstaltungen-3</link>
@@ -27,7 +27,7 @@
 <description>Für den Flohmarkt in Pinneberg sind noch Stände frei. Verkäuferinnen und Verkäufer können sich anmelden.</description>
 <author>Redaktion (Demo)</author>
 <category>Pinneberg</category><category>Batch4</category>
-</item>
+<enclosure url="https://placehold.co/640x400/285e61/ffffff/png?text=Flohmarkt%20in%20Pinneberg%3A%20St%C3%A4n" type="image/png" length="0"/></item>
 <item>
 <title>Laternenumzug in Wandsbek am Wochenende</title>
 <link>https://www.hamburg.de/news/b4-hamburg_de_veranstaltungen-4</link>
@@ -35,7 +35,7 @@
 <pubDate>Thu, 18 Dec 2026 16:20:00 GMT</pubDate>
 <description>In Wandsbek startet der Laternenumzug am Wochenende. Start ist am Marktplatz, Ende an der Schule.</description>
 <category>Wandsbek</category><category>Batch4</category>
-</item>
+<enclosure url="https://placehold.co/640x400/2b6cb0/ffffff/png?text=Laternenumzug%20in%20Wandsbek%20am" type="image/png" length="0"/></item>
 <item>
 <title>Winterfest in Langenhorn: Programm veröffentlicht</title>
 <link>https://www.hamburg.de/news/b4-hamburg_de_veranstaltungen-5</link>
@@ -44,7 +44,7 @@
 <description>Das Winterfest in Langenhorn hat sein Programm veröffentlicht: Musik, Markt und Mitmachstationen.</description>
 <author>Redaktion (Demo)</author>
 <category>Langenhorn</category><category>Batch4</category>
-</item>
+<enclosure url="https://placehold.co/640x400/b7791f/ffffff/png?text=Winterfest%20in%20Langenhorn%3A%20Pr" type="image/png" length="0"/></item>
 <item>
 <title>Lichtergang in Niendorf: Laternen und Musik</title>
 <link>https://www.hamburg.de/news/b5-hamburg_de_veranstaltungen-1</link>
@@ -94,5 +94,55 @@
 <author>Sportredaktion (Demo)</author>
 <category>Ahrensburg</category><category>Veranstaltungen</category>
 <enclosure url="https://placehold.co/640x400/276749/ffffff/png?text=Ahrensburg" type="image/png" length="0"/>
+</item>
+<item>
+<title>Weihnachtsmarkt in Rahlstedt mit Handwerkergasse</title>
+<link>https://www.hamburg.de/news/b6-hamburg_de_veranstaltungen-1</link>
+<guid>hamburg_de_veranstaltungen-b6-1</guid>
+<pubDate>Fri, 18 Dec 2026 10:15:00 GMT</pubDate>
+<description>Der Weihnachtsmarkt in Rahlstedt bietet eine Handwerkergasse mit regionalen Produkten. Dazu kommen Karussell, Riesenrad und Glühweinstand. Geöffnet ist täglich bis in den Abend.</description>
+<author>Redaktion (Demo)</author>
+<category>Rahlstedt</category><category>Veranstaltungen</category>
+<enclosure url="https://placehold.co/640x400/975a16/ffffff/png?text=Rahlstedt" type="image/png" length="0"/>
+</item>
+<item>
+<title>Familientag in Eppendorf mit Puppentheater</title>
+<link>https://www.hamburg.de/news/b6-hamburg_de_veranstaltungen-2</link>
+<guid>hamburg_de_veranstaltungen-b6-2</guid>
+<pubDate>Sat, 19 Dec 2026 14:40:00 GMT</pubDate>
+<description>Beim Familientag in Eppendorf spielt das Puppentheater zweimal am Nachmittag. Dazu gibt es Bastelstationen und Kinderschminken. Der Eintritt ist frei, eine Anmeldung ist nicht nötig.</description>
+<author>Lokalredaktion (Demo)</author>
+<category>Eppendorf</category><category>Veranstaltungen</category>
+<enclosure url="https://placehold.co/640x400/b7791f/ffffff/png?text=Eppendorf" type="image/png" length="0"/>
+</item>
+<item>
+<title>Flohmarkt in Winterhude mit Rekord-Anmeldungen</title>
+<link>https://www.hamburg.de/news/b6-hamburg_de_veranstaltungen-3</link>
+<guid>hamburg_de_veranstaltungen-b6-3</guid>
+<pubDate>Sun, 20 Dec 2026 09:05:00 GMT</pubDate>
+<description>Der Flohmarkt in Winterhude meldet einen Rekord an Anmeldungen. Verkaufsstände gibt es für Bücher, Spielzeug und Hausrat. Aufbau ist ab sechs Uhr morgens möglich.</description>
+<author>Nachrichtenredaktion (Demo)</author>
+<category>Winterhude</category><category>Veranstaltungen</category>
+<enclosure url="https://placehold.co/640x400/553c9a/ffffff/png?text=Winterhude" type="image/png" length="0"/>
+</item>
+<item>
+<title>Neujahrskonzert in Pinneberg schon ausverkauft</title>
+<link>https://www.hamburg.de/news/b6-hamburg_de_veranstaltungen-4</link>
+<guid>hamburg_de_veranstaltungen-b6-4</guid>
+<pubDate>Mon, 21 Dec 2026 17:30:00 GMT</pubDate>
+<description>Das Neujahrskonzert in Pinneberg ist schon ausverkauft. Auf dem Programm stehen Walzer und Operettenmelodien. Restkarten gibt es möglicherweise an der Abendkasse.</description>
+<author>Kulturredaktion (Demo)</author>
+<category>Pinneberg</category><category>Veranstaltungen</category>
+<enclosure url="https://placehold.co/640x400/285e61/ffffff/png?text=Pinneberg" type="image/png" length="0"/>
+</item>
+<item>
+<title>Winterwanderung ab Wandsbek mit Glühweinpause</title>
+<link>https://www.hamburg.de/news/b6-hamburg_de_veranstaltungen-5</link>
+<guid>hamburg_de_veranstaltungen-b6-5</guid>
+<pubDate>Sun, 25 Oct 2026 12:00:00 GMT</pubDate>
+<description>Die Winterwanderung ab Wandsbek führt durch Wald und Feld. Unterwegs ist eine Glühweinpause eingeplant. Die Route ist etwa acht Kilometer lang und für Kinder geeignet.</description>
+<author>Sportredaktion (Demo)</author>
+<category>Wandsbek</category><category>Veranstaltungen</category>
+<enclosure url="https://placehold.co/640x400/276749/ffffff/png?text=Wandsbek" type="image/png" length="0"/>
 </item>
 </channel></rss>

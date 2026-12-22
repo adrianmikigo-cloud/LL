@@ -73,44 +73,44 @@ Der Live-Status ist jederzeit auf der Seite **Quellen & Status** sichtbar
 <!-- SOURCE_COUNTS_START -->
 ## Aktuelle Zählung (Demo-Stand, Fixtures)
 
-**680 Einträge als Verlauf im Portal** (627 aktuell in der Live-Liste, 53 ältere im Archiv – beide bleiben sichtbar, Archiv-Einträge sind mit Badge „Archiv“ markiert) aus 32 Quellen mit Einträgen (von 33 konfigurierten). Wird aus `data/items.json` + `data/archive.json` generiert; der Live-Betrieb ersetzt diese Werte. Im Portal wählt man die Zeitung über das **Quellen-Menü** im Kopfbereich oder auf der Quellen-Seite. Einträge mit Bild aus dem Feed zeigen das Foto in der Detailseite und als Miniatur auf der Karte.
+**840 Einträge als Verlauf im Portal** (765 aktuell in der Live-Liste, 75 ältere im Archiv – beide bleiben sichtbar, Archiv-Einträge sind mit Badge „Archiv“ markiert) aus 32 Quellen mit Einträgen (von 33 konfigurierten). Wird aus `data/items.json` + `data/archive.json` generiert; der Live-Betrieb ersetzt diese Werte. Im Portal wählt man die Zeitung über das **Quellen-Menü** im Kopfbereich oder auf der Quellen-Seite. Einträge mit Bild aus dem Feed zeigen das Foto in der Detailseite und als Miniatur auf der Karte (im Demo-Stand haben alle Einträge ein Demo-Bild; live zählt nur, was der jeweilige Feed liefert).
 
 | Quelle | Kategorie | Einträge aktuell | Archiviert | Gesamt |
 |---|---|---|---|---|
-| NDR Hamburg (`ndr_hamburg`) | Nachrichten | 29 | 4 | 33 |
-| Polizei Hamburg (Presseportal) (`presseportal_polizei_hamburg`) | Polizei & Warnungen | 27 | 4 | 31 |
-| Kultur-Hamburg – Veranstaltungen (`kultur_hamburg_veranstaltungen`) | Veranstaltungen | 29 | 1 | 30 |
-| MOPO – Hamburger Morgenpost (`mopo_hamburg`) | Nachrichten | 25 | 3 | 28 |
-| Hamburger Abendblatt (`abendblatt_hamburg`) | Nachrichten | 25 | 2 | 27 |
-| Eimsbütteler Nachrichten (`eimsbuetteler_nachrichten`) | Nachrichten | 24 | 2 | 26 |
-| HAMBURG1 (`hamburg1`) | Nachrichten | 24 | 2 | 26 |
-| Hinz & Kunzt (`hinz_und_kunzt`) | Leben in der Region | 24 | 2 | 26 |
-| Kultur-Hamburg – Kurse (`kultur_hamburg_kurse`) | Kultur | 24 | 2 | 26 |
-| Elbphilharmonie & Laeiszhalle (`elbphilharmonie`) | Kultur | 25 | 0 | 25 |
-| FC St. Pauli – News (`fc_st_pauli`) | Sport | 23 | 2 | 25 |
-| HOCHBAHN – Pressemitteilungen (`hochbahn_presse`) | Verkehr | 23 | 2 | 25 |
-| Hamburg.de – Pressemitteilungen (`hamburg_de_presse`) | Stadtentwicklung | 24 | 1 | 25 |
-| SHZ – Pinneberg/Schenefeld (`shz_pinneberg`) | Nachrichten | 23 | 2 | 25 |
-| hvv – Aktuelle Meldungen (`hvv_meldungen`) | Verkehr | 23 | 2 | 25 |
-| Altona Info (`altona_info`) | Leben in der Region | 22 | 2 | 24 |
-| HSV – Hamburger SV News (`hsv_hamburg`) | Sport | 22 | 2 | 24 |
-| Altona 93 (`altona93`) | Sport | 18 | 2 | 20 |
-| Hamburg Towers (`hamburg_towers`) | Sport | 18 | 2 | 20 |
-| Stader Tageblatt (`stader_tageblatt`) | Nachrichten | 18 | 2 | 20 |
-| ZEIT Hamburg (`zeit_hamburg`) | Nachrichten | 18 | 2 | 20 |
-| Lübecker Nachrichten – Stormarn (`ln_stormarn`) | Nachrichten | 17 | 2 | 19 |
-| Hamburger Kunsthalle (`hamburger_kunsthalle`) | Kultur | 15 | 0 | 15 |
-| Kampnagel (`kampnagel`) | Kultur | 15 | 0 | 15 |
-| Lübecker Nachrichten – Bergedorf (`ln_bergedorf`) | Nachrichten | 13 | 2 | 15 |
-| Radio Hamburg (`radio_hamburg`) | Nachrichten | 13 | 2 | 15 |
-| Thalia Theater (`thalia_theater`) | Kultur | 15 | 0 | 15 |
-| Winsener Anzeiger (`winsener_anzeiger`) | Nachrichten | 13 | 2 | 15 |
-| Bild Hamburg (`bild_hamburg`) | Nachrichten | 8 | 2 | 10 |
-| FINK – Das Hamburg Magazin (`fink_hamburg`) | Kultur | 10 | 0 | 10 |
-| Hamburg.de – Veranstaltungen (`hamburg_de_veranstaltungen`) | Veranstaltungen | 10 | 0 | 10 |
-| NDR Kultur (`ndr_kultur`) | Kultur | 10 | 0 | 10 |
+| NDR Hamburg (`ndr_hamburg`) | Nachrichten | 33 | 5 | 38 |
+| Polizei Hamburg (Presseportal) (`presseportal_polizei_hamburg`) | Polizei & Warnungen | 31 | 5 | 36 |
+| Kultur-Hamburg – Veranstaltungen (`kultur_hamburg_veranstaltungen`) | Veranstaltungen | 34 | 1 | 35 |
+| MOPO – Hamburger Morgenpost (`mopo_hamburg`) | Nachrichten | 29 | 4 | 33 |
+| Hamburger Abendblatt (`abendblatt_hamburg`) | Nachrichten | 29 | 3 | 32 |
+| Eimsbütteler Nachrichten (`eimsbuetteler_nachrichten`) | Nachrichten | 28 | 3 | 31 |
+| HAMBURG1 (`hamburg1`) | Nachrichten | 28 | 3 | 31 |
+| Hinz & Kunzt (`hinz_und_kunzt`) | Leben in der Region | 28 | 3 | 31 |
+| Kultur-Hamburg – Kurse (`kultur_hamburg_kurse`) | Kultur | 29 | 2 | 31 |
+| Elbphilharmonie & Laeiszhalle (`elbphilharmonie`) | Kultur | 30 | 0 | 30 |
+| FC St. Pauli – News (`fc_st_pauli`) | Sport | 27 | 3 | 30 |
+| HOCHBAHN – Pressemitteilungen (`hochbahn_presse`) | Verkehr | 27 | 3 | 30 |
+| Hamburg.de – Pressemitteilungen (`hamburg_de_presse`) | Stadtentwicklung | 29 | 1 | 30 |
+| SHZ – Pinneberg/Schenefeld (`shz_pinneberg`) | Nachrichten | 27 | 3 | 30 |
+| hvv – Aktuelle Meldungen (`hvv_meldungen`) | Verkehr | 27 | 3 | 30 |
+| Altona Info (`altona_info`) | Leben in der Region | 26 | 3 | 29 |
+| HSV – Hamburger SV News (`hsv_hamburg`) | Sport | 26 | 3 | 29 |
+| Altona 93 (`altona93`) | Sport | 22 | 3 | 25 |
+| Hamburg Towers (`hamburg_towers`) | Sport | 22 | 3 | 25 |
+| Stader Tageblatt (`stader_tageblatt`) | Nachrichten | 22 | 3 | 25 |
+| ZEIT Hamburg (`zeit_hamburg`) | Nachrichten | 22 | 3 | 25 |
+| Lübecker Nachrichten – Stormarn (`ln_stormarn`) | Nachrichten | 21 | 3 | 24 |
+| Hamburger Kunsthalle (`hamburger_kunsthalle`) | Kultur | 20 | 0 | 20 |
+| Kampnagel (`kampnagel`) | Kultur | 20 | 0 | 20 |
+| Lübecker Nachrichten – Bergedorf (`ln_bergedorf`) | Nachrichten | 17 | 3 | 20 |
+| Radio Hamburg (`radio_hamburg`) | Nachrichten | 17 | 3 | 20 |
+| Thalia Theater (`thalia_theater`) | Kultur | 20 | 0 | 20 |
+| Winsener Anzeiger (`winsener_anzeiger`) | Nachrichten | 17 | 3 | 20 |
+| Bild Hamburg (`bild_hamburg`) | Nachrichten | 12 | 3 | 15 |
+| FINK – Das Hamburg Magazin (`fink_hamburg`) | Kultur | 15 | 0 | 15 |
+| Hamburg.de – Veranstaltungen (`hamburg_de_veranstaltungen`) | Veranstaltungen | 15 | 0 | 15 |
+| NDR Kultur (`ndr_kultur`) | Kultur | 15 | 0 | 15 |
 | Elbe Wochenblatt (`elbe_wochenblatt`) | Nachrichten | 0 | 0 | 0 |
-| **Gesamt** | | **627** | **53** | **680** |
+| **Gesamt** | | **765** | **75** | **840** |
 
 <!-- SOURCE_COUNTS_END -->
 
