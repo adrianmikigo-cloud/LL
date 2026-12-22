@@ -123,7 +123,9 @@ def enrich_new_items(new_items: list[dict], existing_ids: set,
     return changed
 
 
-BACKFILL_MAX_PER_RUN = 60
+# Backfill fuer Bestandseintraege ist abgeschaltet (Nutzerwunsch):
+# volle Texte gibt es nur noch fuer NEUE Eintraege (enrich_new_items).
+BACKFILL_MAX_PER_RUN = 0
 ENRICH_MAX_ATTEMPTS = 2
 
 
