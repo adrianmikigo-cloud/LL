@@ -136,6 +136,12 @@ if (source) {
                 <td><a href={item.image_url} target="_blank" rel="noopener noreferrer">{item.image_url} ↗</a></td>
               </tr>
             )}
+            {item.image_credit && (
+              <tr>
+                <th>Bildnachweis (Feed)</th>
+                <td>{item.image_credit}</td>
+              </tr>
+            )}
             <tr>
               <th>Adresse / Preis</th>
               <td>{item.address ?? 'Nicht angegeben'}{item.price ? ` · ${item.price}` : ''}</td>

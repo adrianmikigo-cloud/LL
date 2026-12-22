@@ -18,6 +18,8 @@ JSON-Schema: `schemas/item.schema.json` (Draft 2020-12, `additionalProperties: f
 | `event_start`, `event_end` | Nur wenn der Feed sie strukturiert liefert, sonst `null` |
 | `address`, `price` | Optional, aktuell i. d. R. `null` |
 | `image_url` | Bild aus dem Feed (media/enclosure); wird auf der Detailseite und als Karten-Miniatur **direkt vom Server der Quelle** geladen (nicht kopiert, mit Fallback ohne Bild bei Blockade). Rechte bleiben bei der Quelle. |
+| `image_credit` | Bildnachweis/Copyright aus dem Feed (`media:credit`), sonst `null` |
+| `lat`/`lng` (Priorität) | Geo-Koordinaten direkt aus dem Feed (`geo:lat/lon`, `georss:point`) haben Vorrang vor der Text-Zuordnung über `districts.json` |
 | `language` | `de` |
 | `source_id`, `source_name`, `source_url` | Herkunft; URL ist kanonisiert (Tracking-Parameter entfernt) |
 | `fetched_at` | Zeitpunkt des Abrufs (UTC) |
