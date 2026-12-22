@@ -1,0 +1,30 @@
+name: Brand-Snapshot AUTO FUTURE (nur Artikel + Hauptbild)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  snapshot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Abhängigkeiten
+        run: pip install -q -r hamburg-local-hub/requirements.txt
+      - name: Snapshot der Marke AUTO FUTURE erzeugen
+        run: python3 hamburg-local-hub/scripts/brand_snapshot.py --brand "AUTO FUTURE" --out hamburg-local-hub/data/brand-auto-future.json
+      - name: Ergebnis committen
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add hamburg-local-hub/data/brand-auto-future.json
+          if git diff --cached --quiet; then echo "keine Aenderung"; else
+            git commit -m "Brand-Snapshot AUTO FUTURE: Artikelstand (automatisch)"
+            for i in 1 2 3 4 5; do
+              git push origin HEAD:main && break
+              echo "Push abgelehnt, Rebase-Versuch $i ..."
+              git pull --rebase origin main || break
+            done
+          fi
