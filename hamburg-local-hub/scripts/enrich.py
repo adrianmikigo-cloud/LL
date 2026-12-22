@@ -147,10 +147,14 @@ def parse_article_html(html_text: str, base_url: str) -> tuple[str | None, str |
     img = parser.og_image or parser.twitter_image or parser.link_image
     if img:
         img = urllib.parse.urljoin(base_url, img)
+        # Schema verlangt eine gueltige URI (z. B. keine Leerzeichen)
+        img = urllib.parse.quote(img, safe=":/?#[]@!$&'()*+,;=%~")
     text = _pick_text(_clean(parser.article_parts),
                       _ldjson_article_body(parser.ld_parts),
                       _clean(parser.main_parts),
                       _clean(parser.body_parts))
+    if text and len(text) > 20000:  # Schema-Limit fuer content_text
+        text = text[:19999].rstrip() + "…"
     return img, text
 
 
