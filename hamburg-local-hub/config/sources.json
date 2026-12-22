@@ -481,6 +481,30 @@
       "enabled": true,
       "interval_minutes": 60,
       "notes": "Verifiziert per fetch_page am 22.12.2026: SHZ-Sektion Kiel liefert aktuelle Einträge mit Autoren und Bildnachweisen (IMAGO u. a.); enthält auch Umland (z. B. Rendsburg)."
+    },
+    {
+      "id": "shz_rendsburg",
+      "name": "SHZ – Rendsburg",
+      "url": "https://www.shz.de/lokales/rendsburg/rss",
+      "type": "rss",
+      "language": "de",
+      "default_category": "nachrichten",
+      "official": false,
+      "enabled": true,
+      "interval_minutes": 60,
+      "notes": "Verifiziert per fetch_page am 22.12.2026: SHZ-Sektion Rendsburg liefert aktuelle Einträge mit Autoren und Bildnachweisen (IMAGO u. a.)."
+    },
+    {
+      "id": "kn_ploen",
+      "name": "Kieler Nachrichten – Kreis Plön",
+      "url": "https://www.kn-online.de/arc/outboundfeeds/rss/category/lokales/ploen/",
+      "type": "rss",
+      "language": "de",
+      "default_category": "nachrichten",
+      "official": false,
+      "enabled": true,
+      "interval_minutes": 60,
+      "notes": "Verifiziert per fetch_page am 22.12.2026: Arc-Kategorie lokales/ploen liefert aktuelle Einträge mit Autoren und Bildnachweisen."
     }
   ]
 }

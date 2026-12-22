@@ -13,14 +13,14 @@ def test_same_url_different_id_deduped():
     a = make_item("s1-aaa", "Titel A", "https://x.de/a")
     b = make_item("s2-bbb", "Titel A (leicht anders)", "https://x.de/a")
     kept, removed = deduplicate([a, b])
-    assert len(kept) == 1 and removed == 1
+    assert len(kept) == 1 and len(removed) == 1
 
 
 def test_same_normalized_title_across_sources():
     a = make_item("ndr-1", "Neue Fahrradstraße in Eimsbüttel eröffnet", "https://ndr.de/1")
     b = make_item("mopo-1", "neue fahrradstrasse in eimsbüttel eröffnet!", "https://mopo.de/1")
     kept, removed = deduplicate([a, b])
-    assert len(kept) == 1 and removed == 1
+    assert len(kept) == 1 and len(removed) == 1
     assert kept[0]["id"] == "ndr-1"
 
 
@@ -36,7 +36,7 @@ def test_distinct_items_kept():
     a = make_item("s1-1", "Eins", "https://x.de/1")
     b = make_item("s1-2", "Zwei", "https://x.de/2")
     kept, removed = deduplicate([a, b])
-    assert len(kept) == 2 and removed == 0
+    assert len(kept) == 2 and len(removed) == 0
 
 
 def test_more_complete_duplicate_wins():
@@ -45,7 +45,7 @@ def test_more_complete_duplicate_wins():
     new["image_credit"] = "picture alliance"
     new["author"] = "dpa"
     kept, removed = deduplicate([old, new])
-    assert len(kept) == 1 and removed == 1
+    assert len(kept) == 1 and len(removed) == 1
     assert kept[0].get("image_credit") == "picture alliance"
 
 
@@ -69,3 +69,13 @@ def test_placeholder_credit_does_not_count_as_complete():
     kept, removed = deduplicate([old, new])
     assert len(kept) == 1
     assert not kept[0].get("image_credit")
+
+
+def test_removed_duplicate_is_returned_for_archive():
+    old = make_item("s-1", "Gleicher Titel", "https://x.de/1")
+    new = make_item("s-2", "Gleicher Titel", "https://x.de/2", origin="rss")
+    new["author"] = "dpa"
+    kept, removed = deduplicate([old, new])
+    assert len(kept) == 1 and kept[0]["id"] == "s-2"
+    # Der Verlierer bleibt erhalten (wandert ins Archiv) statt zu verschwinden
+    assert [r["id"] for r in removed] == ["s-1"]
