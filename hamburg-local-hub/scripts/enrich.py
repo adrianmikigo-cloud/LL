@@ -387,8 +387,9 @@ def fetch_article_excerpt(url: str, user_agent: str, timeout: float = 10) -> tup
     Jeder Fehler -> (None, None), aber MIT Grund im Log (enrich-fail: ...),
     damit blockierende Quellen (z. B. LZ/Arc mit HTTP 500/403 auf Bots)
     sichtbar werden statt stillschweigend auszufallen.
-    Zweite Chance: die AMP-Variante (?output=amp) – bei Arc-Publishern oft
-    die statische, consent-freie Fassung desselben Artikels."""
+    Zweite Chance: die AMP-Variante – bei Arc-Publishern mit dem korrekten
+    Fusion-Parameter ?outputType=amp (statisch gerenderte Fassung), danach
+    klassisch ?output=amp. Oft ohne Consent-/JS-Huerden erreichbar."""
     if not url:
         return None, None
     img: str | None = None
@@ -399,13 +400,16 @@ def fetch_article_excerpt(url: str, user_agent: str, timeout: float = 10) -> tup
         print(f"enrich-fail: {_fetch_fail_reason(exc)} {url}")
     if text:
         return img, text
-    if "output=amp" not in url:
-        amp_url = url + ("&output=amp" if "?" in url else "?output=amp")
+    sep = "&" if "?" in url else "?"
+    for param in ("outputType=amp", "output=amp"):
+        if param in url:
+            continue
+        amp_url = url + sep + param
         try:
             amp_img, amp_text = _fetch_once(amp_url, user_agent, timeout)
         except Exception as exc:
             print(f"enrich-fail(amp): {_fetch_fail_reason(exc)} {amp_url}")
-            return img, text
+            continue
         if amp_text:
             print(f"enrich-ok(amp): {url}")
             return img or amp_img, amp_text

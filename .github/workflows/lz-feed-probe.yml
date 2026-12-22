@@ -1,0 +1,67 @@
+name: LZ-Feed-Probe (Arc-Alternativen testen)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: arena/bd74134a-ll
+      - name: Kandidaten abrufen und Textlaengen messen
+        run: |
+          python3 - <<'PY'
+          import html, json, os, re, urllib.request, urllib.error
+          UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+          BASE = "https://www.landeszeitung.de"
+          ART = BASE + "/promis/us-rapper-50-cent-fuer-drogenvergehen-begnadigt-zutiefst-dankbar-NMA3NJELKJA7BLZJZPEHJYYU6U.html"
+          candidates = {
+              "rss (aktiv)": BASE + "/arc/outboundfeeds/rss/",
+              "fb-ia": BASE + "/arc/outboundfeeds/fb-ia/?outputType=xml",
+              "msn": BASE + "/arc/outboundfeeds/msn/?outputType=xml",
+              "google-news-feed": BASE + "/arc/outboundfeeds/google-news-feed/?outputType=xml",
+              "flipboard": BASE + "/arc/outboundfeeds/flipboard/?outputType=xml",
+              "artikel_amp_outputType": ART + "?outputType=amp",
+              "artikel_amp_output": ART + "?output=amp",
+          }
+          def clean(x):
+              x = re.sub(r"<!\[CDATA\[|\]\]>", "", x)
+              x = re.sub(r"<[^>]+>", " ", x)
+              x = html.unescape(x)
+              return re.sub(r"\s+", " ", x).strip()
+          out = {}
+          for name, url in candidates.items():
+              try:
+                  req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*", "Accept-Language": "de-DE,de;q=0.9"})
+                  with urllib.request.urlopen(req, timeout=25) as r:
+                      raw = r.read(4_000_000)
+                      code = r.status
+                  text = raw.decode("utf-8", "replace")
+                  blocks = re.findall(r"<content:encoded[^>]*>(.*?)</content:encoded>", text, re.S)
+                  if not blocks:
+                      blocks = re.findall(r"<description[^>]*>(.*?)</description>", text, re.S)
+                  lens = sorted((len(clean(b)) for b in blocks), reverse=True)
+                  out[name] = {"status": code, "bytes": len(raw), "items": len(lens),
+                               "max_chars": lens[0] if lens else 0,
+                               "median_chars": lens[len(lens) // 2] if lens else 0,
+                               "page_chars": len(clean(text))}
+              except urllib.error.HTTPError as e:
+                  out[name] = {"status": e.code}
+              except Exception as e:
+                  out[name] = {"error": type(e).__name__ + ": " + str(e)}
+          os.makedirs("hamburg-local-hub/data", exist_ok=True)
+          with open("hamburg-local-hub/data/lz-feed-probe.json", "w") as fh:
+              json.dump(out, fh, ensure_ascii=False, indent=2)
+          print(json.dumps(out, ensure_ascii=False, indent=2))
+          PY
+      - name: Ergebnis committen
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add hamburg-local-hub/data/lz-feed-probe.json
+          if git diff --cached --quiet; then echo "keine Aenderung"; else git commit -m "LZ-Feed-Probe: Ergebnis (automatisch)" && git push origin HEAD:arena/bd74134a-ll; fi

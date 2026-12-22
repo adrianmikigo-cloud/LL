@@ -314,7 +314,7 @@ def test_fetch_falls_back_to_amp_on_http_error(monkeypatch):
     def fake(req, timeout=0):
         url = req.full_url
         calls.append(url)
-        if "output=amp" in url:
+        if "=amp" in url:
             html = ("<html><head><meta property='og:image' "
                     "content='https://example.de/amp.jpg'></head><body><article><p>"
                     + ("Amp Artikeltext mit Inhalt. " * 30)
