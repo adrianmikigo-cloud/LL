@@ -52,6 +52,7 @@ const themes = [
           <a href={withBase('termine')}>📅 Zukünftige Termine</a>
           <a href={withBase('kalender')}>📅 Kalender</a>
           <a href={withBase('quellen')}>Quellen</a>
+          <a href={withBase('meine-quellen')}>⭐ Meine Quellen <span id="hlh-fav-count" class="fav-count"></span></a>
           <a href={withBase('ueber')}>Über uns</a>
         </nav>
         <div class="appearance" aria-label="Darstellungseinstellungen">
@@ -114,6 +115,8 @@ const themes = [
       </div>
     )}
 
+    <style>.fav-count { font-weight: 700; color: var(--accent); }</style>
+
     <main id="main"><slot /></main>
 
     <footer class="site-footer">
@@ -150,6 +153,13 @@ const themes = [
         regionSel && regionSel.addEventListener('change', function () {
           if (regionSel.value) window.location.href = regionSel.value;
         });
+        var favBadge = document.getElementById('hlh-fav-count');
+        if (favBadge) {
+          try {
+            var favs = JSON.parse(localStorage.getItem('hlh:favs') || '[]');
+            favBadge.textContent = Array.isArray(favs) && favs.length ? '(' + favs.length + ')' : '';
+          } catch (e) {}
+        }
         var sourceSel = document.getElementById('hlh-source-select');
         sourceSel && sourceSel.addEventListener('change', function () {
           if (sourceSel.value) window.location.href = sourceSel.value;

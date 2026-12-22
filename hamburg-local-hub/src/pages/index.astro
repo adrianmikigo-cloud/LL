@@ -44,6 +44,7 @@ const featuredRegions = featuredRegionSlugs
         <strong>📍 RSS nach Region wählen:</strong>
         <nav class="region-chips">
           <a class="region-chip" href={withBase('regionen')}>Alle Regionen →</a>
+          <a class="region-chip" href={withBase('meine-quellen')}>⭐ Meine Quellen wählen</a>
           {featuredRegions.map((r) => (
             <a class="region-chip" href={withBase(`region/${r.slug}`)} title={`${regionEnabledSourceCount(r)} aktive RSS-Quellen · ${regionItemCount(r)} Einträge`}>
               📍 {r.label_de}
