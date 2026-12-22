@@ -111,3 +111,54 @@ def test_status_rules():
     assert determine_status(official=False, description="x", published_at=None, location="Altona") == "incomplete"
     assert determine_status(official=False, description="x", published_at="2026-12-21T00:00:00Z", location=None) == "incomplete"
     assert _extract_image_credit({"media_credit": "---"}) is None
+
+
+def test_normalize_entry_extracts_all_feed_fields(places, categories):
+    from datetime import datetime, timezone
+    entry = {
+        "title": "Große Meldung aus Hamburg",
+        "link": "https://example.de/meldung",
+        "summary": "Kurze Zusammenfassung.",
+        "content": [{"type": "text/html", "value": "<p>Absatz eins mit <b>Detail</b>.</p><p>Absatz zwei.</p>"}],
+        "author": "Redaktion",
+        "authors": [{"name": "Anna A"}, {"name": "Ben B"}],
+        "id": "g-42",
+        "rights": {"value": "© Example Medien"},
+        "comments": "https://example.de/meldung#kommentare",
+        "source": {"title": "Syndication Beispiel"},
+        "tags": [{"term": "Hamburg"}, {"term": "Verkehr"}],
+        "media_content": [
+            {"url": "https://example.de/img/1.jpg", "type": "image/jpeg", "width": "1200", "height": "800", "credit": "picture alliance"},
+            {"url": "https://example.de/img/2.jpg", "type": "image/jpeg"},
+        ],
+        "enclosures": [
+            {"href": "https://example.de/video.mp4", "type": "video/mp4", "length": "12345"},
+            {"href": "https://example.de/img/1.jpg", "type": "image/jpeg"},
+        ],
+        "published": "Mon, 21 Dec 2026 10:00:00 GMT",
+    }
+    source = {"id": "demo", "name": "Demo", "default_category": "nachrichten", "language": "de"}
+    item = normalize_entry(
+        entry, source, fetched_at=datetime.now(timezone.utc),
+        places=places, categories=categories, retention_days=30, content_origin="fixture",
+    )
+    assert item is not None
+    # Volltext mit Absatzumbrüchen, HTML entfernt
+    assert "Absatz eins mit Detail." in item["content_text"]
+    assert "Absatz zwei." in item["content_text"]
+    assert "\n\n" in item["content_text"]
+    # Alle Bilder (Duplikat per URL nur einmal), Kredite + Maße
+    assert [im["url"] for im in item["images"]] == [
+        "https://example.de/img/1.jpg", "https://example.de/img/2.jpg"]
+    assert item["images"][0]["credit"] == "picture alliance"
+    assert item["images"][0]["width"] == 1200 and item["images"][0]["height"] == 800
+    assert item["image_width"] == 1200 and item["image_height"] == 800
+    assert item["image_credit"] == "picture alliance"
+    # Autoren, Rechte, Kommentare, Syndication-Quelle
+    assert item["authors"] == ["Anna A", "Ben B"]
+    assert item["rights"] == "© Example Medien"
+    assert item["comments_url"] == "https://example.de/meldung#kommentare"
+    assert item["source_title"] == "Syndication Beispiel"
+    # Nicht-Bild-Anhang separat
+    assert item["enclosures"] == [
+        {"url": "https://example.de/video.mp4", "type": "video/mp4", "length": 12345}]

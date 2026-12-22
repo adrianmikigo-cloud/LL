@@ -5,10 +5,32 @@ import sourcesJson from '../../config/sources.json';
 import categoriesJson from '../../config/categories.json';
 import districtsJson from '../../config/districts.json';
 
+export interface ItemImage {
+  url: string;
+  credit: string | null;
+  width: number | null;
+  height: number | null;
+}
+
+export interface ItemEnclosure {
+  url: string;
+  type: string | null;
+  length: number | null;
+}
+
 export interface Item {
   id: string;
   title: string;
   description: string | null;
+  content_text?: string | null;
+  images?: ItemImage[];
+  image_width?: number | null;
+  image_height?: number | null;
+  authors?: string[];
+  comments_url?: string | null;
+  rights?: string | null;
+  source_title?: string | null;
+  enclosures?: ItemEnclosure[];
   category: string;
   subcategory: string | null;
   location: string | null;
