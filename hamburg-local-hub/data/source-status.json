@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T18:35:42.830912Z",
+  "generated_at": "2026-12-22T18:40:39.179013Z",
   "mode": "live",
   "archive_items": 1085,
   "sources": [
@@ -448,18 +448,6 @@
       "status": "skipped_not_due"
     },
     {
-      "id": "kociewiak",
-      "name": "Kociewiak.pl – Starogard Gdański",
-      "url": "https://www.kociewiak.pl/rss/articles/pl",
-      "category": "nachrichten",
-      "interval_minutes": 60,
-      "last_attempt_at": "2026-12-22T18:35:42.830912Z",
-      "last_success_at": null,
-      "last_error": "HTTPError: HTTP Error 403: Forbidden",
-      "items_fetched": 0,
-      "status": "error"
-    },
-    {
       "id": "tcz_pl",
       "name": "Tcz.pl – Tczew",
       "url": "https://www.tcz.pl/rss/aktualnosci/sitemap.xml",
@@ -477,11 +465,11 @@
       "url": "https://swiecie24.pl/pl/rss.xml",
       "category": "nachrichten",
       "interval_minutes": 60,
-      "last_attempt_at": "2026-12-22T18:35:42.830912Z",
+      "last_attempt_at": null,
       "last_success_at": "2026-12-22T18:35:42.830912Z",
       "last_error": null,
-      "items_fetched": 10,
-      "status": "ok"
+      "items_fetched": 0,
+      "status": "skipped_not_due"
     },
     {
       "id": "hamburg1",
@@ -671,6 +659,18 @@
       "interval_minutes": 60,
       "last_attempt_at": null,
       "last_success_at": "2026-12-22T00:08:31.405656Z",
+      "last_error": null,
+      "items_fetched": 0,
+      "status": "disabled"
+    },
+    {
+      "id": "kociewiak",
+      "name": "Kociewiak.pl – Starogard Gdański",
+      "url": "https://www.kociewiak.pl/rss/articles/pl",
+      "category": "nachrichten",
+      "interval_minutes": 60,
+      "last_attempt_at": null,
+      "last_success_at": null,
       "last_error": null,
       "items_fetched": 0,
       "status": "disabled"
