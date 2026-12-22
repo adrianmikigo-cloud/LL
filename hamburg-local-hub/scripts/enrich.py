@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Originalseite eines Eintrags: NUR das Hauptbild (og:image) und der
-vollstaendige Artikeltext. Keine Logos, Header oder sonstigen Grafiken.
+vollstaendige Artikeltext. Keine Logos, Header, Seitenleisten
+("Meistgeklickt" o. ae.) oder sonstigen Grafiken.
 Fehler (403/Timeout) -> (None, None), dann behaelt der Eintrag seine
 Feed-Werte."""
 from __future__ import annotations
 
+import json
 import re
 import urllib.parse
 import urllib.request
@@ -13,13 +15,20 @@ from html.parser import HTMLParser
 _MIN_TEXT = 80  # kuerzere Schnipsel (Paywall-Hinweise o. ae.) nicht uebernehmen
 _SKIP_TAGS = {"script", "style", "nav", "header", "footer", "aside",
               "form", "noscript", "button", "svg", "iframe"}
+_VOID_TAGS = {"br", "img", "meta", "link", "hr", "input", "source", "wbr", "col"}
 _BLOCK_TAGS = {"p", "div", "section", "article", "main", "li",
-               "h1", "h2", "h3", "h4", "h5", "h6", "br", "tr", "blockquote"}
+               "h1", "h2", "h3", "h4", "h5", "h6", "tr", "blockquote"}
+# Container, die garantiert keine Artikeltexte sind (Seitenleisten,
+# "Meistgeklickt"-Rails, Related-Listen, Social-/Newsletter-Boxen).
+_JUNK_HINTS = ("sidebar", "seitenleiste", "meistgeklickt", "meistgelesen",
+               "most-read", "mostread", "related", "empfehl", "teaserlist",
+               "teaser-list", "newsletter", "social-share", "share-buttons")
 
 
 class ArticleParser(HTMLParser):
     """Sammelt og:image und den Text getrennt fuer article/main/body –
-    ohne Navigation, Kopf-/Fusszeilen, Skripte und Formulare."""
+    ohne Navigation, Kopf-/Fusszeilen, Skripte und Junk-Container
+    (Skip-Stack, tolerant gegen Fehlverschachtelung)."""
 
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
@@ -28,15 +37,15 @@ class ArticleParser(HTMLParser):
         self.link_image: str | None = None
         self._article = 0
         self._main = 0
-        self._skip = 0
+        self._skip_stack: list[str] = []
+        self._in_ldjson = False
         self.article_parts: list[str] = []
         self.main_parts: list[str] = []
         self.body_parts: list[str] = []
         self.ld_parts: list[str] = []
-        self._in_ldjson = False
 
     def _emit(self, text: str) -> None:
-        if self._skip:
+        if self._skip_stack:
             return
         if self._article:
             self.article_parts.append(text)
@@ -44,6 +53,11 @@ class ArticleParser(HTMLParser):
             self.main_parts.append(text)
         else:
             self.body_parts.append(text)
+
+    @staticmethod
+    def _is_junk(attrs: dict) -> bool:
+        haystack = ((attrs.get("class") or "") + " " + (attrs.get("id") or "")).lower()
+        return any(hint in haystack for hint in _JUNK_HINTS)
 
     def handle_starttag(self, tag, attrs):
         a = {str(k).lower(): (v or "") for k, v in attrs}
@@ -60,8 +74,12 @@ class ArticleParser(HTMLParser):
         elif tag == "link" and not self.link_image:
             if "image_src" in (a.get("rel") or ""):
                 self.link_image = (a.get("href") or "").strip() or None
-        if tag in _SKIP_TAGS:
-            self._skip += 1
+        if self._skip_stack:
+            if tag not in _VOID_TAGS:
+                self._skip_stack.append(tag)
+        elif tag in _SKIP_TAGS or self._is_junk(a):
+            if tag not in _VOID_TAGS:
+                self._skip_stack.append(tag)
         elif tag == "article":
             self._article += 1
         elif tag == "main":
@@ -72,13 +90,18 @@ class ArticleParser(HTMLParser):
     def handle_endtag(self, tag):
         if tag == "script":
             self._in_ldjson = False
-        if tag in _SKIP_TAGS and self._skip:
-            self._skip -= 1
-        elif tag == "article" and self._article:
+        if self._skip_stack and tag in self._skip_stack:
+            while self._skip_stack:
+                top = self._skip_stack.pop()
+                if top == tag:
+                    break
+        elif tag == "article" and self._article and not self._skip_stack:
             self._article -= 1
-        elif tag == "main" and self._main:
+        elif tag == "main" and self._main and not self._skip_stack:
             self._main -= 1
-        if tag in _BLOCK_TAGS:
+        if tag == "p":
+            self._emit("\n\n")
+        elif tag in _BLOCK_TAGS:
             self._emit(" ")
 
     def handle_data(self, data):
@@ -89,14 +112,17 @@ class ArticleParser(HTMLParser):
 
 
 def _clean(parts: list[str]) -> str:
+    """Whitespace normalisieren, aber Absatzumbrueche (\\n\\n) erhalten."""
     text = " ".join(parts)
-    return re.sub(r"\s+", " ", text).strip()
+    text = re.sub(r"[ \t]+", " ", text)
+    text = re.sub(r" *\n *", "\n", text)
+    text = re.sub(r"\n{3,}", "\n\n", text)
+    return text.strip()
 
 
 def _ldjson_article_body(parts: list[str]) -> str:
     """Text aus JSON-LD (articleBody) – viele Redaktionen betten den
     Artikeltext dort ein. HTML-Tags werden entfernt."""
-    import json as _json
 
     def _find(obj):
         if isinstance(obj, dict):
@@ -116,19 +142,27 @@ def _ldjson_article_body(parts: list[str]) -> str:
 
     for chunk in parts:
         try:
-            data = _json.loads(chunk)
+            data = json.loads(chunk)
         except Exception:
             continue
         body = _find(data)
         if body:
             text = re.sub(r"<[^>]+>", " ", body)
-            return re.sub(r"\s+", " ", text).strip()
+            text = re.sub(r"[ \t]+", " ", text)
+            text = re.sub(r" *\n *", "\n", text)
+            text = re.sub(r"\n{3,}", "\n\n", text)
+            return text.strip()
     return ""
 
 
 def _pick_text(article: str, ldjson: str, main: str, body: str) -> str | None:
-    """Laengster der Kandidaten (article/JSON-LD/main) – der eigentliche
-    Artikeltext; Body nur als Notnagel. Rueckgabe: VOLLSTAENDIGER Text."""
+    """Strikte Prioritaet statt 'laengster Kandidat': <article> zuerst
+    (dort steht der echte Text, keine Seitenleisten), dann JSON-LD,
+    dann <main>. Erster Kandidat mit substanzieller Laenge gewinnt;
+    sonst der laengste der drei, Body nur als Notnagel."""
+    for text in (article, ldjson, main):
+        if len(text) >= 400:
+            return text
     best = max((article, ldjson, main), key=len)
     if len(best) >= _MIN_TEXT:
         return best
