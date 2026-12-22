@@ -64,14 +64,29 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Fetch feeds (due sources only)
+      - name: Fetch feeds (due sources only, mit Wiederholung)
         run: |
-          if [ "${{ inputs.use_fixtures }}" = "true" ]; then
-            python scripts/fetch_rss.py --use-fixtures --force
-          elif [ "${{ inputs.force }}" = "true" ]; then
-            python scripts/fetch_rss.py --force
-          else
-            python scripts/fetch_rss.py
+          run_fetch() {
+            if [ "${{ inputs.use_fixtures }}" = "true" ]; then
+              python scripts/fetch_rss.py --use-fixtures --force
+            elif [ "${{ inputs.force }}" = "true" ]; then
+              python scripts/fetch_rss.py --force
+            else
+              python scripts/fetch_rss.py
+            fi
+          }
+          ok=0
+          for attempt in 1 2 3; do
+            if run_fetch; then
+              ok=1
+              break
+            fi
+            echo "Feed-Abruf fehlgeschlagen (Versuch $attempt/3) - neuer Versuch in 60 s..."
+            sleep 60
+          done
+          if [ "$ok" != "1" ]; then
+            echo "Alle Versuche fehlgeschlagen - letzter Lauf entscheidet ueber den Status:"
+            run_fetch
           fi
 
       - name: Rebuild database (prune/dedupe/validate)
