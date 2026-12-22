@@ -1,5 +1,16 @@
 """Originalseiten-Anreicherung: nur Hauptbild (og:image) + erste 400 Zeichen."""
+import pytest
+
+import enrich as enrich_mod
 from enrich import parse_article_html
+
+
+@pytest.fixture(autouse=True)
+def _no_traf(request, monkeypatch):
+    """Fallback-Parser-Tests deterministisch ohne Trafilatura testen."""
+    if "trafilatura" in request.node.name:
+        return
+    monkeypatch.setattr(enrich_mod, "_trafilatura_text", lambda html: "")
 
 HTML = """<html><head>
 <meta property="og:image" content="/bilder/haupt.jpg">
@@ -114,3 +125,60 @@ def test_reenrich_candidates_only_marked():
     ]
     got = [i["id"] for i in select_reenrich_candidates(items, {"m2"}, cap=120)]
     assert got == ["m1"]  # nur markierte + noch nicht bereinigte
+
+
+def test_rail_heading_container_skipped():
+    html = ("<article><h1>Echter Titel</h1>"
+            '<div class="irgendwas"><h2>Die meistgeklickten Artikel der letzten Tage</h2>'
+            "<p>Teaser fremd eins.</p><p>Teaser fremd zwei.</p></div>"
+            "<p>" + ("Echter Artikeltext Satz. " * 40) + "</p></article>")
+    img, text = parse_article_html(html, "https://example.de/a")
+    assert text is not None and "Echter Titel" in text
+    assert "Teaser fremd" not in text
+    assert "Echter Artikeltext" in text
+
+
+def test_ldjson_preferred_when_article_starts_with_rail():
+    html = ("<article><h2>Die meistgeklickten Artikel der letzten Tage</h2><p>"
+            + ("Fremder Teaser. " * 60) + "</p></article>"
+            '<script type="application/ld+json">{"articleBody":"'
+            + ("Sauberer Artikeltext. " * 60) + '"}</script>')
+    img, text = parse_article_html(html, "https://example.de/a")
+    assert text is not None and text.startswith("Sauberer Artikeltext")
+
+
+def test_trafilatura_preferred_over_junky_article(monkeypatch):
+    import enrich
+    clean = "Sauberer Haupttext. " * 60
+    monkeypatch.setattr(enrich, "_trafilatura_text", lambda html: clean)
+    html = ("<article><h2>Die meistgeklickten Artikel der letzten Tage</h2><p>"
+            + ("Fremder Teaser. " * 60) + "</p></article>")
+    img, text = enrich.parse_article_html(html, "https://example.de/a")
+    assert text == clean.strip()
+
+
+def test_junky_pick_is_rejected(monkeypatch):
+    import enrich
+    monkeypatch.setattr(enrich, "_trafilatura_text", lambda html: "")
+    html = ("<article><h2>Die meistgeklickten Artikel der letzten Tage</h2><p>"
+            + ("Fremder Teaser. " * 60) + "</p></article>")
+    img, text = enrich.parse_article_html(html, "https://example.de/a")
+    assert text is None  # ablehnen statt Junk zeigen -> Feed-Text bleibt
+
+
+def test_trafilatura_real_extraction():
+    import pytest
+    pytest.importorskip("trafilatura")
+    html = ("<html><head><title>T</title>"
+            '<meta property="og:image" content="https://example.de/haupt.jpg"></head><body>'
+            "<header><p>Kopfzeile Navigation</p></header>"
+            "<article><h1>Echter Titel</h1>"
+            "<div><h2>Die meistgeklickten Artikel der letzten Tage</h2>"
+            "<p>Fremder Teaser mit anderem Thema.</p></div>"
+            "<p>" + ("Der eigentliche Artikeltext beginnt hier und geht weiter. " * 30)
+            + "</p></article><aside>Empfehlungen</aside></body></html>")
+    img, text = parse_article_html(html, "https://example.de/a")
+    assert img == "https://example.de/haupt.jpg"
+    assert text is not None and len(text) > 200
+    assert "Fremder Teaser" not in text
+    assert "eigentliche Artikeltext" in text
