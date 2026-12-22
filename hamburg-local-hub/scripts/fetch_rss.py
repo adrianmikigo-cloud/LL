@@ -93,35 +93,83 @@ def fetch_fixture(source: dict, fixtures_dir: Path) -> tuple[list, str | None]:
     return parse_feed_bytes(path.read_bytes())
 
 
-ENRICH_MAX_PER_RUN = 50
+ENRICH_MAX_PER_RUN = 120
+RETRY_MAX_PER_RUN = 60
+
+
+def _store_original(item: dict, img: str | None, text: str | None,
+                    cleaned: set | None = None) -> bool:
+    """Hauptbild + Volltext aus dem Original in den Eintrag uebernehmen.
+    True, wenn sich etwas geaendert hat. Mit Text gilt der Eintrag als
+    sauber geholt und landet in der cleaned-Liste."""
+    changed = False
+    if img:
+        item["image_url"] = img
+        item["images"] = [{"url": img, "credit": None, "width": None, "height": None}]
+        item["image_width"] = None
+        item["image_height"] = None
+        changed = True
+    if text:
+        item["content_text"] = text  # Volltext
+        item["description"] = text[:600].rstrip()  # Schema-Limit (Teaser)
+        if cleaned is not None:
+            cleaned.add(item.get("id"))  # mit fixem Parser geholt -> sauber
+        changed = True
+    return changed
+
+
+def _round_robin_by_source(items: list[dict]) -> list[dict]:
+    """Eintraege quellenfair mischen: so deckt das Versuchs-Budget pro Lauf
+    alle Quellen ab, statt nur die erste (z. B. Kurslisten mit hunderten
+    neuen Eintraegen)."""
+    groups: dict[str, list[dict]] = {}
+    order: list[str] = []
+    for item in items:
+        sid = item.get("source_id") or ""
+        if sid not in groups:
+            groups[sid] = []
+            order.append(sid)
+        groups[sid].append(item)
+    out: list[dict] = []
+    idx = 0
+    while len(out) < len(items):
+        progressed = False
+        for sid in order:
+            if idx < len(groups[sid]):
+                out.append(groups[sid][idx])
+                progressed = True
+        if not progressed:
+            break
+        idx += 1
+    return out
 
 
 def enrich_new_items(new_items: list[dict], existing_ids: set,
-                     sources_by_id: dict, cleaned: set | None = None) -> int:
+                     sources_by_id: dict, cleaned: set | None = None,
+                     attempts: dict | None = None) -> int:
     """Neue Eintraege von der Originalseite anreichern: nur Hauptbild
     (og:image) + vollstaendigen Artikeltext. Nur fuer Eintraege, die
     noch nicht im Bestand sind; gedeckelt pro Lauf. Fehler (403, Timeout)
-    lassen die Feed-Werte unveraendert."""
+    lassen die Feed-Werte unveraendert, werden aber in attempts vermerkt,
+    damit der naechste Lauf es noch einmal versucht (Retry-Queue) statt
+    fuer immer beim Feed-Teaser zu bleiben."""
     changed = 0
     fetched = 0
-    for item in new_items:
+    for item in _round_robin_by_source(new_items):
         if item.get("id") in existing_ids or fetched >= ENRICH_MAX_PER_RUN:
             continue
         fetched += 1
         source = sources_by_id.get(item.get("source_id"), {})
         img, text = fetch_article_excerpt(item.get("source_url") or "",
                                           user_agent_for(source))
-        if img:
-            item["image_url"] = img
-            item["images"] = [{"url": img, "credit": None, "width": None, "height": None}]
-            item["image_width"] = None
-            item["image_height"] = None
+        if _store_original(item, img, text, cleaned):
             changed += 1
-        if text:
-            item["content_text"] = text  # Volltext
-            item["description"] = text[:600].rstrip()  # Schema-Limit (Teaser)
-            if cleaned is not None:
-                cleaned.add(item.get("id"))  # mit fixem Parser geholt -> sauber
+        if attempts is not None:
+            if text:
+                attempts.pop(item.get("id"), None)
+            else:
+                iid = item.get("id")
+                attempts[iid] = int(attempts.get(iid, 0)) + 1
     return changed
 
 
@@ -174,6 +222,41 @@ def backfill_existing(items: list[dict], sources_by_id: dict, attempts: dict) ->
             updated = True
         if updated:
             changed += 1
+    return changed
+
+
+def select_retry_candidates(items: list[dict], attempts: dict, cleaned: set,
+                            cap: int) -> list[dict]:
+    """Neue Eintraege, deren Original-Text beim ersten Versuch fehlte
+    (attempts aus enrich_new_items), noch nicht sauber geholt wurde und
+    noch eine Versuchs-Chance hat. Bewusst getrennt vom alten Backfill:
+    nur Eintraege, die schon einmal als NEU angefasst wurden."""
+    cands = [i for i in items
+             if 1 <= int(attempts.get(i.get("id"), 0)) < ENRICH_MAX_ATTEMPTS
+             and i.get("id") not in cleaned
+             and i.get("content_origin") != "fixture"]
+    cands.sort(key=lambda i: (i.get("fetched_at") or i.get("published_at") or ""),
+               reverse=True)
+    return cands[:cap]
+
+
+def retry_failed_enrichments(items: list[dict], sources_by_id: dict,
+                             attempts: dict, cleaned: set,
+                             cap: int = RETRY_MAX_PER_RUN) -> int:
+    """Zweite Chance fuer neue Eintraege mit fehlgeschlagenem Original-Text
+    (403/Timeout/JS gab es beim Neuzugang). Jeder Versuch zaehlt; danach
+    bleibt der Feed-Text stehen – keine endlosen Wiederholungen."""
+    changed = 0
+    for item in select_retry_candidates(items, attempts, cleaned, cap):
+        iid = item.get("id")
+        attempts[iid] = int(attempts.get(iid, 0)) + 1
+        source = sources_by_id.get(item.get("source_id"), {})
+        img, text = fetch_article_excerpt(item.get("source_url") or "",
+                                          user_agent_for(source))
+        if _store_original(item, img, text, cleaned):
+            changed += 1
+        if text:
+            attempts.pop(iid, None)
     return changed
 
 
@@ -245,14 +328,17 @@ def run(args) -> int:
     existing_archive = load_json(archive_path) if archive_path.exists() else []
     enrich_state_path = data_dir / "enrich-state.json"
     enrich_attempts: dict = {}
+    enrich_new_attempts: dict = {}
     enrich_cleaned: set = set()
     if not args.use_fixtures and enrich_state_path.exists():
         try:
             _state = load_json(enrich_state_path)
             enrich_attempts = dict(_state.get("attempts", {}))
+            enrich_new_attempts = dict(_state.get("new_attempts", {}))
             enrich_cleaned = set(_state.get("cleaned2", []))  # v2: Parser-Fix, einmal neu wischen
         except Exception:
             enrich_attempts = {}
+            enrich_new_attempts = {}
             enrich_cleaned = set()
 
     new_items: list[dict] = []
@@ -349,9 +435,14 @@ def run(args) -> int:
         print(f"fetch_rss: Bestand vom Original aufgefuellt: {backfilled}")
         reenriched = reenrich_existing(base_items, sources_by_id, enrich_cleaned)
         print(f"fetch_rss: verunreinigte Volltexte bereinigt: {reenriched}")
+        retried = retry_failed_enrichments(base_items, sources_by_id,
+                                           enrich_new_attempts, enrich_cleaned)
+        print(f"fetch_rss: fehlgeschlagene neue Original-Texte erneut versucht: {retried}")
         if new_items:
             known_ids = {i.get("id") for i in existing_items} | {i.get("id") for i in existing_archive}
-            enriched = enrich_new_items(new_items, known_ids, sources_by_id, cleaned=enrich_cleaned)
+            enriched = enrich_new_items(new_items, known_ids, sources_by_id,
+                                        cleaned=enrich_cleaned,
+                                        attempts=enrich_new_attempts)
             print(f"fetch_rss: Originalseiten angereichert: {enriched}")
 
     validator = make_validator(load_json(args.schema))
@@ -371,9 +462,10 @@ def run(args) -> int:
     if not args.use_fixtures:
         alive_ids = {i.get("id") for i in built} | {i.get("id") for i in archive_list}
         enrich_attempts = {k: v for k, v in enrich_attempts.items() if k in alive_ids}
+        enrich_new_attempts = {k: v for k, v in enrich_new_attempts.items() if k in alive_ids}
         enrich_cleaned = {c for c in enrich_cleaned if c in alive_ids}
         with enrich_state_path.open("w", encoding="utf-8") as fh:
-            json.dump({"attempts": enrich_attempts, "cleaned2": sorted(enrich_cleaned), "updated_at": _iso(now)}, fh, ensure_ascii=False, indent=2)
+            json.dump({"attempts": enrich_attempts, "new_attempts": enrich_new_attempts, "cleaned2": sorted(enrich_cleaned), "updated_at": _iso(now)}, fh, ensure_ascii=False, indent=2)
             fh.write("\n")
 
     status_doc = {"generated_at": _iso(now), "mode": "fixtures" if args.use_fixtures else "live",
