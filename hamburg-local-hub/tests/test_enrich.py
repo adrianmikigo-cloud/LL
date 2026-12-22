@@ -114,3 +114,23 @@ def test_reenrich_candidates_only_marked():
     ]
     got = [i["id"] for i in select_reenrich_candidates(items, {"m2"}, cap=120)]
     assert got == ["m1"]  # nur markierte + noch nicht bereinigte
+
+
+def test_rail_heading_container_skipped():
+    html = ("<article><h1>Echter Titel</h1>"
+            '<div class="irgendwas"><h2>Die meistgeklickten Artikel der letzten Tage</h2>'
+            "<p>Teaser fremd eins.</p><p>Teaser fremd zwei.</p></div>"
+            "<p>" + ("Echter Artikeltext Satz. " * 40) + "</p></article>")
+    img, text = parse_article_html(html, "https://example.de/a")
+    assert text is not None and text.startswith("Echter Titel")
+    assert "Teaser fremd" not in text
+    assert "Echter Artikeltext" in text
+
+
+def test_ldjson_preferred_when_article_starts_with_rail():
+    html = ("<article><h2>Die meistgeklickten Artikel der letzten Tage</h2><p>"
+            + ("Fremder Teaser. " * 60) + "</p></article>"
+            '<script type="application/ld+json">{"articleBody":"'
+            + ("Sauberer Artikeltext. " * 60) + '"}</script>')
+    img, text = parse_article_html(html, "https://example.de/a")
+    assert text is not None and text.startswith("Sauberer Artikeltext")

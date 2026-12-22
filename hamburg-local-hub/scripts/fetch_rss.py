@@ -250,7 +250,7 @@ def run(args) -> int:
         try:
             _state = load_json(enrich_state_path)
             enrich_attempts = dict(_state.get("attempts", {}))
-            enrich_cleaned = set(_state.get("cleaned", []))
+            enrich_cleaned = set(_state.get("cleaned2", []))  # v2: Parser-Fix, einmal neu wischen
         except Exception:
             enrich_attempts = {}
             enrich_cleaned = set()
@@ -373,7 +373,7 @@ def run(args) -> int:
         enrich_attempts = {k: v for k, v in enrich_attempts.items() if k in alive_ids}
         enrich_cleaned = {c for c in enrich_cleaned if c in alive_ids}
         with enrich_state_path.open("w", encoding="utf-8") as fh:
-            json.dump({"attempts": enrich_attempts, "cleaned": sorted(enrich_cleaned), "updated_at": _iso(now)}, fh, ensure_ascii=False, indent=2)
+            json.dump({"attempts": enrich_attempts, "cleaned2": sorted(enrich_cleaned), "updated_at": _iso(now)}, fh, ensure_ascii=False, indent=2)
             fh.write("\n")
 
     status_doc = {"generated_at": _iso(now), "mode": "fixtures" if args.use_fixtures else "live",

@@ -22,7 +22,23 @@ _BLOCK_TAGS = {"p", "div", "section", "article", "main", "li",
 # "Meistgeklickt"-Rails, Related-Listen, Social-/Newsletter-Boxen).
 _JUNK_HINTS = ("sidebar", "seitenleiste", "meistgeklickt", "meistgelesen",
                "most-read", "mostread", "related", "empfehl", "teaserlist",
-               "teaser-list", "newsletter", "social-share", "share-buttons")
+               "teaser-list", "newsletter", "social-share", "share-buttons",
+               "curate", "rail", "widget", "recommend")
+_HEADING_TAGS = {"h1", "h2", "h3", "h4", "h5", "h6"}
+# Ueberschriften, unter denen Redaktionen Seitenleisten/Rails einbetten
+# (z. B. Kreiszeitung: "Die meistgeklickten Artikel der letzten Tage"
+# steht im <article> VOR dem eigentlichen Text).
+_JUNK_HEADING_RE = re.compile(
+    r"meistgeklickt|meistgelesen|meist\s+gelesen|most\s*read"
+    r"|könnte (sie|dich) auch interessieren|ähnliche.*artikel"
+    r"|related\s+(articles|stories)|empfehlungen|mehr zum thema"
+    r"|lesen sie auch|auch interessant", re.I)
+_JUNK_PARAGRAPHS = {"redakteur", "redakteurin", "autor", "autorin",
+                    "die meistgeklickten artikel der letzten tage",
+                    "meistgelesene artikel", "meistgeklickte artikel",
+                    "most read", "related articles", "ähnliche artikel",
+                    "empfehlungen für sie", "das könnte sie auch interessieren",
+                    "mehr zum thema", "lesen sie auch"}
 
 
 class ArticleParser(HTMLParser):
@@ -38,14 +54,24 @@ class ArticleParser(HTMLParser):
         self._article = 0
         self._main = 0
         self._skip_stack: list[str] = []
+        self._elem_stack: list[str] = []
+        self._junk_skip_until: int | None = None
+        self._heading_buf: list[str] | None = None
+        self._heading_tag: str | None = None
         self._in_ldjson = False
         self.article_parts: list[str] = []
         self.main_parts: list[str] = []
         self.body_parts: list[str] = []
         self.ld_parts: list[str] = []
 
-    def _emit(self, text: str) -> None:
+    def _suppressing(self) -> bool:
         if self._skip_stack:
+            return True
+        return (self._junk_skip_until is not None
+                and len(self._elem_stack) > self._junk_skip_until)
+
+    def _emit(self, text: str) -> None:
+        if self._suppressing():
             return
         if self._article:
             self.article_parts.append(text)
@@ -74,6 +100,12 @@ class ArticleParser(HTMLParser):
         elif tag == "link" and not self.link_image:
             if "image_src" in (a.get("rel") or ""):
                 self.link_image = (a.get("href") or "").strip() or None
+        if tag not in _VOID_TAGS:
+            self._elem_stack.append(tag)
+        if (tag in _HEADING_TAGS and self._heading_buf is None
+                and not self._suppressing()):
+            self._heading_buf = []
+            self._heading_tag = tag
         if self._skip_stack:
             if tag not in _VOID_TAGS:
                 self._skip_stack.append(tag)
@@ -87,9 +119,24 @@ class ArticleParser(HTMLParser):
         if tag in _BLOCK_TAGS:
             self._emit(" ")
 
+    def _maybe_skip_junk_container(self) -> None:
+        text = " ".join(self._heading_buf or []).lower()
+        if not _JUNK_HEADING_RE.search(text):
+            return
+        if len(self._elem_stack) < 2:
+            return
+        parent = self._elem_stack[-2]
+        if parent not in ("div", "section", "aside", "ul", "span"):
+            return  # nur Container auslassen, nie das ganze <article>
+        self._junk_skip_until = len(self._elem_stack) - 2  # Index des Containers
+
     def handle_endtag(self, tag):
         if tag == "script":
             self._in_ldjson = False
+        if self._heading_tag == tag and self._heading_buf is not None:
+            self._maybe_skip_junk_container()
+            self._heading_buf = None
+            self._heading_tag = None
         if self._skip_stack and tag in self._skip_stack:
             while self._skip_stack:
                 top = self._skip_stack.pop()
@@ -99,6 +146,14 @@ class ArticleParser(HTMLParser):
             self._article -= 1
         elif tag == "main" and self._main and not self._skip_stack:
             self._main -= 1
+        if tag in self._elem_stack:
+            while self._elem_stack:
+                top = self._elem_stack.pop()
+                if top == tag:
+                    break
+        if (self._junk_skip_until is not None
+                and len(self._elem_stack) <= self._junk_skip_until):
+            self._junk_skip_until = None
         if tag == "p":
             self._emit("\n\n")
         elif tag in _BLOCK_TAGS:
@@ -108,6 +163,8 @@ class ArticleParser(HTMLParser):
         if self._in_ldjson:
             self.ld_parts.append(data)
             return
+        if self._heading_buf is not None and not self._suppressing():
+            self._heading_buf.append(data)
         self._emit(data)
 
 
@@ -159,7 +216,12 @@ def _pick_text(article: str, ldjson: str, main: str, body: str) -> str | None:
     """Strikte Prioritaet statt 'laengster Kandidat': <article> zuerst
     (dort steht der echte Text, keine Seitenleisten), dann JSON-LD,
     dann <main>. Erster Kandidat mit substanzieller Laenge gewinnt;
-    sonst der laengste der drei, Body nur als Notnagel."""
+    sonst der laengste der drei, Body nur als Notnagel. Beginnt der
+    Artikeltext mit einer Rail-Ueberschrift, ist JSON-LD sauberer."""
+    head = article[:800].lower()
+    if len(ldjson) >= _MIN_TEXT and any(
+            m in head for m in ("meistgeklickt", "meistgelesen", "most read")):
+        return ldjson
     for text in (article, ldjson, main):
         if len(text) >= 400:
             return text
@@ -187,9 +249,27 @@ def parse_article_html(html_text: str, base_url: str) -> tuple[str | None, str |
                       _ldjson_article_body(parser.ld_parts),
                       _clean(parser.main_parts),
                       _clean(parser.body_parts))
+    if text:
+        text = _drop_junk_paragraphs(text)
     if text and len(text) > 20000:  # Schema-Limit fuer content_text
         text = text[:19999].rstrip() + "…"
     return img, text
+
+
+def _drop_junk_paragraphs(text: str) -> str:
+    """Einzelne Junk-Absaetze entfernen (Bildzaehler, Rollenlabels,
+    Rail-Ueberschriften), die trotz Container-Skip uebrig bleiben."""
+    kept = []
+    for para in text.split("\n\n"):
+        stripped = para.strip()
+        if not stripped:
+            continue
+        if re.fullmatch(r"\d+\s+Bilder", stripped):
+            continue
+        if stripped.lower() in _JUNK_PARAGRAPHS:
+            continue
+        kept.append(para)
+    return "\n\n".join(kept).strip()
 
 
 def fetch_article_excerpt(url: str, user_agent: str, timeout: float = 10) -> tuple[str | None, str | None]:
