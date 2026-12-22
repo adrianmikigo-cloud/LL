@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import ItemCard from '../../components/ItemCard.astro';
 import {
-  sources, itemsBySource, statusBySourceId, categoryLabel, formatDateTime,
+  sources, itemsBySource, statusBySourceId, categoryLabel, formatDateTime, regionBySlug,
 } from '../../lib/data';
 
 export function getStaticPaths() {
@@ -34,6 +34,7 @@ const stateLabel =
       <h1>🔎 {source.name}</h1>
       <p>
         <a href={source.url} target="_blank" rel="noopener noreferrer">{source.url} ↗</a><br />
+        📍 Region: {regionBySlug.get(source.region) ? <a href={withBase(`region/${source.region}`)}>{regionBySlug.get(source.region)?.label_de}</a> : 'nicht angegeben'}<br />
         Bereich: {categoryLabel(source.default_category)}
         {source.subcategory ? ` · ${source.subcategory}` : ''}
         · Abruf alle {source.interval_minutes} Min.

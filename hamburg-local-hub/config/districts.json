@@ -286,6 +286,147 @@
       "aliases": [
         "Buxtehude"
       ]
+    },
+    {
+      "name": "Lüneburg",
+      "kind": "town",
+      "region": "Süd",
+      "lat": 53.248,
+      "lng": 10.414,
+      "aliases": [
+        "Lüneburg"
+      ]
+    },
+    {
+      "name": "Bad Oldesloe",
+      "kind": "town",
+      "region": "Ost",
+      "lat": 53.812,
+      "lng": 10.377,
+      "aliases": [
+        "Bad Oldesloe"
+      ]
+    },
+    {
+      "name": "Lübeck",
+      "kind": "town",
+      "region": "Schleswig-Holstein",
+      "lat": 53.869,
+      "lng": 10.686,
+      "aliases": [
+        "Lübeck"
+      ]
+    },
+    {
+      "name": "Mölln",
+      "kind": "town",
+      "region": "Schleswig-Holstein",
+      "lat": 53.612,
+      "lng": 10.685,
+      "aliases": [
+        "Mölln"
+      ]
+    },
+    {
+      "name": "Ratzeburg",
+      "kind": "town",
+      "region": "Schleswig-Holstein",
+      "lat": 53.702,
+      "lng": 10.757,
+      "aliases": [
+        "Ratzeburg"
+      ]
+    },
+    {
+      "name": "Eutin",
+      "kind": "town",
+      "region": "Schleswig-Holstein",
+      "lat": 54.138,
+      "lng": 10.62,
+      "aliases": [
+        "Eutin"
+      ]
+    },
+    {
+      "name": "Fehmarn",
+      "kind": "town",
+      "region": "Schleswig-Holstein",
+      "lat": 54.437,
+      "lng": 11.196,
+      "aliases": [
+        "Fehmarn"
+      ]
+    },
+    {
+      "name": "Kiel",
+      "kind": "town",
+      "region": "Schleswig-Holstein",
+      "lat": 54.323,
+      "lng": 10.122,
+      "aliases": [
+        "Kiel"
+      ]
+    },
+    {
+      "name": "Plön",
+      "kind": "town",
+      "region": "Schleswig-Holstein",
+      "lat": 54.159,
+      "lng": 10.421,
+      "aliases": [
+        "Plön"
+      ]
+    },
+    {
+      "name": "Rendsburg",
+      "kind": "town",
+      "region": "Schleswig-Holstein",
+      "lat": 54.304,
+      "lng": 9.662,
+      "aliases": [
+        "Rendsburg",
+        "Eckernförde"
+      ]
+    },
+    {
+      "name": "Neumünster",
+      "kind": "town",
+      "region": "Schleswig-Holstein",
+      "lat": 54.071,
+      "lng": 9.987,
+      "aliases": [
+        "Neumünster"
+      ]
+    },
+    {
+      "name": "Flensburg",
+      "kind": "town",
+      "region": "Schleswig-Holstein",
+      "lat": 54.784,
+      "lng": 9.432,
+      "aliases": [
+        "Flensburg"
+      ]
+    },
+    {
+      "name": "Husum",
+      "kind": "town",
+      "region": "Schleswig-Holstein",
+      "lat": 54.477,
+      "lng": 9.05,
+      "aliases": [
+        "Husum"
+      ]
+    },
+    {
+      "name": "Rostock",
+      "kind": "town",
+      "region": "Mecklenburg-Vorpommern",
+      "lat": 54.092,
+      "lng": 12.139,
+      "aliases": [
+        "Rostock"
+      ]
     }
   ]
 }

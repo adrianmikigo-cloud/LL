@@ -1,0 +1,134 @@
+---
+import Base from '../../layouts/Base.astro';
+import ItemCard from '../../components/ItemCard.astro';
+import {
+  regionList, regionSources, itemsByRegion, regionGroupLabel,
+  statusBySourceId, sourceCount, categoryLabel, formatDateTime,
+} from '../../lib/data';
+
+export function getStaticPaths() {
+  return regionList.map((region) => ({
+    params: { region: region.slug },
+    props: { region },
+  }));
+}
+
+const { region } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const withBase = (p: string) => `${base}/${p.replace(/^\/+/, '')}`;
+
+const rSources = regionSources(region);
+const enabledSources = rSources.filter((s: any) => s.enabled);
+const rItems = itemsByRegion(region);
+const liveCount = rItems.filter((i) => !i.archived).length;
+
+const stateLabel = (s: any) => {
+  const st = statusBySourceId.get(s.id);
+  if (!s.enabled) return ['Deaktiviert', 'src-muted'];
+  if (st?.status === 'ok') return ['Erreichbar', 'src-ok'];
+  if (st?.status === 'error') return ['Fehler beim Abruf', 'src-error'];
+  if (st?.status === 'skipped_not_due') return ['Wartet (Intervall)', 'src-muted'];
+  return ['Noch nicht abgerufen', 'src-muted'];
+};
+---
+<Base title={`Region: ${region.label_de}`} description={`${region.description_de} RSS-Quellen und Einträge aus ${region.label_de} im Hamburg Local Hub.`}>
+  <div class="container">
+    <p class="detail-back">
+      <a href={withBase('')}>← Start</a> ·
+      <a href={withBase('regionen')}>📍 Alle Regionen</a> ·
+      <span>{regionGroupLabel(region.group)}</span>
+    </p>
+
+    <header class="page-head">
+      <h1>📍 {region.label_de}</h1>
+      <p>{region.description_de}</p>
+      {region.coverage_note && <p style="margin-top:8px">{region.coverage_note}</p>}
+      <div class="stat-tiles" style="margin-top:18px">
+        <div class="stat-tile"><strong>{rSources.length}</strong><span>RSS-Quellen in dieser Region ({enabledSources.length} aktiv abgerufen)</span></div>
+        <div class="stat-tile"><strong>{rItems.length}</strong><span>Einträge aus dieser Region ({liveCount} aktuell, {rItems.length - liveCount} im Archiv)</span></div>
+        <div class="stat-tile"><strong>{region.places.length ? region.places.join(' · ') : '—'}</strong><span>Orte / Stadtteile dieser Region</span></div>
+      </div>
+    </header>
+
+    <nav class="region-chips region-switcher" aria-label="Region wechseln">
+      <span class="region-chips-label">📍 Region wechseln:</span>
+      {regionList.map((r) => (
+        <a
+          class:list={['region-chip', r.slug === region.slug && 'region-chip-active']}
+          href={withBase(`region/${r.slug}`)}
+          aria-current={r.slug === region.slug ? 'page' : undefined}
+        >{r.label_de}</a>
+      ))}
+      <a class="region-chip" href={withBase('regionen')}>Alle Regionen →</a>
+    </nav>
+
+    <section aria-labelledby="region-sources-h" style="margin-top:26px">
+      <div class="section-head">
+        <h2 id="region-sources-h">📡 RSS-Quellen aus {region.label_de}</h2>
+        <a href={withBase('quellen')}>Alle Quellen &amp; Status →</a>
+      </div>
+      {region.slug === 'hamburg' && (
+        <p>Hamburg insgesamt: Stadtquellen plus die Quellen der einzelnen Stadtteile (St. Pauli, Altona, Eimsbüttel, Harburg, Bergedorf).</p>
+      )}
+      {rSources.length ? (
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Quelle (RSS)</th><th>Bereich</th><th>Intervall</th><th>Status</th><th>Einträge</th><th>Letzter Erfolg</th></tr>
+            </thead>
+            <tbody>
+              {rSources.map((s: any) => {
+                const st = statusBySourceId.get(s.id);
+                const [label, cls] = stateLabel(s);
+                return (
+                  <tr>
+                    <td>
+                      <a href={withBase(`quelle/${s.id}`)}><strong>{s.name}</strong></a>
+                      {' · '}<a href={s.url} target="_blank" rel="noopener noreferrer">Feed ↗</a>
+                      {s.region !== region.slug && region.slug === 'hamburg' && (
+                        <><br /><span class="src-muted" style="font-size:.8rem">Stadtteil-Quelle</span></>
+                      )}
+                    </td>
+                    <td>{categoryLabel(s.default_category)}</td>
+                    <td>alle {s.interval_minutes} Min.</td>
+                    <td>
+                      <span class={cls}>{label}</span>
+                      {st?.last_error && <><br /><span class="src-error" style="font-size:.8rem">{st.last_error}</span></>}
+                    </td>
+                    <td>{sourceCount(s.id)}</td>
+                    <td>{st?.last_success_at ? formatDateTime(st.last_success_at) : '—'}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      ) : (
+        <div class="empty-state">
+          <p><strong>Noch keine eigene RSS-Quelle nur für diese Region.</strong></p>
+          <p>
+            Das ist kein Fehler des Portals: Für diese Region liefert noch kein Anbieter einen
+            brauchbaren eigenen Feed. Einträge mit Ortsbezug aus den umliegenden Quellen werden
+            unten gesammelt. Sobald ein passender Feed gefunden und geprüft ist, erscheint er hier –
+            der Status aller Quellen steht auf der <a href={withBase('quellen')}>Quellen-Seite</a>.
+          </p>
+        </div>
+      )}
+    </section>
+
+    <section aria-labelledby="region-items-h" style="margin-top:30px">
+      <div class="section-head">
+        <h2 id="region-items-h">📰 Einträge aus {region.label_de}</h2>
+        <span>{rItems.length} Einträge (neueste zuerst)</span>
+      </div>
+      {rItems.length ? (
+        <div class="grid">{rItems.map((item) => <ItemCard item={item} />)}</div>
+      ) : (
+        <div class="empty-state">
+          Noch keine Einträge mit Bezug zu {region.label_de}. Neue Meldungen erscheinen hier
+          automatisch, sobald eine Quelle darüber berichtet.
+        </div>
+      )}
+    </section>
+  </div>
+</Base>

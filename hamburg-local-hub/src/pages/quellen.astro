@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { sources, statusBySourceId, status, formatDateTime, formatDate, categoryLabel, itemsBySource, sourceCount, items, archivedItems } from '../lib/data';
+import { sources, statusBySourceId, status, formatDateTime, formatDate, categoryLabel, itemsBySource, sourceCount, items, archivedItems, regionBySlug } from '../lib/data';
 
 const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
 const generatedAt = status?.generated_at ?? null;
@@ -34,7 +34,7 @@ const sourcesWithItems = sources.filter((s: any) => sourceCount(s.id) > 0).lengt
       <div class="table-wrap">
         <table>
           <thead>
-            <tr><th>Quelle</th><th>Bereich</th><th>Intervall</th><th>Status</th><th>Letzter Erfolg</th><th>Neueste Einträge (Lauf)</th></tr>
+            <tr><th>Quelle</th><th>Bereich</th><th>📍 Region (RSS)</th><th>Intervall</th><th>Status</th><th>Letzter Erfolg</th><th>Neueste Einträge (Lauf)</th></tr>
           </thead>
           <tbody>
             {sources.map((s: any) => {
@@ -56,6 +56,7 @@ const sourcesWithItems = sources.filter((s: any) => sourceCount(s.id) > 0).lengt
                     {s.notes && <><br /><span class="src-muted" style="font-size:.8rem">{s.notes}</span></>}
                   </td>
                   <td>{categoryLabel(s.default_category)}</td>
+                  <td>{regionBySlug.get(s.region) ? <a href={`${base}/region/${s.region}`}>📍 {regionBySlug.get(s.region)?.label_de}</a> : '—'}</td>
                   <td>alle {s.interval_minutes} Min.</td>
                   <td>
                     <span class={cls}>{label}</span>
