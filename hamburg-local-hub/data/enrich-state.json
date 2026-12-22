@@ -121,10 +121,13 @@
     "fc_st_pauli-9562da83344a01b7": 1
   },
   "new_attempts": {
-    "landeszeitung-57adcafba53ec756": 2
+    "landeszeitung-57adcafba53ec756": 2,
+    "oz_rostock-c489bc8302c42f57": 1,
+    "landeszeitung-eb0397437bbf226c": 1
   },
   "cleaned2": [
     "altona93-84ee6f68718bd7c5",
+    "bild_hamburg-53c5bb94aadfd17c",
     "buchholz_aktuell-10517ad4f0eab302",
     "buchholz_aktuell-28e6a9436330e66e",
     "buchholz_aktuell-84f577d9ed9016cc",
@@ -245,5 +248,5 @@
     "swiecie24-8a569e0c290d4c5f",
     "tcz_pl-270779344f14763e"
   ],
-  "updated_at": "2026-12-22T22:02:19.694567Z"
+  "updated_at": "2026-12-22T22:40:08.143560Z"
 }
