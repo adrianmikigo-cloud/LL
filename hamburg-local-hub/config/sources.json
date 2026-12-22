@@ -690,6 +690,45 @@
       "enabled": true,
       "interval_minutes": 60,
       "notes": "Online-Zeitung für Buchholz in der Nordheide und Umgebung. Verifiziert per fetch_page am 22.12.2026 (WordPress-Feed, aktuelle Beiträge mit Volltext-Auszug und Bildern)."
+    },
+    {
+      "id": "kociewiak",
+      "name": "Kociewiak.pl – Starogard Gdański",
+      "url": "https://www.kociewiak.pl/rss/articles/pl",
+      "type": "rss",
+      "language": "pl",
+      "default_category": "nachrichten",
+      "region": "kociewie",
+      "official": false,
+      "enabled": true,
+      "interval_minutes": 60,
+      "notes": "Nachrichtenportal fuer Starogard Gdanski, Kreis Starogard und Tczew (Kociewie). RSS mit Volltexten; per fetch_page am 22.12.2026 verifiziert (aktuelle Eintraege)."
+    },
+    {
+      "id": "tcz_pl",
+      "name": "Tcz.pl – Tczew",
+      "url": "https://www.tcz.pl/rss/aktualnosci/sitemap.xml",
+      "type": "rss",
+      "language": "pl",
+      "default_category": "nachrichten",
+      "region": "kociewie",
+      "official": false,
+      "enabled": true,
+      "interval_minutes": 60,
+      "notes": "Nachrichtenportal fuer Tczew (Kociewie). RSS-Kanal 'Aktualnosci'; per fetch_page am 22.12.2026 verifiziert (aktuelle Eintraege mit Bildern)."
+    },
+    {
+      "id": "swiecie24",
+      "name": "Świecie24",
+      "url": "https://swiecie24.pl/pl/rss.xml",
+      "type": "rss",
+      "language": "pl",
+      "default_category": "nachrichten",
+      "region": "kociewie",
+      "official": false,
+      "enabled": true,
+      "interval_minutes": 60,
+      "notes": "Nachrichtenportal fuer Swiecie und den Powiat Swiecki (Kociewie an der Weichsel). RSS unter /pl/rss.xml; per fetch_page am 22.12.2026 verifiziert (aktuelle Eintraege)."
     }
   ]
 }

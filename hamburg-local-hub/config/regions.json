@@ -31,6 +31,10 @@
     {
       "slug": "mv",
       "label_de": "Mecklenburg-Vorpommern"
+    },
+    {
+      "slug": "pommern",
+      "label_de": "Polen – Pommern & Kociewie"
     }
   ],
   "regions": [
@@ -295,6 +299,18 @@
       "kind": "stadt",
       "places": [
         "Rostock"
+      ]
+    },
+    {
+      "slug": "kociewie",
+      "label_de": "Kociewie (Pommern)",
+      "description_de": "Kociewie in Nordpolen (Woiwodschaft Pommern) entlang der Weichsel – Starogard Gdański, Tczew, Pelplin und Świecie. Polnische Lokalquellen (Kociewiak, Tcz.pl, Świecie24) decken die Region ab.",
+      "group": "pommern",
+      "kind": "region",
+      "places": [
+        "Starogard Gdański",
+        "Tczew",
+        "Pelplin"
       ]
     }
   ],
