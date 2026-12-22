@@ -120,7 +120,7 @@
     "fc_st_pauli-913adf2cee63ef00": 1,
     "fc_st_pauli-9562da83344a01b7": 1
   },
-  "cleaned": [
+  "cleaned2": [
     "altona93-84ee6f68718bd7c5",
     "buchholz_aktuell-10517ad4f0eab302",
     "buchholz_aktuell-28e6a9436330e66e",
@@ -228,9 +228,11 @@
     "landkreis_harburg-658d06036b2aac2f",
     "landkreis_harburg-8dca374b95019689",
     "landkreis_harburg-b099111416c88049",
+    "ndr_hamburg-9946fe656d091457",
     "ndr_kultur-de7220cb6d0983e9",
+    "shz_kiel-63473d0556f70ac2",
     "swiecie24-8a569e0c290d4c5f",
     "tcz_pl-270779344f14763e"
   ],
-  "updated_at": "2026-12-22T20:03:50.710773Z"
+  "updated_at": "2026-12-22T20:16:41.342175Z"
 }
