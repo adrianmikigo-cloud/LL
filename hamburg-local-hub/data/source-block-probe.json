@@ -1,0 +1,379 @@
+{
+  "summary": {
+    "OK": 27,
+    "BLOCK_HTTP": 10,
+    "CAPTCHA": 2
+  },
+  "results": [
+    {
+      "source_id": "ndr_hamburg",
+      "rss_status": 200,
+      "rss_bytes": 90279,
+      "domain": "www.ndr.de",
+      "article_status": 200,
+      "article_chars": 4632,
+      "final_domain": "www.ndr.de",
+      "class": "OK"
+    },
+    {
+      "source_id": "abendblatt_hamburg",
+      "rss_status": 200,
+      "rss_bytes": 86261,
+      "domain": "www.abendblatt.de",
+      "article_status": 200,
+      "article_chars": 5125,
+      "final_domain": "www.abendblatt.de",
+      "class": "OK"
+    },
+    {
+      "source_id": "kultur_hamburg_veranstaltungen",
+      "rss_status": 200,
+      "rss_bytes": 33894,
+      "domain": "www.kultur-hamburg.de",
+      "article_status": 200,
+      "article_chars": 7155,
+      "final_domain": "www.kultur-hamburg.de",
+      "class": "OK"
+    },
+    {
+      "source_id": "kultur_hamburg_kurse",
+      "rss_status": 200,
+      "rss_bytes": 32278,
+      "domain": "www.kultur-hamburg.de",
+      "article_status": 200,
+      "article_chars": 6443,
+      "final_domain": "www.kultur-hamburg.de",
+      "class": "OK"
+    },
+    {
+      "source_id": "presseportal_polizei_hamburg",
+      "rss_status": 200,
+      "rss_bytes": 21524,
+      "domain": "www.presseportal.de",
+      "article_status": 200,
+      "article_chars": 5992,
+      "final_domain": "www.presseportal.de",
+      "class": "OK"
+    },
+    {
+      "source_id": "mopo_hamburg",
+      "rss_status": 200,
+      "rss_bytes": 53805,
+      "domain": "www.mopo.de",
+      "article_status": 200,
+      "article_chars": 3594,
+      "final_domain": "www.mopo.de",
+      "class": "OK"
+    },
+    {
+      "source_id": "eimsbuetteler_nachrichten",
+      "rss_status": 200,
+      "rss_bytes": 14615,
+      "domain": "www.eimsbuetteler-nachrichten.de",
+      "article_status": 200,
+      "article_chars": 7914,
+      "final_domain": "www.eimsbuetteler-nachrichten.de",
+      "class": "OK"
+    },
+    {
+      "source_id": "hinz_und_kunzt",
+      "rss_status": 200,
+      "rss_bytes": 14157,
+      "domain": "www.hinzundkunzt.de",
+      "article_status": 200,
+      "article_chars": 7126,
+      "final_domain": "www.hinzundkunzt.de",
+      "class": "OK"
+    },
+    {
+      "source_id": "fc_st_pauli",
+      "rss_status": 200,
+      "rss_bytes": 186416,
+      "domain": "www.fcstpauli.com",
+      "article_status": 200,
+      "article_chars": 9793,
+      "final_domain": "www.fcstpauli.com",
+      "class": "OK"
+    },
+    {
+      "source_id": "shz_pinneberg",
+      "rss_status": 200,
+      "rss_bytes": 20177,
+      "domain": "www.shz.de",
+      "article_status": 200,
+      "article_chars": 8613,
+      "final_domain": "www.shz.de",
+      "class": "OK"
+    },
+    {
+      "source_id": "ln_stormarn",
+      "rss_status": 200,
+      "rss_bytes": 20378,
+      "domain": "www.ln-online.de",
+      "article_status": 403,
+      "class": "BLOCK_HTTP"
+    },
+    {
+      "source_id": "altona93",
+      "rss_status": 200,
+      "rss_bytes": 55450,
+      "domain": "www.altona93.de",
+      "article_status": 200,
+      "article_chars": 3147,
+      "final_domain": "www.altona93.de",
+      "class": "OK"
+    },
+    {
+      "source_id": "zeit_hamburg",
+      "rss_status": 200,
+      "rss_bytes": 19954,
+      "domain": "www.zeit.de",
+      "article_status": 403,
+      "class": "BLOCK_HTTP"
+    },
+    {
+      "source_id": "hamburg_towers",
+      "rss_status": 200,
+      "rss_bytes": 145156,
+      "domain": "www.hamburgtowers.de",
+      "article_status": 200,
+      "article_chars": 8801,
+      "final_domain": "www.hamburgtowers.de",
+      "class": "CAPTCHA"
+    },
+    {
+      "source_id": "bild_hamburg",
+      "rss_status": 200,
+      "rss_bytes": 138249,
+      "domain": "www.bild.de",
+      "article_status": 200,
+      "article_chars": 7954,
+      "final_domain": "www.bild.de",
+      "class": "OK"
+    },
+    {
+      "source_id": "ndr_kultur",
+      "rss_status": 200,
+      "rss_bytes": 70873,
+      "domain": "www.ndr.de",
+      "article_status": 200,
+      "article_chars": 7613,
+      "final_domain": "www.ndr.de",
+      "class": "OK"
+    },
+    {
+      "source_id": "fink_hamburg",
+      "rss_status": 200,
+      "rss_bytes": 90899,
+      "domain": "fink.hamburg",
+      "article_status": 200,
+      "article_chars": 8276,
+      "final_domain": "fink.hamburg",
+      "class": "OK"
+    },
+    {
+      "source_id": "landeszeitung",
+      "rss_status": 200,
+      "rss_bytes": 130897,
+      "domain": "www.landeszeitung.de",
+      "article_status": 403,
+      "class": "BLOCK_HTTP"
+    },
+    {
+      "source_id": "presseportal_feuerwehr_hamburg",
+      "rss_status": 200,
+      "rss_bytes": 21048,
+      "domain": "www.presseportal.de",
+      "article_status": 200,
+      "article_chars": 12108,
+      "final_domain": "www.presseportal.de",
+      "class": "OK"
+    },
+    {
+      "source_id": "ln_luebeck",
+      "rss_status": 200,
+      "rss_bytes": 33489,
+      "domain": "www.ln-online.de",
+      "article_status": 403,
+      "class": "BLOCK_HTTP"
+    },
+    {
+      "source_id": "ln_herzogtum_lauenburg",
+      "rss_status": 200,
+      "rss_bytes": 17588,
+      "domain": "www.ln-online.de",
+      "article_status": 403,
+      "class": "BLOCK_HTTP"
+    },
+    {
+      "source_id": "ln_ostholstein",
+      "rss_status": 200,
+      "rss_bytes": 29822,
+      "domain": "www.ln-online.de",
+      "article_status": 403,
+      "class": "BLOCK_HTTP"
+    },
+    {
+      "source_id": "kn_kiel",
+      "rss_status": 200,
+      "rss_bytes": 35950,
+      "domain": "www.kn-online.de",
+      "article_status": 403,
+      "class": "BLOCK_HTTP"
+    },
+    {
+      "source_id": "shz_kiel",
+      "rss_status": 200,
+      "rss_bytes": 21475,
+      "domain": "www.shz.de",
+      "article_status": 200,
+      "article_chars": 10014,
+      "final_domain": "www.shz.de",
+      "class": "OK"
+    },
+    {
+      "source_id": "shz_rendsburg",
+      "rss_status": 200,
+      "rss_bytes": 20917,
+      "domain": "www.shz.de",
+      "article_status": 200,
+      "article_chars": 8530,
+      "final_domain": "www.shz.de",
+      "class": "OK"
+    },
+    {
+      "source_id": "kn_ploen",
+      "rss_status": 200,
+      "rss_bytes": 10753,
+      "domain": "www.kn-online.de",
+      "article_status": 403,
+      "class": "BLOCK_HTTP"
+    },
+    {
+      "source_id": "shz_neumuenster",
+      "rss_status": 200,
+      "rss_bytes": 19171,
+      "domain": "www.shz.de",
+      "article_status": 200,
+      "article_chars": 8453,
+      "final_domain": "www.shz.de",
+      "class": "OK"
+    },
+    {
+      "source_id": "shz_flensburg",
+      "rss_status": 200,
+      "rss_bytes": 19673,
+      "domain": "www.shz.de",
+      "article_status": 200,
+      "article_chars": 8516,
+      "final_domain": "www.shz.de",
+      "class": "OK"
+    },
+    {
+      "source_id": "kn_flensburg",
+      "rss_status": 200,
+      "rss_bytes": 8537,
+      "domain": "www.kn-online.de",
+      "article_status": 403,
+      "class": "BLOCK_HTTP"
+    },
+    {
+      "source_id": "oz_rostock",
+      "rss_status": 200,
+      "rss_bytes": 57840,
+      "domain": "www.ostsee-zeitung.de",
+      "article_status": 403,
+      "class": "BLOCK_HTTP"
+    },
+    {
+      "source_id": "shz_husum",
+      "rss_status": 200,
+      "rss_bytes": 20142,
+      "domain": "www.shz.de",
+      "article_status": 200,
+      "article_chars": 8478,
+      "final_domain": "www.shz.de",
+      "class": "OK"
+    },
+    {
+      "source_id": "shz_schleswig",
+      "rss_status": 200,
+      "rss_bytes": 20631,
+      "domain": "www.shz.de",
+      "article_status": 200,
+      "article_chars": 8483,
+      "final_domain": "www.shz.de",
+      "class": "OK"
+    },
+    {
+      "source_id": "kreiszeitung_nordheide",
+      "rss_status": 200,
+      "rss_bytes": 42163,
+      "domain": "www.kreiszeitung-wochenblatt.de",
+      "article_status": 200,
+      "article_chars": 40142,
+      "final_domain": "www.kreiszeitung-wochenblatt.de",
+      "class": "OK"
+    },
+    {
+      "source_id": "kreiszeitung_stade",
+      "rss_status": 200,
+      "rss_bytes": 45312,
+      "domain": "www.kreiszeitung-wochenblatt.de",
+      "article_status": 200,
+      "article_chars": 17573,
+      "final_domain": "www.kreiszeitung-wochenblatt.de",
+      "class": "OK"
+    },
+    {
+      "source_id": "kreiszeitung_buxtehude",
+      "rss_status": 200,
+      "rss_bytes": 43209,
+      "domain": "www.kreiszeitung-wochenblatt.de",
+      "article_status": 200,
+      "article_chars": 13774,
+      "final_domain": "www.kreiszeitung-wochenblatt.de",
+      "class": "OK"
+    },
+    {
+      "source_id": "landkreis_harburg",
+      "rss_status": 200,
+      "rss_bytes": 11780,
+      "domain": "www.landkreis-harburg.de",
+      "article_status": 200,
+      "article_chars": 26466,
+      "final_domain": "www.landkreis-harburg.de",
+      "class": "CAPTCHA"
+    },
+    {
+      "source_id": "buchholz_aktuell",
+      "rss_status": 200,
+      "rss_bytes": 52523,
+      "domain": "buchholz-aktuell.de",
+      "article_status": 200,
+      "article_chars": 5376,
+      "final_domain": "buchholz-aktuell.de",
+      "class": "OK"
+    },
+    {
+      "source_id": "tcz_pl",
+      "rss_status": 200,
+      "rss_bytes": 300000,
+      "domain": "www.tcz.pl",
+      "article_status": 200,
+      "article_chars": 15309,
+      "final_domain": "www.tcz.pl",
+      "class": "OK"
+    },
+    {
+      "source_id": "swiecie24",
+      "rss_status": 200,
+      "rss_bytes": 10021,
+      "domain": "swiecie24.pl",
+      "article_status": 200,
+      "article_chars": 6200,
+      "final_domain": "swiecie24.pl",
+      "class": "OK"
+    }
+  ]
+}
