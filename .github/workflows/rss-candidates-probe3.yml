@@ -1,0 +1,139 @@
+name: RSS-Candidates-Probe-3 (nur Diagnose, keine Inhalte)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Kandidaten Runde 3 pruefen (Status + Textlaengen, keine Inhalte speichern)
+        run: |
+          python3 - <<'PY'
+          import html, json, os, re, statistics, urllib.request, urllib.error
+          UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+          CANDIDATES = [
+              ("VentureBeat","AI WORLD","EN","https://venturebeat.com/feed/"),
+              ("Digital Trends","AI WORLD","EN","https://www.digitaltrends.com/feed/"),
+              ("Slashdot","AI WORLD","EN","https://slashdot.org/index.rss"),
+              ("Toms Guide","AI WORLD","EN","https://www.tomsguide.com/feeds/all.xml"),
+              ("Niebezpiecznik","AI WORLD","PL","https://niebezpiecznik.pl/feed"),
+              ("Chip.pl","AI WORLD","PL","https://www.chip.pl/feed"),
+              ("PCWorld.pl","AI WORLD","PL","https://www.pcworld.pl/feed"),
+              ("Chip.de","AI WORLD","DE","https://www.chip.de/rss.xml"),
+              ("PC-Welt.de","AI WORLD","DE","https://www.pcwelt.de/rss.xml"),
+              ("Universe Today","UNKNOWN WORLD","EN","https://www.universetoday.com/feed/"),
+              ("Space.com","UNKNOWN WORLD","EN","https://www.space.com/feeds/all.xml"),
+              ("Science News","UNKNOWN WORLD","EN","https://www.sciencenews.org/feed"),
+              ("New Atlas","UNKNOWN WORLD","EN","https://newatlas.com/rss/news/"),
+              ("Big Think","UNKNOWN WORLD","EN","https://bigthink.com/feed/"),
+              ("EarthSky","UNKNOWN WORLD","EN","https://earthsky.org/feed"),
+              ("Urania","UNKNOWN WORLD","PL","https://urania.edu.pl/feed"),
+              ("PetMD","ANIMAL PLANET","EN","https://www.petmd.com/feed"),
+              ("AKC","ANIMAL PLANET","EN","https://www.akc.org/feed"),
+              ("Earth.com","ANIMAL PLANET","EN","https://www.earth.com/feed/"),
+              ("Treehugger","ANIMAL PLANET","EN","https://www.treehugger.com/feed.xml"),
+              ("Top Gear","AUTO FUTURE","EN","https://www.topgear.com/rss.xml"),
+              ("The Drive","AUTO FUTURE","EN","https://www.thedrive.com/feed"),
+              ("MotorBiscuit","AUTO FUTURE","EN","https://www.motorbiscuit.com/feed"),
+              ("Auto Bild","AUTO FUTURE","DE","https://www.autobild.de/rss.xml"),
+              ("Real Simple","SMART LIFE","EN","https://www.realsimple.com/feed.xml"),
+              ("Apartment Therapy","SMART LIFE","EN","https://www.apartmenttherapy.com/feed"),
+              ("EatingWell","SMART LIFE","EN","https://www.eatingwell.com/rss.xml"),
+              ("Healthline","SMART LIFE","EN","https://www.healthline.com/rss.xml"),
+              ("Kuchnia Lidla","SMART LIFE","PL","https://kuchnialidla.pl/feed"),
+              ("Przepisy.pl","SMART LIFE","PL","https://www.przepisy.pl/rss.xml"),
+              ("NetDoktor.de","SMART LIFE","DE","https://www.netdoktor.de/rss.xml"),
+              ("Kerrang","POP CULTURE","EN","https://www.kerrang.com/feed"),
+              ("BrooklynVegan","POP CULTURE","EN","https://www.brooklynvegan.com/feed/"),
+              ("AllKpop","POP CULTURE","EN","https://www.allkpop.com/feed"),
+              ("Eska.pl","POP CULTURE","PL","https://www.eska.pl/feed"),
+          ]
+          def fetch(url, limit=3_000_000, timeout=15):
+              req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*", "Accept-Language": "de-DE,de;q=0.9"})
+              with urllib.request.urlopen(req, timeout=timeout) as r:
+                  return r.status, r.headers.get_content_charset() or "utf-8", r.read(limit)
+          def clean(x):
+              x = re.sub(r"<!\[CDATA\[|\]\]>", "", x)
+              x = re.sub(r"(?is)<script.*?</script>|<style.*?</style>", " ", x)
+              x = re.sub(r"<[^>]+>", " ", x)
+              x = html.unescape(x)
+              return re.sub(r"\s+", " ", x).strip()
+          def first_link(text):
+              i = text.find("<item")
+              seg = text[i:i+30000] if i >= 0 else text[:30000]
+              m = re.search(r"<link[^>]*>(.*?)</link>", seg, re.S) or re.search(r'<link[^>]*href="(https?://[^"]+)"', seg)
+              return html.unescape(m.group(1).strip()) if m else None
+          CAPTCHA = ["captcha", "are you a robot", "checking your browser", "access denied"]
+          out = []
+          for name, brand, lang, url in CANDIDATES:
+              row = {"name": name, "brand": brand, "lang": lang, "url": url}
+              try:
+                  code, cs, raw = fetch(url)
+                  text = raw.decode(cs, errors="replace")
+                  blocks = re.findall(r"<content:encoded[^>]*>(.*?)</content:encoded>", text, re.S)
+                  kind = "content_encoded"
+                  if not blocks:
+                      blocks = re.findall(r"<description[^>]*>(.*?)</description>", text, re.S)
+                      kind = "description"
+                  if not blocks:
+                      blocks = re.findall(r"<summary[^>]*>(.*?)</summary>", text, re.S)
+                      kind = "summary"
+                  lens = [len(clean(b)) for b in blocks]
+                  row["feed_status"] = code
+                  row["feed_items"] = len(lens)
+                  row["feed_field"] = kind
+                  row["feed_median_chars"] = int(statistics.median(lens)) if lens else 0
+                  row["feed_max_chars"] = max(lens) if lens else 0
+                  link = first_link(text)
+                  if link:
+                      try:
+                          acode, acs, araw = fetch(link, limit=2_000_000)
+                          atext = araw.decode(acs, errors="replace")
+                          chars = len(clean(atext))
+                          row["article_status"] = acode
+                          row["article_chars"] = chars
+                          low = atext.lower()
+                          if any(m in low for m in CAPTCHA):
+                              row["class"] = "CAPTCHA"
+                          elif chars >= 400:
+                              row["class"] = "OK"
+                          elif chars >= 80:
+                              row["class"] = "SHORT"
+                          else:
+                              row["class"] = "EMPTY200"
+                      except urllib.error.HTTPError as e:
+                          row["article_status"] = e.code
+                          row["class"] = "BLOCK_HTTP"
+                      except Exception as e:
+                          row["class"] = "ERROR_" + type(e).__name__
+                  else:
+                      row["class"] = "NO_LINK"
+              except urllib.error.HTTPError as e:
+                  row["feed_status"] = e.code
+                  row["class"] = "FEED_HTTP_" + str(e.code)
+              except Exception as e:
+                  row["class"] = "FEED_ERROR_" + type(e).__name__
+              out.append(row)
+              print(row.get("class"), brand, name, "feed=", row.get("feed_status"), "med=", row.get("feed_median_chars"), "art=", row.get("article_status"), row.get("article_chars"))
+          os.makedirs("hamburg-local-hub/data", exist_ok=True)
+          with open("hamburg-local-hub/data/rss-candidates-probe3.json", "w") as fh:
+              json.dump(out, fh, ensure_ascii=False, indent=2)
+          PY
+      - name: Ergebnis committen
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add hamburg-local-hub/data/rss-candidates-probe3.json
+          if git diff --cached --quiet; then echo "keine Aenderung"; else
+            git commit -m "RSS-Candidates-Probe-3: Ergebnis (automatisch, nur Diagnose)"
+            for i in 1 2 3 4 5; do
+              git push origin HEAD:main && break
+              echo "Push abgelehnt, Rebase-Versuch $i ..."
+              git pull --rebase origin main || break
+            done
+          fi
