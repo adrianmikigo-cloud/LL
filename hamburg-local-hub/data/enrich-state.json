@@ -122,8 +122,8 @@
   },
   "new_attempts": {
     "landeszeitung-57adcafba53ec756": 2,
-    "oz_rostock-c489bc8302c42f57": 1,
-    "landeszeitung-eb0397437bbf226c": 1
+    "oz_rostock-c489bc8302c42f57": 2,
+    "landeszeitung-eb0397437bbf226c": 2
   },
   "cleaned2": [
     "altona93-84ee6f68718bd7c5",
@@ -248,5 +248,5 @@
     "swiecie24-8a569e0c290d4c5f",
     "tcz_pl-270779344f14763e"
   ],
-  "updated_at": "2026-12-22T22:40:08.143560Z"
+  "updated_at": "2026-12-22T22:59:50.091352Z"
 }
