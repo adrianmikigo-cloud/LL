@@ -32,11 +32,22 @@ def _fetched_ts(item: dict) -> float:
         return 0.0
 
 
+def _field_present(item: dict, key: str) -> bool:
+    val = item.get(key)
+    if not val:
+        return False
+    if key == "image_credit":
+        # Platzhalter-Kredite ("---" aus aelteren Laeufen) nicht mitzaehlen,
+        # damit der frisch geholte Eintrag ohne diesen Muell gewinnt.
+        return bool(str(val).strip().strip("-–—/. "))
+    return True
+
+
 def _rank(item: dict) -> tuple:
     # Tiebreaker: vollständigere Datensätze gewinnen (z. B. frisch geholte
     # Einträge mit Bildnachweis schlagen den gespeicherten Bestand ohne);
     # danach entscheidet Aktualität (jüngerer Abruf gewinnt).
-    completeness = sum(1 for k in _OPTIONAL_FIELDS if item.get(k))
+    completeness = sum(1 for k in _OPTIONAL_FIELDS if _field_present(item, k))
     return (
         0 if item.get("status") == "official" else 1,
         _ORIGIN_RANK.get(item.get("content_origin", "rss"), 2),

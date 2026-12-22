@@ -58,3 +58,14 @@ def test_newer_fetch_wins_on_equal_completeness():
     kept, removed = deduplicate([old, new])
     assert len(kept) == 1
     assert kept[0]["title"] == "Neuigkeit (aktualisiert)"
+
+
+def test_placeholder_credit_does_not_count_as_complete():
+    old = make_item("n-3", "Meldung X", "https://x.de/3")
+    old["image_credit"] = "---"
+    old["fetched_at"] = "2026-12-20T08:00:00+00:00"
+    new = make_item("n-3", "Meldung X", "https://x.de/3")
+    new["fetched_at"] = "2026-12-22T08:00:00+00:00"
+    kept, removed = deduplicate([old, new])
+    assert len(kept) == 1
+    assert not kept[0].get("image_credit")
