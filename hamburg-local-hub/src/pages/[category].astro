@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import ItemCard from '../components/ItemCard.astro';
-import { categories, byCategory, sources } from '../lib/data';
+import { categories, byCategory, sources, berlinToday, berlinDateOf } from '../lib/data';
 
 export function getStaticPaths() {
   return categories.map((category) => ({
@@ -20,6 +20,19 @@ const catSources = [...new Set(catItems.map((i) => i.source_id))].map((id) => ({
   name: catItems.find((i) => i.source_id === id)?.source_name ?? id,
 }));
 const linkedSources = sources.filter((s) => s.default_category === category.slug);
+// Event-Bereiche: Zukunft zuerst (aufsteigend), dann ohne Datum, dann Vergangenes.
+const isEventCat = ['veranstaltungen', 'kultur', 'sport'].includes(category.slug);
+const todayStr = berlinToday();
+const displayItems = isEventCat
+  ? [...catItems].sort((a, b) => {
+      const ga = a.event_start ? ((berlinDateOf(a.event_start) ?? '') >= todayStr ? 0 : 2) : 1;
+      const gb = b.event_start ? ((berlinDateOf(b.event_start) ?? '') >= todayStr ? 0 : 2) : 1;
+      if (ga !== gb) return ga - gb;
+      if (ga === 0) return (a.event_start ?? '').localeCompare(b.event_start ?? '');
+      if (ga === 2) return (b.event_start ?? '').localeCompare(a.event_start ?? '');
+      return 0;
+    })
+  : catItems;
 ---
 <Base title={category.label_de} description={category.description_de}>
   <div class="container">
@@ -48,6 +61,14 @@ const linkedSources = sources.filter((s) => s.default_category === category.slug
               {catSources.map((s) => <option value={s.id}>{s.name}</option>)}
             </select>
           </label>
+          <label>Termin
+            <select id="filter-event">
+              <option value="">Alle Termine</option>
+              <option value="future">Nur zukünftige</option>
+              <option value="past">Nur vergangene</option>
+              <option value="nodate">Ohne Terminangabe</option>
+            </select>
+          </label>
           <label>Zeitraum
             <select id="filter-period">
               <option value="">Alle (auch Archiv)</option>
@@ -57,7 +78,7 @@ const linkedSources = sources.filter((s) => s.default_category === category.slug
           </label>
         </div>
         <div class="grid" id="cards-grid">
-          {catItems.map((item) => <ItemCard item={item} />)}
+          {displayItems.map((item) => <ItemCard item={item} />)}
         </div>
         <p id="filter-empty" class="empty-state" hidden>Keine Einträge für diese Auswahl.</p>
       </>
@@ -90,6 +111,15 @@ const linkedSources = sources.filter((s) => s.default_category === category.slug
       var loc = document.getElementById('filter-location');
       var src = document.getElementById('filter-source');
       var period = document.getElementById('filter-period');
+      var evFilter = document.getElementById('filter-event');
+      var berlinFmt = null;
+      try { berlinFmt = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit' }); } catch (e) {}
+      var todayStr = berlinFmt ? berlinFmt.format(new Date()) : new Date().toISOString().slice(0, 10);
+      function berlinDateOf(iso) {
+        if (!iso) return '';
+        try { return berlinFmt ? berlinFmt.format(new Date(iso)) : iso.slice(0, 10); }
+        catch (e) { return iso.slice(0, 10); }
+      }
       var grid = document.getElementById('cards-grid');
       var empty = document.getElementById('filter-empty');
       if (!grid) return;
@@ -98,6 +128,7 @@ const linkedSources = sources.filter((s) => s.default_category === category.slug
         var l = (loc && loc.value || '').toLowerCase();
         var s = (src && src.value || '');
         var p = (period && period.value || '');
+        var ev = (evFilter && evFilter.value || '');
         var visible = 0;
         grid.querySelectorAll('.card').forEach(function (card) {
           var okText = !q || (card.getAttribute('data-title') || '').includes(q);
@@ -105,8 +136,10 @@ const linkedSources = sources.filter((s) => s.default_category === category.slug
           var okSrc = !s || (card.getAttribute('data-source') || '') === s;
           var isArch = (card.getAttribute('data-archived') || '') === 'true';
           var okPeriod = !p || (p === 'archived' ? isArch : !isArch);
-          card.style.display = okText && okLoc && okSrc && okPeriod ? '' : 'none';
-          if (okText && okLoc && okSrc && okPeriod) visible++;
+          var evDate = berlinDateOf(card.getAttribute('data-event-start') || '');
+          var okEv = !ev || (ev === 'future' ? (evDate && evDate >= todayStr) : ev === 'past' ? (evDate && evDate < todayStr) : !evDate);
+          card.style.display = okText && okLoc && okSrc && okPeriod && okEv ? '' : 'none';
+          if (okText && okLoc && okSrc && okPeriod && okEv) visible++;
         });
         if (empty) empty.hidden = visible !== 0;
       }
@@ -114,6 +147,7 @@ const linkedSources = sources.filter((s) => s.default_category === category.slug
       loc && loc.addEventListener('change', apply);
       src && src.addEventListener('change', apply);
       period && period.addEventListener('change', apply);
+      evFilter && evFilter.addEventListener('change', apply);
     })();
   </script>
 </Base>

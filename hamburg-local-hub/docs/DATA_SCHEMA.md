@@ -16,6 +16,7 @@ JSON-Schema: `schemas/item.schema.json` (Draft 2020-12, `additionalProperties: f
 | `guid` | GUID/id des Eintrags, wie ihn die Quelle vergibt, sonst `null` |
 | `tags` | Kategorien/Schlagworte des Eintrags aus dem Kanal (<category>), max. 10 |
 | `event_start`, `event_end` | Nur wenn der Feed sie strukturiert liefert, sonst `null` |
+  Zusätzlich wird für Event-Kategorien (veranstaltungen/kultur/sport) ein ausdrückliches Datum aus Titel/Teaser erkannt (z. B. 'Di. 22.12. · 18:30 Uhr', '5. Januar 2027') und als event_start (Europe/Berlin → UTC) gespeichert – Grundlage der Zukunfts-Sortierung (/termine).
 | `address`, `price` | Optional, aktuell i. d. R. `null` |
 | `image_url` | Bild aus dem Feed (media/enclosure); wird auf der Detailseite und als Karten-Miniatur **direkt vom Server der Quelle** geladen (nicht kopiert, mit Fallback ohne Bild bei Blockade). Rechte bleiben bei der Quelle. |
 | `image_credit` | Bildnachweis/Copyright aus dem Feed (`media:credit`), sonst `null` |

@@ -11,6 +11,11 @@ import re
 import time
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
+
+try:
+    from zoneinfo import ZoneInfo
+except Exception:  # pragma: no cover - Fallback fuer Umgebungen ohne tzdata
+    ZoneInfo = None  # type: ignore[assignment]
 from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
 
 from geocode import PlaceIndex
@@ -92,6 +97,131 @@ def parse_entry_date(entry: dict) -> str | None:
         iso = _parse_date_string(entry.get(key))
         if iso:
             return iso
+    return None
+
+
+_MONTHS_DE = {
+    "januar": 1, "februar": 2, "maerz": 3, "märz": 3, "april": 4, "mai": 5,
+    "juni": 6, "juli": 7, "august": 8, "september": 9, "oktober": 10,
+    "november": 11, "dezember": 12,
+    "jan": 1, "feb": 2, "mär": 3, "apr": 4, "jun": 6, "jul": 7, "aug": 8,
+    "sep": 9, "sept": 9, "okt": 10, "nov": 11, "dez": 12,
+}
+_MONTH_RE = (
+    r"(Januar|Februar|März|Maerz|April|Mai|Juni|Juli|August|September|"
+    r"Oktober|November|Dezember|Jan|Feb|Mär|Apr|Jun|Jul|Aug|Sep|Sept|Okt|Nov|Dez)"
+)
+
+
+def _berlin_tz():
+    if ZoneInfo is not None:
+        try:
+            return ZoneInfo("Europe/Berlin")
+        except Exception:
+            pass
+    return timezone(timedelta(hours=1))
+
+
+def _event_iso(year: int, month: int, day: int, hour: int = 0, minute: int = 0) -> str | None:
+    """Datum (Europe/Berlin) als UTC-ISO-String; None bei ungueltigem Datum."""
+    try:
+        from datetime import date as _date  # lokal, vermeidet Import-Zyklen-Fragen
+        _date(year, month, day)
+        dt = datetime(year, month, day, hour, minute, tzinfo=_berlin_tz())
+    except (ValueError, OverflowError):
+        return None
+    return dt.astimezone(timezone.utc).isoformat().replace("+00:00", "Z")
+
+
+def _time_after(text: str, end: int) -> tuple[int, int]:
+    """Uhrzeit (HH:MM) direkt hinter einem Datum suchen – z. B. '22.12. · 18:30 Uhr:'."""
+    m = re.search(r"(\d{1,2}):(\d{2})", text[end:end + 40])
+    if m:
+        hour, minute = int(m.group(1)), int(m.group(2))
+        if hour < 24 and minute < 60:
+            return hour, minute
+    return 0, 0
+
+
+def _extract_event_start_from_text(title, description, content_text, category, fetched_at):
+    """Explizites Veranstaltungsdatum aus Titel/Teaser lesen (nur Event-Kategorien).
+
+    Viele Kalender-Feeds schreiben das Datum in den Titel, z. B.
+    'Di. 22.12. · 18:30 Uhr: Tanz ...'. Erkannt werden ISO-Daten, DD.MM.YYYY,
+    'D. Monatsname [YYYY]' und jahrlose DD.MM.-Angaben (Jahr = Fetch-Jahr,
+    bei mehr als 60 Tagen Vergangenheit naechstes Jahr). Es wird nichts
+    erfunden: ohne ausdrueckliche Datumsangabe bleibt event_start None.
+    """
+    if category not in _EVENT_CATEGORIES:
+        return None
+    try:
+        fetched_date = fetched_at.astimezone(_berlin_tz()).date()
+    except Exception:
+        try:
+            fetched_date = fetched_at.date()
+        except Exception:
+            return None
+    texts = [title or "", description or ""]
+    if category == "veranstaltungen" and content_text:
+        texts.append(content_text)
+
+    def _yearless(day: int, month: int) -> int:
+        year = fetched_date.year
+        try:
+            from datetime import date as _d
+            cand = _d(year, month, day)
+        except ValueError:
+            return year
+        if cand < fetched_date - timedelta(days=60):
+            return year + 1
+        return year
+
+    for text in texts:
+        # 1) ISO YYYY-MM-DD
+        m = re.search(r"(\d{4})-(\d{2})-(\d{2})", text)
+        if m:
+            hour, minute = _time_after(text, m.end())
+            iso = _event_iso(int(m.group(1)), int(m.group(2)), int(m.group(3)), hour, minute)
+            if iso:
+                return iso
+        # 2) Bereich mit Jahr: 22.–24.12.2026 / 22.-24.12.2026
+        m = re.search(r"(\d{1,2})\.\s*[\u2013\u2014-]\s*(\d{1,2})\.(\d{1,2})\.(\d{4})", text)
+        if m:
+            hour, minute = _time_after(text, m.end())
+            iso = _event_iso(int(m.group(4)), int(m.group(3)), int(m.group(1)), hour, minute)
+            if iso:
+                return iso
+        # 3) Numerisch mit Jahr: 22.12.2026
+        for m in re.finditer(r"(\d{1,2})\.(\d{1,2})\.(\d{4})", text):
+            hour, minute = _time_after(text, m.end())
+            iso = _event_iso(int(m.group(3)), int(m.group(2)), int(m.group(1)), hour, minute)
+            if iso:
+                return iso
+        # 4) Monatsname: 5. Januar 2027 / 5. Januar (jahrloes -> Fetch-Jahr/Rollover)
+        m = re.search(r"(\d{1,2})\.?\s+" + _MONTH_RE + r"\.?\s*(\d{4})?", text, re.I)
+        if m:
+            month = _MONTHS_DE.get(m.group(2).lower().rstrip("."))
+            if month:
+                year = int(m.group(3)) if m.group(3) else _yearless(int(m.group(1)), month)
+                hour, minute = _time_after(text, m.end())
+                iso = _event_iso(year, month, int(m.group(1)), hour, minute)
+                if iso:
+                    return iso
+        # 5) Bereich ohne Jahr: 30.12.–2.1.
+        m = re.search(r"(\d{1,2})\.\s*[\u2013\u2014-]\s*(\d{1,2})\.(\d{1,2})\.", text)
+        if m:
+            year = _yearless(int(m.group(1)), int(m.group(3)))
+            hour, minute = _time_after(text, m.end())
+            iso = _event_iso(year, int(m.group(3)), int(m.group(1)), hour, minute)
+            if iso:
+                return iso
+        # 6) Numerisch ohne Jahr: 22.12. (nicht Teil von DD.MM.YYYY)
+        for m in re.finditer(r"(\d{1,2})\.(\d{1,2})\.(?!\d)", text):
+            year = _yearless(int(m.group(1)), int(m.group(2)))
+            hour, minute = _time_after(text, m.end())
+            iso = _event_iso(year, int(m.group(2)), int(m.group(1)), hour, minute)
+            if iso:
+                return iso
     return None
 
 
@@ -441,8 +571,11 @@ def normalize_entry(entry: dict, source: dict, *, fetched_at: datetime,
 
     category = assign_category(source.get("default_category", "nachrichten"), title, description, categories)
 
-    # Event-Zeit nur übernehmen, wenn der Feed sie strukturiert liefert – nichts raten.
+    # Event-Zeit: strukturiert aus dem Feed, sonst explizite Datumsangabe in
+    # Titel/Teaser (nur Event-Kategorien; ohne Angabe bleibt sie None).
     event_start = _parse_date_string(str(entry["event_start"])) if entry.get("event_start") else None
+    if not event_start:
+        event_start = _extract_event_start_from_text(title, description, content_text, category, fetched_at)
     event_end = _parse_date_string(str(entry["event_end"])) if entry.get("event_end") else None
 
     expires_at_dt = fetched_at + timedelta(days=retention_days)

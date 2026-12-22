@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import ItemCard from '../components/ItemCard.astro';
+import { upcomingEvents, byCategory, formatDateTime, categories } from '../lib/data';
+
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const withBase = (p: string) => `${base}/${p.replace(/^\/+/, '')}`;
+const label = (slug: string) => categories.find((c) => c.slug === slug)?.label_de ?? slug;
+const nextDate = upcomingEvents[0]?.event_start ?? null;
+const countFor = (slug: string) => upcomingEvents.filter((i) => i.category === slug).length;
+---
+<Base title="Zukünftige Termine" description="Nur zukünftige Termine aus Veranstaltungen, Kultur und Sport – nach Datum sortiert. Nachrichten und Polizei stehen in ihren eigenen Bereichen.">
+  <div class="container">
+    <header class="page-head">
+      <h1>📅 Zukünftige Termine</h1>
+      <p>
+        Nur was noch kommt: Veranstaltungen, Kultur- und Sport-Termine mit erkanntem Datum ab heute,
+        aufsteigend nach Termin sortiert. Nachrichten und Polizei &amp; Warnungen sind **nicht** Teil
+        dieser Liste – sie bleiben in ihren eigenen Bereichen.
+      </p>
+      <div class="stat-tiles" style="margin-top:18px">
+        <div class="stat-tile"><strong>{upcomingEvents.length}</strong><span>zukünftige Termine mit Datum</span></div>
+        <div class="stat-tile"><strong>{nextDate ? formatDateTime(nextDate) : '—'}</strong><span>nächster Termin</span></div>
+        <div class="stat-tile"><strong>{countFor('veranstaltungen')} · {countFor('kultur')} · {countFor('sport')}</strong><span>Veranstaltungen · Kultur · Sport</span></div>
+      </div>
+      <nav class="region-chips" aria-label="Bereiche" style="margin-top:16px">
+        <a class="region-chip" href={withBase('veranstaltungen')}>🎉 {label('veranstaltungen')}</a>
+        <a class="region-chip" href={withBase('kultur')}>🎭 {label('kultur')}</a>
+        <a class="region-chip" href={withBase('sport')}>⚽ {label('sport')}</a>
+        <a class="region-chip" href={withBase('nachrichten')}>📰 {label('nachrichten')}</a>
+        <a class="region-chip" href={withBase('polizei')}>🚨 {label('polizei')}</a>
+      </nav>
+    </header>
+
+    <div class="page-body">
+      {upcomingEvents.length ? (
+        <div class="grid">{upcomingEvents.map((item) => <ItemCard item={item} />)}</div>
+      ) : (
+        <div class="empty-state">
+          <p><strong>Aktuell kein zukünftiger Termin mit Datum.</strong></p>
+          <p>
+            Termine erscheinen hier, sobald ein Feed ein ausdrückliches Datum nennt
+            (z. B. „Di. 22.12. · 18:30 Uhr“ im Titel). Einträge ohne Datum bleiben in ihren
+            Bereichen sichtbar: <a href={withBase('veranstaltungen')}>{label('veranstaltungen')}</a>,{' '}
+            <a href={withBase('kultur')}>{label('kultur')}</a> und <a href={withBase('sport')}>{label('sport')}</a>.
+          </p>
+        </div>
+      )}
+      <p style="color:var(--muted); font-size:.9rem; margin-top:16px">
+        Hinweis: Das Datum wird aus Titel/Teaser des Feeds erkannt – wo ein Feed kein Datum nennt,
+        bleibt ein Eintrag ohne Terminangabe. Maßgeblich ist immer die verlinkte Originalquelle.
+      </p>
+    </div>
+  </div>
+</Base>
