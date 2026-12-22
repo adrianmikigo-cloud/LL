@@ -33,6 +33,8 @@ class ArticleParser(HTMLParser):
         self.article_parts: list[str] = []
         self.main_parts: list[str] = []
         self.body_parts: list[str] = []
+        self.ld_parts: list[str] = []
+        self._in_ldjson = False
 
     def _emit(self, text: str) -> None:
         if self._skip:
@@ -46,6 +48,8 @@ class ArticleParser(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         a = {str(k).lower(): (v or "") for k, v in attrs}
+        if tag == "script" and "ld+json" in (a.get("type") or ""):
+            self._in_ldjson = True
         if tag == "meta":
             prop = (a.get("property") or a.get("name") or "").strip().lower()
             content = (a.get("content") or "").strip()
@@ -67,6 +71,8 @@ class ArticleParser(HTMLParser):
             self._emit(" ")
 
     def handle_endtag(self, tag):
+        if tag == "script":
+            self._in_ldjson = False
         if tag in _SKIP_TAGS and self._skip:
             self._skip -= 1
         elif tag == "article" and self._article:
@@ -77,12 +83,60 @@ class ArticleParser(HTMLParser):
             self._emit(" ")
 
     def handle_data(self, data):
+        if self._in_ldjson:
+            self.ld_parts.append(data)
+            return
         self._emit(data)
 
 
 def _clean(parts: list[str]) -> str:
     text = " ".join(parts)
     return re.sub(r"\s+", " ", text).strip()
+
+
+def _ldjson_article_body(parts: list[str]) -> str:
+    """Text aus JSON-LD (articleBody) – viele Redaktionen betten den
+    Artikeltext dort ein. HTML-Tags werden entfernt."""
+    import json as _json
+
+    def _find(obj):
+        if isinstance(obj, dict):
+            body = obj.get("articleBody")
+            if isinstance(body, str) and len(body.strip()) >= _MIN_TEXT:
+                return body
+            for val in obj.values():
+                found = _find(val)
+                if found:
+                    return found
+        elif isinstance(obj, list):
+            for val in obj:
+                found = _find(val)
+                if found:
+                    return found
+        return None
+
+    for chunk in parts:
+        try:
+            data = _json.loads(chunk)
+        except Exception:
+            continue
+        body = _find(data)
+        if body:
+            text = re.sub(r"<[^>]+>", " ", body)
+            return re.sub(r"\s+", " ", text).strip()
+    return ""
+
+
+def _pick_text(article: str, ldjson: str, main: str, body: str) -> str | None:
+    for text in (article, ldjson, main):
+        if len(text) >= MAX_CHARS:
+            return text[:MAX_CHARS].strip()
+    best = max((article, ldjson, main), key=len)
+    if len(best) >= _MIN_TEXT:
+        return best[:MAX_CHARS].strip()
+    if len(body) >= _MIN_TEXT:
+        return body[:MAX_CHARS].strip()
+    return None
 
 
 def parse_article_html(html_text: str, base_url: str) -> tuple[str | None, str | None]:
@@ -95,10 +149,11 @@ def parse_article_html(html_text: str, base_url: str) -> tuple[str | None, str |
     img = parser.og_image or parser.twitter_image or parser.link_image
     if img:
         img = urllib.parse.urljoin(base_url, img)
-    text = _clean(parser.article_parts) or _clean(parser.main_parts) or _clean(parser.body_parts)
-    if len(text) < _MIN_TEXT:
-        return img, None
-    return img, text[:MAX_CHARS].strip()
+    text = _pick_text(_clean(parser.article_parts),
+                      _ldjson_article_body(parser.ld_parts),
+                      _clean(parser.main_parts),
+                      _clean(parser.body_parts))
+    return img, text
 
 
 def fetch_article_excerpt(url: str, user_agent: str, timeout: float = 10) -> tuple[str | None, str | None]:

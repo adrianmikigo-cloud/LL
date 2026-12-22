@@ -38,3 +38,33 @@ def test_short_text_rejected():
     img, text = parse_article_html("<article><p>Kurz.</p></article>", "https://example.de/a")
     assert img is None
     assert text is None  # < 80 Zeichen: Feed-Text bleibt erhalten
+
+
+def test_ldjson_body_used_when_article_short():
+    html = ("<article><p>Knapp.</p></article>"
+            '<script type="application/ld+json">'
+            '{"@type":"NewsArticle","articleBody":"' + ("Satz " * 150) + '"}'
+            "</script>")
+    img, text = parse_article_html(html, "https://example.de/a")
+    assert text is not None and text.startswith("Satz Satz")
+    assert len(text) <= 400
+
+
+def test_main_text_used_when_longer_than_article():
+    html = "<article><p>" + ("a " * 60) + "</p></article><main><p>" + ("b " * 300) + "</p></main>"
+    img, text = parse_article_html(html, "https://example.de/a")
+    assert text is not None and text.startswith("b b b")
+
+
+def test_backfill_selection_rules():
+    from fetch_rss import select_backfill_candidates
+    items = [
+        {"id": "a", "content_text": "x" * 500, "published_at": "2026-12-22T00:00:00Z"},
+        {"id": "b", "content_text": "x" * 100, "content_origin": "fixture", "published_at": "2026-12-22T00:00:00Z"},
+        {"id": "c", "content_text": "x" * 100, "published_at": "2026-12-22T00:00:00Z"},
+        {"id": "d", "content_text": "x" * 50, "published_at": "2026-12-22T10:00:00Z"},
+        {"id": "e", "description": "x" * 200, "published_at": "2026-12-21T10:00:00Z"},
+    ]
+    got = [i["id"] for i in select_backfill_candidates(items, {"c": 2}, cap=40)]
+    assert got == ["d", "e"]  # lang/fixture/2-Versuche raus, neueste zuerst
+    assert [i["id"] for i in select_backfill_candidates(items, {"c": 2}, cap=1)] == ["d"]

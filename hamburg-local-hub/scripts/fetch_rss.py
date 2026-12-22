@@ -123,6 +123,50 @@ def enrich_new_items(new_items: list[dict], existing_ids: set,
     return changed
 
 
+BACKFILL_MAX_PER_RUN = 40
+ENRICH_MAX_ATTEMPTS = 2
+
+
+def _item_text_len(item: dict) -> int:
+    return len(item.get("content_text") or item.get("description") or "")
+
+
+def select_backfill_candidates(items: list[dict], attempts: dict, cap: int) -> list[dict]:
+    """Zu kurze Bestandseintraege (< 400 Zeichen), neueste zuerst,
+    hoechstens ENRICH_MAX_ATTEMPTS Versuche pro Eintrag."""
+    cands = [i for i in items
+             if _item_text_len(i) < 400
+             and i.get("content_origin") != "fixture"
+             and int(attempts.get(i.get("id"), 0)) < ENRICH_MAX_ATTEMPTS]
+    cands.sort(key=lambda i: (i.get("published_at") or i.get("fetched_at") or ""), reverse=True)
+    return cands[:cap]
+
+
+def backfill_existing(items: list[dict], sources_by_id: dict, attempts: dict) -> int:
+    """Zu kurze Bestandseintraege vom Original auf bis zu 400 Zeichen
+    bringen. Jeder Versuch zaehlt (auch Fehlschlaege) – hoechstens 2 pro
+    Eintrag, damit blockierte Quellen die Warteschlange nicht blockieren."""
+    changed = 0
+    for item in select_backfill_candidates(items, attempts, BACKFILL_MAX_PER_RUN):
+        attempts[item["id"]] = int(attempts.get(item["id"], 0)) + 1
+        source = sources_by_id.get(item.get("source_id"), {})
+        img, text = fetch_article_excerpt(item.get("source_url") or "", user_agent_for(source))
+        updated = False
+        if text and len(text) > _item_text_len(item):
+            item["content_text"] = text
+            item["description"] = text
+            updated = True
+        if img and img != item.get("image_url"):
+            item["image_url"] = img
+            item["images"] = [{"url": img, "credit": None, "width": None, "height": None}]
+            item["image_width"] = None
+            item["image_height"] = None
+            updated = True
+        if updated:
+            changed += 1
+    return changed
+
+
 def run(args) -> int:
     config_dir: Path = args.config_dir
     data_dir: Path = args.data_dir
@@ -146,6 +190,13 @@ def run(args) -> int:
     manual_items = load_json(manual_path) if manual_path.exists() else []
     archive_path = data_dir / "archive.json"
     existing_archive = load_json(archive_path) if archive_path.exists() else []
+    enrich_state_path = data_dir / "enrich-state.json"
+    enrich_attempts: dict = {}
+    if not args.use_fixtures and enrich_state_path.exists():
+        try:
+            enrich_attempts = dict(load_json(enrich_state_path).get("attempts", {}))
+        except Exception:
+            enrich_attempts = {}
 
     new_items: list[dict] = []
     status_rows: list[dict] = []
@@ -235,10 +286,14 @@ def run(args) -> int:
         # Sobald echte Daten fließen, verschwinden Demo-Fixtures aus dem Bestand.
         base_items = [i for i in base_items if i.get("content_origin") != "fixture"]
 
-    if not args.use_fixtures and new_items:
-        known_ids = {i.get("id") for i in existing_items} | {i.get("id") for i in existing_archive}
-        enriched = enrich_new_items(new_items, known_ids, {s["id"]: s for s in sources})
-        print(f"fetch_rss: Originalseiten angereichert: {enriched}")
+    sources_by_id = {s["id"]: s for s in sources}
+    if not args.use_fixtures:
+        backfilled = backfill_existing(base_items, sources_by_id, enrich_attempts)
+        print(f"fetch_rss: Bestand vom Original aufgefuellt: {backfilled}")
+        if new_items:
+            known_ids = {i.get("id") for i in existing_items} | {i.get("id") for i in existing_archive}
+            enriched = enrich_new_items(new_items, known_ids, sources_by_id)
+            print(f"fetch_rss: Originalseiten angereichert: {enriched}")
 
     validator = make_validator(load_json(args.schema))
     built, stats, archive_list = build(base_items + new_items, manual_items, now=now,
@@ -254,6 +309,12 @@ def run(args) -> int:
     with archive_path.open("w", encoding="utf-8") as fh:
         json.dump(archive_list, fh, ensure_ascii=False, indent=2)
         fh.write("\n")
+    if not args.use_fixtures:
+        alive_ids = {i.get("id") for i in built} | {i.get("id") for i in archive_list}
+        enrich_attempts = {k: v for k, v in enrich_attempts.items() if k in alive_ids}
+        with enrich_state_path.open("w", encoding="utf-8") as fh:
+            json.dump({"attempts": enrich_attempts, "updated_at": _iso(now)}, fh, ensure_ascii=False, indent=2)
+            fh.write("\n")
 
     status_doc = {"generated_at": _iso(now), "mode": "fixtures" if args.use_fixtures else "live",
                   "archive_items": len(archive_list), "sources": status_rows}
