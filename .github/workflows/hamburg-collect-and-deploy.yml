@@ -1,12 +1,20 @@
 name: "Hamburg Local Hub – Collect & Deploy"
 
-# Einzelner Scheduler-Lauf alle 15 Minuten: fetch_rss.py ruft nur die Quellen ab,
-# deren Intervall (config/sources.json) faellig ist. Der Zeitplan laeuft nur auf dem
-# Default-Branch (main). Manuell kann auf jedem Branch getestet werden; das Deploy
-# passiert nur auf main, damit kein Branch die Live-Site ueberschreibt.
+# Automatisches Abrufen + Veroeffentlichen auf GitHub Pages:
+# - Zeitplan alle 15 Minuten (nur Default-Branch main; GitHub kann ihn verzoegern)
+# - Push auf main (z. B. nach einem Merge): faellige Feeds abrufen, bauen, deployen.
+#   Reine Daten-Commits dieses Workflows sind ausgeschlossen (paths-ignore +
+#   "[skip ci]" in der Commit-Nachricht) – keine Endlosschleife.
+# fetch_rss.py ruft nur die Quellen ab, deren Intervall (config/sources.json)
+# faellig ist. Manuell kann auf jedem Branch getestet werden; das Deploy passiert
+# nur auf main, damit kein Branch die Live-Site ueberschreibt.
 on:
   schedule:
     - cron: "*/15 * * * *"
+  push:
+    branches: [main]
+    paths-ignore:
+      - "hamburg-local-hub/data/**"
   workflow_dispatch:
     inputs:
       force:

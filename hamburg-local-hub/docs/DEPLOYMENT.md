@@ -28,13 +28,21 @@ setzen und die `working-directory`-Pfade anpassen.
 
 | Workflow | Auslöser | Inhalt |
 |---|---|---|
-| `hamburg-collect-and-deploy.yml` | Zeitplan `*/15` + manuell | Fällige Feeds abrufen → Daten committen (nur bei Änderung, `[skip ci]`) → bauen → Pages-Deploy (nur auf `main`) |
+| `hamburg-collect-and-deploy.yml` | Zeitplan `*/15` + Push auf `main` (außer reine `data/`-Commits) + manuell | Fällige Feeds abrufen → Daten committen (nur bei Änderung, `[skip ci]`) → bauen → Pages-Deploy (nur auf `main`) |
 | `hamburg-pages-deploy.yml` | manuell | Nur bauen + deployen (aktueller Datenstand, kein Abruf) |
 | `hamburg-tests.yml` | Push/PR auf Pfade + manuell | pytest + Schema-Check + Astro-Build |
 
 Rechte: Die Collect-Workflows brauchen `contents: write` (Daten-Commit) und
 `pages: write` + `id-token: write` (Deployment). Umlaufschutz: Der Daten-Commit
 enthält `[skip ci]`, der Deploy passiert im selben Lauf – keine Endlosschleife.
+
+**Automatische Veröffentlichung:** Der Collect-Workflow läuft (a) nach Zeitplan
+alle 15 Minuten und (b) automatisch bei jedem Push auf `main` (z. B. nach einem
+Merge) – in beiden Fällen werden fällige Feeds abgerufen und die Site neu
+veröffentlicht. Reine Daten-Commits lösen keinen neuen Lauf aus
+(`paths-ignore: hamburg-local-hub/data/**` + `[skip ci]`). Achtung: GitHub
+plant Zeitpläne nur „best effort“ – ein Lauf kann sich verzögern oder ausfallen;
+Push- und manuelle Starts sind davon nicht betroffen.
 
 ## Base-Pfad
 
