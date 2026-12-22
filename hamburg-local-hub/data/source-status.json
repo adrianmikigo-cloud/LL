@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-22T00:08:31.405656Z",
-  "mode": "fixtures",
-  "archive_items": 75,
+  "generated_at": "2026-12-22T00:14:09.458165Z",
+  "mode": "live",
+  "archive_items": 214,
   "sources": [
     {
       "id": "ndr_hamburg",
@@ -9,10 +9,10 @@
       "url": "https://www.ndr.de/nachrichten/hamburg/index~rss2.xml",
       "category": "nachrichten",
       "interval_minutes": 30,
-      "last_attempt_at": "2026-12-22T00:08:31.405656Z",
-      "last_success_at": "2026-12-22T00:08:31.405656Z",
+      "last_attempt_at": "2026-12-22T00:14:09.458165Z",
+      "last_success_at": "2026-12-22T00:14:09.458165Z",
       "last_error": null,
-      "items_fetched": 38,
+      "items_fetched": 69,
       "status": "ok"
     },
     {
@@ -21,10 +21,10 @@
       "url": "https://www.abendblatt.de/hamburg/rss",
       "category": "nachrichten",
       "interval_minutes": 30,
-      "last_attempt_at": "2026-12-22T00:08:31.405656Z",
-      "last_success_at": "2026-12-22T00:08:31.405656Z",
+      "last_attempt_at": "2026-12-22T00:14:09.458165Z",
+      "last_success_at": "2026-12-22T00:14:09.458165Z",
       "last_error": null,
-      "items_fetched": 32,
+      "items_fetched": 100,
       "status": "ok"
     },
     {
@@ -33,10 +33,10 @@
       "url": "https://www.kultur-hamburg.de/rss/veranstaltung/",
       "category": "veranstaltungen",
       "interval_minutes": 60,
-      "last_attempt_at": "2026-12-22T00:08:31.405656Z",
-      "last_success_at": "2026-12-22T00:08:31.405656Z",
+      "last_attempt_at": "2026-12-22T00:14:09.458165Z",
+      "last_success_at": "2026-12-22T00:14:09.458165Z",
       "last_error": null,
-      "items_fetched": 35,
+      "items_fetched": 40,
       "status": "ok"
     },
     {
@@ -45,10 +45,10 @@
       "url": "https://www.kultur-hamburg.de/rss/kurs/",
       "category": "kultur",
       "interval_minutes": 60,
-      "last_attempt_at": "2026-12-22T00:08:31.405656Z",
-      "last_success_at": "2026-12-22T00:08:31.405656Z",
+      "last_attempt_at": "2026-12-22T00:14:09.458165Z",
+      "last_success_at": "2026-12-22T00:14:09.458165Z",
       "last_error": null,
-      "items_fetched": 31,
+      "items_fetched": 40,
       "status": "ok"
     },
     {
@@ -57,10 +57,10 @@
       "url": "https://www.presseportal.de/rss/dienststelle_6337.rss2",
       "category": "polizei",
       "interval_minutes": 15,
-      "last_attempt_at": "2026-12-22T00:08:31.405656Z",
-      "last_success_at": "2026-12-22T00:08:31.405656Z",
+      "last_attempt_at": "2026-12-22T00:14:09.458165Z",
+      "last_success_at": "2026-12-22T00:14:09.458165Z",
       "last_error": null,
-      "items_fetched": 36,
+      "items_fetched": 15,
       "status": "ok"
     },
     {
@@ -69,10 +69,10 @@
       "url": "https://www.mopo.de/feed/index.rss",
       "category": "nachrichten",
       "interval_minutes": 30,
-      "last_attempt_at": "2026-12-22T00:08:31.405656Z",
-      "last_success_at": "2026-12-22T00:08:31.405656Z",
+      "last_attempt_at": "2026-12-22T00:14:09.458165Z",
+      "last_success_at": "2026-12-22T00:14:09.458165Z",
       "last_error": null,
-      "items_fetched": 34,
+      "items_fetched": 80,
       "status": "ok"
     },
     {
@@ -81,11 +81,11 @@
       "url": "https://www.hamburg1.de/feed.rss",
       "category": "nachrichten",
       "interval_minutes": 30,
-      "last_attempt_at": "2026-12-22T00:08:31.405656Z",
+      "last_attempt_at": "2026-12-22T00:14:09.458165Z",
       "last_success_at": "2026-12-22T00:08:31.405656Z",
-      "last_error": null,
-      "items_fetched": 31,
-      "status": "ok"
+      "last_error": "HTTPError: HTTP Error 404: Not Found",
+      "items_fetched": 0,
+      "status": "error"
     },
     {
       "id": "eimsbuetteler_nachrichten",
@@ -93,10 +93,10 @@
       "url": "https://www.eimsbuetteler-nachrichten.de/feed/",
       "category": "nachrichten",
       "interval_minutes": 60,
-      "last_attempt_at": "2026-12-22T00:08:31.405656Z",
-      "last_success_at": "2026-12-22T00:08:31.405656Z",
+      "last_attempt_at": "2026-12-22T00:14:09.458165Z",
+      "last_success_at": "2026-12-22T00:14:09.458165Z",
       "last_error": null,
-      "items_fetched": 31,
+      "items_fetched": 10,
       "status": "ok"
     },
     {
@@ -105,9 +105,9 @@
       "url": "https://www.elbe-wochenblatt.de/feed/action/mode/realm/ID/0/",
       "category": "nachrichten",
       "interval_minutes": 60,
-      "last_attempt_at": "2026-12-22T00:08:31.405656Z",
+      "last_attempt_at": "2026-12-22T00:14:09.458165Z",
       "last_success_at": null,
-      "last_error": "Feed nicht parsebar: <unknown>:2:0: syntax error",
+      "last_error": "URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'www.elbe-wochenblatt.de'. (_ssl.c:1018)>",
       "items_fetched": 0,
       "status": "error"
     },
@@ -117,10 +117,10 @@
       "url": "https://www.hinzundkunzt.de/feed/",
       "category": "leben",
       "interval_minutes": 60,
-      "last_attempt_at": "2026-12-22T00:08:31.405656Z",
-      "last_success_at": "2026-12-22T00:08:31.405656Z",
+      "last_attempt_at": "2026-12-22T00:14:09.458165Z",
+      "last_success_at": "2026-12-22T00:14:09.458165Z",
       "last_error": null,
-      "items_fetched": 31,
+      "items_fetched": 10,
       "status": "ok"
     },
     {
@@ -129,10 +129,10 @@
       "url": "https://www.fcstpauli.com/rss",
       "category": "sport",
       "interval_minutes": 60,
-      "last_attempt_at": "2026-12-22T00:08:31.405656Z",
-      "last_success_at": "2026-12-22T00:08:31.405656Z",
+      "last_attempt_at": "2026-12-22T00:14:09.458165Z",
+      "last_success_at": "2026-12-22T00:14:09.458165Z",
       "last_error": null,
-      "items_fetched": 30,
+      "items_fetched": 200,
       "status": "ok"
     },
     {
@@ -141,10 +141,10 @@
       "url": "https://www.hsv.de/news/",
       "category": "sport",
       "interval_minutes": 60,
-      "last_attempt_at": "2026-12-22T00:08:31.405656Z",
-      "last_success_at": "2026-12-22T00:08:31.405656Z",
+      "last_attempt_at": "2026-12-22T00:14:09.458165Z",
+      "last_success_at": "2026-12-22T00:14:09.458165Z",
       "last_error": null,
-      "items_fetched": 30,
+      "items_fetched": 0,
       "status": "ok"
     },
     {
@@ -153,11 +153,11 @@
       "url": "https://www.hochbahn.de/de/presse/pressemitteilungen/",
       "category": "verkehr",
       "interval_minutes": 60,
-      "last_attempt_at": "2026-12-22T00:08:31.405656Z",
+      "last_attempt_at": "2026-12-22T00:14:09.458165Z",
       "last_success_at": "2026-12-22T00:08:31.405656Z",
-      "last_error": null,
-      "items_fetched": 30,
-      "status": "ok"
+      "last_error": "Feed nicht parsebar: <unknown>:12:157: not well-formed (invalid token)",
+      "items_fetched": 0,
+      "status": "error"
     },
     {
       "id": "hvv_meldungen",
@@ -165,11 +165,11 @@
       "url": "https://www.hvv.de/de/fahrplanauskunft/fahrplan-meldungen/",
       "category": "verkehr",
       "interval_minutes": 30,
-      "last_attempt_at": "2026-12-22T00:08:31.405656Z",
+      "last_attempt_at": "2026-12-22T00:14:09.458165Z",
       "last_success_at": "2026-12-22T00:08:31.405656Z",
-      "last_error": null,
-      "items_fetched": 30,
-      "status": "ok"
+      "last_error": "HTTPError: HTTP Error 404: Not Found",
+      "items_fetched": 0,
+      "status": "error"
     },
     {
       "id": "elbphilharmonie",
@@ -177,11 +177,11 @@
       "url": "https://www.elbphilharmonie.de/de/programm/",
       "category": "kultur",
       "interval_minutes": 60,
-      "last_attempt_at": "2026-12-22T00:08:31.405656Z",
+      "last_attempt_at": "2026-12-22T00:14:09.458165Z",
       "last_success_at": "2026-12-22T00:08:31.405656Z",
-      "last_error": null,
-      "items_fetched": 30,
-      "status": "ok"
+      "last_error": "Feed nicht parsebar: <unknown>:104:3: not well-formed (invalid token)",
+      "items_fetched": 0,
+      "status": "error"
     },
     {
       "id": "shz_pinneberg",
@@ -189,11 +189,11 @@
       "url": "https://www.shz.de/lokales/pinneberg-schenefeld",
       "category": "nachrichten",
       "interval_minutes": 60,
-      "last_attempt_at": "2026-12-22T00:08:31.405656Z",
+      "last_attempt_at": "2026-12-22T00:14:09.458165Z",
       "last_success_at": "2026-12-22T00:08:31.405656Z",
-      "last_error": null,
-      "items_fetched": 30,
-      "status": "ok"
+      "last_error": "Feed nicht parsebar: <unknown>:2:1: syntax error",
+      "items_fetched": 0,
+      "status": "error"
     },
     {
       "id": "altona_info",
@@ -201,11 +201,11 @@
       "url": "https://www.altona-info.de/feed/",
       "category": "leben",
       "interval_minutes": 60,
-      "last_attempt_at": "2026-12-22T00:08:31.405656Z",
+      "last_attempt_at": "2026-12-22T00:14:09.458165Z",
       "last_success_at": "2026-12-22T00:08:31.405656Z",
-      "last_error": null,
-      "items_fetched": 29,
-      "status": "ok"
+      "last_error": "URLError: <urlopen error [Errno -2] Name or service not known>",
+      "items_fetched": 0,
+      "status": "error"
     },
     {
       "id": "hamburg_de_presse",
@@ -213,11 +213,11 @@
       "url": "https://www.hamburg.de/pressemitteilungen/",
       "category": "stadtentwicklung",
       "interval_minutes": 60,
-      "last_attempt_at": "2026-12-22T00:08:31.405656Z",
+      "last_attempt_at": "2026-12-22T00:14:09.458165Z",
       "last_success_at": "2026-12-22T00:08:31.405656Z",
-      "last_error": null,
-      "items_fetched": 30,
-      "status": "ok"
+      "last_error": "HTTPError: HTTP Error 404: Not Found",
+      "items_fetched": 0,
+      "status": "error"
     },
     {
       "id": "ln_stormarn",
@@ -225,11 +225,11 @@
       "url": "https://www.ln-online.de/lokales/stormarn/",
       "category": "nachrichten",
       "interval_minutes": 60,
-      "last_attempt_at": "2026-12-22T00:08:31.405656Z",
+      "last_attempt_at": "2026-12-22T00:14:09.458165Z",
       "last_success_at": "2026-12-22T00:08:31.405656Z",
-      "last_error": null,
-      "items_fetched": 25,
-      "status": "ok"
+      "last_error": "HTTPError: HTTP Error 403: Forbidden",
+      "items_fetched": 0,
+      "status": "error"
     },
     {
       "id": "stader_tageblatt",
@@ -237,11 +237,11 @@
       "url": "https://www.tageblatt.de/lokales/",
       "category": "nachrichten",
       "interval_minutes": 60,
-      "last_attempt_at": "2026-12-22T00:08:31.405656Z",
+      "last_attempt_at": "2026-12-22T00:14:09.458165Z",
       "last_success_at": "2026-12-22T00:08:31.405656Z",
-      "last_error": null,
-      "items_fetched": 25,
-      "status": "ok"
+      "last_error": "HTTPError: HTTP Error 404: News page does not exist",
+      "items_fetched": 0,
+      "status": "error"
     },
     {
       "id": "altona93",
@@ -249,10 +249,10 @@
       "url": "https://www.altona93.de/feed/",
       "category": "sport",
       "interval_minutes": 60,
-      "last_attempt_at": "2026-12-22T00:08:31.405656Z",
-      "last_success_at": "2026-12-22T00:08:31.405656Z",
+      "last_attempt_at": "2026-12-22T00:14:09.458165Z",
+      "last_success_at": "2026-12-22T00:14:09.458165Z",
       "last_error": null,
-      "items_fetched": 25,
+      "items_fetched": 10,
       "status": "ok"
     },
     {
@@ -261,10 +261,10 @@
       "url": "https://newsfeed.zeit.de/hamburg/index",
       "category": "nachrichten",
       "interval_minutes": 60,
-      "last_attempt_at": "2026-12-22T00:08:31.405656Z",
-      "last_success_at": "2026-12-22T00:08:31.405656Z",
+      "last_attempt_at": "2026-12-22T00:14:09.458165Z",
+      "last_success_at": "2026-12-22T00:14:09.458165Z",
       "last_error": null,
-      "items_fetched": 25,
+      "items_fetched": 15,
       "status": "ok"
     },
     {
@@ -273,11 +273,11 @@
       "url": "https://www.hamburgtowers.de/feed/",
       "category": "sport",
       "interval_minutes": 60,
-      "last_attempt_at": "2026-12-22T00:08:31.405656Z",
+      "last_attempt_at": "2026-12-22T00:14:09.458165Z",
       "last_success_at": "2026-12-22T00:08:31.405656Z",
-      "last_error": null,
-      "items_fetched": 25,
-      "status": "ok"
+      "last_error": "URLError: <urlopen error [Errno 101] Network is unreachable>",
+      "items_fetched": 0,
+      "status": "error"
     },
     {
       "id": "thalia_theater",
@@ -285,11 +285,11 @@
       "url": "https://www.thalia-theater.de/feed/",
       "category": "kultur",
       "interval_minutes": 60,
-      "last_attempt_at": "2026-12-22T00:08:31.405656Z",
+      "last_attempt_at": "2026-12-22T00:14:09.458165Z",
       "last_success_at": "2026-12-22T00:08:31.405656Z",
-      "last_error": null,
-      "items_fetched": 20,
-      "status": "ok"
+      "last_error": "HTTPError: HTTP Error 404: Not Found",
+      "items_fetched": 0,
+      "status": "error"
     },
     {
       "id": "kampnagel",
@@ -297,11 +297,11 @@
       "url": "https://www.kampnagel.de/feed/",
       "category": "kultur",
       "interval_minutes": 60,
-      "last_attempt_at": "2026-12-22T00:08:31.405656Z",
+      "last_attempt_at": "2026-12-22T00:14:09.458165Z",
       "last_success_at": "2026-12-22T00:08:31.405656Z",
-      "last_error": null,
-      "items_fetched": 20,
-      "status": "ok"
+      "last_error": "HTTPError: HTTP Error 404: Not Found",
+      "items_fetched": 0,
+      "status": "error"
     },
     {
       "id": "hamburger_kunsthalle",
@@ -309,11 +309,11 @@
       "url": "https://www.hamburger-kunsthalle.de/feed/",
       "category": "kultur",
       "interval_minutes": 60,
-      "last_attempt_at": "2026-12-22T00:08:31.405656Z",
+      "last_attempt_at": "2026-12-22T00:14:09.458165Z",
       "last_success_at": "2026-12-22T00:08:31.405656Z",
-      "last_error": null,
-      "items_fetched": 20,
-      "status": "ok"
+      "last_error": "HTTPError: HTTP Error 404: Not Found",
+      "items_fetched": 0,
+      "status": "error"
     },
     {
       "id": "ln_bergedorf",
@@ -321,11 +321,11 @@
       "url": "https://www.ln-online.de/lokales/bergedorf/",
       "category": "nachrichten",
       "interval_minutes": 60,
-      "last_attempt_at": "2026-12-22T00:08:31.405656Z",
+      "last_attempt_at": "2026-12-22T00:14:09.458165Z",
       "last_success_at": "2026-12-22T00:08:31.405656Z",
-      "last_error": null,
-      "items_fetched": 20,
-      "status": "ok"
+      "last_error": "HTTPError: HTTP Error 403: Forbidden",
+      "items_fetched": 0,
+      "status": "error"
     },
     {
       "id": "winsener_anzeiger",
@@ -333,11 +333,11 @@
       "url": "https://www.winsener-anzeiger.de/feed/",
       "category": "nachrichten",
       "interval_minutes": 60,
-      "last_attempt_at": "2026-12-22T00:08:31.405656Z",
+      "last_attempt_at": "2026-12-22T00:14:09.458165Z",
       "last_success_at": "2026-12-22T00:08:31.405656Z",
-      "last_error": null,
-      "items_fetched": 20,
-      "status": "ok"
+      "last_error": "HTTPError: HTTP Error 403: Forbidden",
+      "items_fetched": 0,
+      "status": "error"
     },
     {
       "id": "radio_hamburg",
@@ -345,11 +345,11 @@
       "url": "https://www.radiohamburg.de/feed/",
       "category": "nachrichten",
       "interval_minutes": 30,
-      "last_attempt_at": "2026-12-22T00:08:31.405656Z",
+      "last_attempt_at": "2026-12-22T00:14:09.458165Z",
       "last_success_at": "2026-12-22T00:08:31.405656Z",
-      "last_error": null,
-      "items_fetched": 20,
-      "status": "ok"
+      "last_error": "HTTPError: HTTP Error 404: Not Found",
+      "items_fetched": 0,
+      "status": "error"
     },
     {
       "id": "bild_hamburg",
@@ -357,11 +357,11 @@
       "url": "https://www.bild.de/rss/hamburg/index.xml",
       "category": "nachrichten",
       "interval_minutes": 30,
-      "last_attempt_at": "2026-12-22T00:08:31.405656Z",
+      "last_attempt_at": "2026-12-22T00:14:09.458165Z",
       "last_success_at": "2026-12-22T00:08:31.405656Z",
-      "last_error": null,
-      "items_fetched": 15,
-      "status": "ok"
+      "last_error": "HTTPError: HTTP Error 404: Not Found",
+      "items_fetched": 0,
+      "status": "error"
     },
     {
       "id": "ndr_kultur",
@@ -369,11 +369,11 @@
       "url": "https://www.ndr.de/kultur/rss/index.xml",
       "category": "kultur",
       "interval_minutes": 60,
-      "last_attempt_at": "2026-12-22T00:08:31.405656Z",
+      "last_attempt_at": "2026-12-22T00:14:09.458165Z",
       "last_success_at": "2026-12-22T00:08:31.405656Z",
-      "last_error": null,
-      "items_fetched": 15,
-      "status": "ok"
+      "last_error": "HTTPError: HTTP Error 404: Not Found",
+      "items_fetched": 0,
+      "status": "error"
     },
     {
       "id": "fink_hamburg",
@@ -381,10 +381,10 @@
       "url": "https://fink.hamburg/feed/",
       "category": "kultur",
       "interval_minutes": 60,
-      "last_attempt_at": "2026-12-22T00:08:31.405656Z",
-      "last_success_at": "2026-12-22T00:08:31.405656Z",
+      "last_attempt_at": "2026-12-22T00:14:09.458165Z",
+      "last_success_at": "2026-12-22T00:14:09.458165Z",
       "last_error": null,
-      "items_fetched": 15,
+      "items_fetched": 10,
       "status": "ok"
     },
     {
@@ -393,11 +393,11 @@
       "url": "https://www.hamburg.de/veranstaltungen/feed/",
       "category": "veranstaltungen",
       "interval_minutes": 60,
-      "last_attempt_at": "2026-12-22T00:08:31.405656Z",
+      "last_attempt_at": "2026-12-22T00:14:09.458165Z",
       "last_success_at": "2026-12-22T00:08:31.405656Z",
-      "last_error": null,
-      "items_fetched": 15,
-      "status": "ok"
+      "last_error": "HTTPError: HTTP Error 404: Not Found",
+      "items_fetched": 0,
+      "status": "error"
     }
   ]
 }
