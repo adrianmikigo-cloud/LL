@@ -12,6 +12,11 @@ on:
   schedule:
     - cron: "2,17,32,47 * * * *"
   workflow_dispatch:
+    inputs:
+      max_age_minutes:
+        description: "Collect erneut ausloesen, wenn letzter Lauf aelter als X Minuten ist (0 = sofort erzwingen; Default 18)"
+        required: false
+        default: "18"
 
 permissions:
   actions: write
@@ -25,6 +30,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          max_age="${{ inputs.max_age_minutes }}"
+          [ -n "$max_age" ] || max_age=18
+          echo "Schwelle: Collect aelter als $max_age Min. -> erneut ausloesen"
           for attempt in 1 2 3; do
             last=$(gh run list --repo "$GITHUB_REPOSITORY" \
               --workflow=hamburg-collect-and-deploy.yml --branch main --limit 5 \
@@ -37,7 +45,7 @@ jobs:
               age_min=999
             fi
             echo "Letzter Collect-Lauf vor $age_min Min. (Versuch $attempt/3)"
-            if [ "$age_min" -le 18 ]; then
+            if [ "$age_min" -le "$max_age" ]; then
               echo "Collect ist aktuell - nichts zu tun."
               exit 0
             fi
