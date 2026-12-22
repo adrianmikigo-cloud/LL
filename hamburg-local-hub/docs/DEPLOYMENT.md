@@ -67,6 +67,13 @@ halten die Zielkosten bei **0 €** der Basisinfrastruktur. Beachten: häufige
 Zeitplan-Läufe sind in öffentlichen Repos kostenlos, sollten aber nicht durch
 parallele manuelle Läufe vervielfacht werden (Concurrency guard ist gesetzt).
 
+## Externe Absicherung gegen Scheduler-Ausfälle
+
+GitHubs Zeitpläne können ausfallen (best effort) und der Chat-Scheduler lebt
+nur mit der Session. Als vierte, infrastruktur-unabhängige Ebene kann ein
+externer Cron (cron-job.org) den Collect per GitHub-API auslösen.
+Schritt-für-Schritt-Anleitung (PL): siehe `EXTERNAL_CRON.md` in diesem Ordner.
+
 ## Rollback
 
 Einfach den letzten guten Commit von `main` deployen (`hamburg-pages-deploy`
