@@ -1,2 +1,3 @@
 feedparser>=6.0
 jsonschema[format]>=4.18
+trafilatura>=1.12  # Hauptinhalt-Extraktion (Readability-Prinzip) von Originalseiten

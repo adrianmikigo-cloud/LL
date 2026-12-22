@@ -58,6 +58,7 @@ class ArticleParser(HTMLParser):
         self._junk_skip_until: int | None = None
         self._heading_buf: list[str] | None = None
         self._heading_tag: str | None = None
+        self._heading_mark: tuple[list[str], int] | None = None
         self._in_ldjson = False
         self.article_parts: list[str] = []
         self.main_parts: list[str] = []
@@ -106,6 +107,9 @@ class ArticleParser(HTMLParser):
                 and not self._suppressing()):
             self._heading_buf = []
             self._heading_tag = tag
+            _parts = (self.article_parts if self._article else
+                      self.main_parts if self._main else self.body_parts)
+            self._heading_mark = (_parts, len(_parts))
         if self._skip_stack:
             if tag not in _VOID_TAGS:
                 self._skip_stack.append(tag)
@@ -129,6 +133,9 @@ class ArticleParser(HTMLParser):
         if parent not in ("div", "section", "aside", "ul", "span"):
             return  # nur Container auslassen, nie das ganze <article>
         self._junk_skip_until = len(self._elem_stack) - 2  # Index des Containers
+        if self._heading_mark is not None:
+            _parts, _start = self._heading_mark
+            del _parts[_start:]  # die Junk-Ueberschrift selbst auch entfernen
 
     def handle_endtag(self, tag):
         if tag == "script":
@@ -137,6 +144,7 @@ class ArticleParser(HTMLParser):
             self._maybe_skip_junk_container()
             self._heading_buf = None
             self._heading_tag = None
+            self._heading_mark = None
         if self._skip_stack and tag in self._skip_stack:
             while self._skip_stack:
                 top = self._skip_stack.pop()
@@ -212,7 +220,30 @@ def _ldjson_article_body(parts: list[str]) -> str:
     return ""
 
 
-def _pick_text(article: str, ldjson: str, main: str, body: str) -> str | None:
+def _trafilatura_text(html_text: str) -> str:
+    """Hauptinhalt per Trafilatura (Main-Content-Extraction wie Mozilla
+    Readability): erkennt den Artikel, entfernt Rails/Werbung/Navi.
+    Fehler oder kein Ergebnis -> "" (Fallback auf den eigenen Parser)."""
+    try:
+        import trafilatura
+    except Exception:
+        return ""
+    try:
+        text = trafilatura.extract(html_text, include_comments=False,
+                                   include_tables=False)
+    except Exception:
+        return ""
+    return (text or "").strip()
+
+
+def _starts_with_junk(text: str) -> bool:
+    head = text[:300].lower()
+    return any(m in head for m in ("meistgeklickt", "meistgelesen", "most read",
+                                   "related articles", "ähnliche artikel"))
+
+
+def _pick_text(article: str, ldjson: str, main: str, body: str,
+               traf: str = "") -> str | None:
     """Strikte Prioritaet statt 'laengster Kandidat': <article> zuerst
     (dort steht der echte Text, keine Seitenleisten), dann JSON-LD,
     dann <main>. Erster Kandidat mit substanzieller Laenge gewinnt;
@@ -222,6 +253,8 @@ def _pick_text(article: str, ldjson: str, main: str, body: str) -> str | None:
     if len(ldjson) >= _MIN_TEXT and any(
             m in head for m in ("meistgeklickt", "meistgelesen", "most read")):
         return ldjson
+    if len(traf) >= _MIN_TEXT and not _starts_with_junk(traf):
+        return traf  # Trafilatura-Hauptinhalt gewinnt (Rails entfernt)
     for text in (article, ldjson, main):
         if len(text) >= 400:
             return text
@@ -248,9 +281,12 @@ def parse_article_html(html_text: str, base_url: str) -> tuple[str | None, str |
     text = _pick_text(_clean(parser.article_parts),
                       _ldjson_article_body(parser.ld_parts),
                       _clean(parser.main_parts),
-                      _clean(parser.body_parts))
+                      _clean(parser.body_parts),
+                      traf=_trafilatura_text(html_text))
     if text:
         text = _drop_junk_paragraphs(text)
+    if text and _starts_with_junk(text):
+        text = None  # lieber ablehnen als Junk praesentieren (Feed-Text bleibt)
     if text and len(text) > 20000:  # Schema-Limit fuer content_text
         text = text[:19999].rstrip() + "…"
     return img, text
