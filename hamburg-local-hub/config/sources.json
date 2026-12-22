@@ -221,14 +221,14 @@
     {
       "id": "ln_stormarn",
       "name": "Lübecker Nachrichten – Stormarn",
-      "url": "https://www.ln-online.de/arc/outboundfeeds/rss/category/stormarn/",
+      "url": "https://www.ln-online.de/arc/outboundfeeds/rss/category/lokales/stormarn/",
       "type": "rss",
       "language": "de",
       "default_category": "nachrichten",
       "official": false,
       "enabled": true,
       "interval_minutes": 60,
-      "notes": "Arc-Resolver-Muster /category/<slug>/ (Arc-Doku) – Slug-Vermutung, Collect-Test muss bestätigen; LN-Hilfeseite listet Stormarn als Feed-Sektion."
+      "notes": "Verifiziert am 22.12.: Arc-Kategorie lokales/stormarn liefert aktuelle Einträge mit Autoren und Bildnachweisen."
     },
     {
       "id": "stader_tageblatt",
@@ -317,26 +317,26 @@
     {
       "id": "ln_bergedorf",
       "name": "Lübecker Nachrichten – Bergedorf",
-      "url": "https://www.ln-online.de/arc/outboundfeeds/rss/category/bergedorf/",
+      "url": "https://www.ln-online.de/arc/outboundfeeds/rss/category/lokales/bergedorf/",
       "type": "rss",
       "language": "de",
       "default_category": "nachrichten",
       "official": false,
-      "enabled": true,
+      "enabled": false,
       "interval_minutes": 60,
-      "notes": "Arc-Resolver-Muster /category/<slug>/ – Slug-Vermutung, Collect-Test muss bestätigen."
+      "notes": "DEAKTIVIERT (Phase 0): Arc-Kategorie lokales/bergedorf liefert 0 Einträge (korrekter Slug unbekannt) – Bergedorf läuft voraussichtlich über die Stormarn-Ausgabe. Erneut prüfen."
     },
     {
       "id": "winsener_anzeiger",
       "name": "Winsener Anzeiger",
-      "url": "https://www.landeszeitung.de/arc/outboundfeeds/rss/category/winsen/",
+      "url": "https://www.landeszeitung.de/arc/outboundfeeds/rss/category/lokales/winsen/",
       "type": "rss",
       "language": "de",
       "default_category": "nachrichten",
       "official": false,
-      "enabled": true,
+      "enabled": false,
       "interval_minutes": 60,
-      "notes": "LZ/WA-Arc-Resolver-Muster /category/<slug>/ – Slug-Vermutung aus der LZ-Feedliste (Winsen Stadt), Collect-Test muss bestätigen."
+      "notes": "DEAKTIVIERT (Phase 0): Arc-Kategorie lokales/winsen liefert 0 Einträge (Slug für „Winsen (Stadt)“ unbekannt). Erneut prüfen."
     },
     {
       "id": "radio_hamburg",
