@@ -9,6 +9,7 @@ from __future__ import annotations
 import html as html_lib
 import json
 import re
+import urllib.error
 import urllib.parse
 import urllib.request
 from html.parser import HTMLParser
@@ -358,21 +359,56 @@ def _drop_junk_paragraphs(text: str) -> str:
     return "\n\n".join(kept).strip()
 
 
+def _fetch_once(url: str, user_agent: str, timeout: float) -> tuple[str | None, str | None]:
+    """Eine Lade-Anfrage; HTTP-Fehler werden als Ausnahme weitergereicht,
+    damit der Aufrufer den Grund (403/500/Timeout) ins Log schreiben kann."""
+    request = urllib.request.Request(
+        url,
+        headers={"User-Agent": user_agent,
+                 "Accept": "text/html,application/xhtml+xml,*/*",
+                 "Accept-Language": "de-DE,de;q=0.9,en;q=0.8"},
+    )
+    with urllib.request.urlopen(request, timeout=timeout) as response:  # noqa: S310 (Quelle aus eigener Config)
+        charset = response.headers.get_content_charset() or "utf-8"
+        raw = response.read(2_000_000)
+    return parse_article_html(raw.decode(charset, errors="replace"), url)
+
+
+def _fetch_fail_reason(exc: Exception) -> str:
+    if isinstance(exc, urllib.error.HTTPError):
+        return f"HTTP {exc.code}"
+    if isinstance(exc, urllib.error.URLError):
+        return f"URL-Fehler ({exc.reason})"
+    return type(exc).__name__
+
+
 def fetch_article_excerpt(url: str, user_agent: str, timeout: float = 10) -> tuple[str | None, str | None]:
     """Laedt die Originalseite und gibt (Hauptbild, Volltext) zurueck.
-    Jeder Fehler (403, Timeout, Parse) -> (None, None)."""
+    Jeder Fehler -> (None, None), aber MIT Grund im Log (enrich-fail: ...),
+    damit blockierende Quellen (z. B. LZ/Arc mit HTTP 500/403 auf Bots)
+    sichtbar werden statt stillschweigend auszufallen.
+    Zweite Chance: die AMP-Variante (?output=amp) – bei Arc-Publishern oft
+    die statische, consent-freie Fassung desselben Artikels."""
     if not url:
         return None, None
+    img: str | None = None
+    text: str | None = None
     try:
-        request = urllib.request.Request(
-            url,
-            headers={"User-Agent": user_agent,
-                     "Accept": "text/html,application/xhtml+xml,*/*",
-                     "Accept-Language": "de-DE,de;q=0.9,en;q=0.8"},
-        )
-        with urllib.request.urlopen(request, timeout=timeout) as response:  # noqa: S310 (Quelle aus eigener Config)
-            charset = response.headers.get_content_charset() or "utf-8"
-            raw = response.read(2_000_000)
-        return parse_article_html(raw.decode(charset, errors="replace"), url)
-    except Exception:
-        return None, None
+        img, text = _fetch_once(url, user_agent, timeout)
+    except Exception as exc:
+        print(f"enrich-fail: {_fetch_fail_reason(exc)} {url}")
+    if text:
+        return img, text
+    if "output=amp" not in url:
+        amp_url = url + ("&output=amp" if "?" in url else "?output=amp")
+        try:
+            amp_img, amp_text = _fetch_once(amp_url, user_agent, timeout)
+        except Exception as exc:
+            print(f"enrich-fail(amp): {_fetch_fail_reason(exc)} {amp_url}")
+            return img, text
+        if amp_text:
+            print(f"enrich-ok(amp): {url}")
+            return img or amp_img, amp_text
+    if img and not text:
+        print(f"enrich-empty: nur Bild, kein Text {url}")
+    return img, text
