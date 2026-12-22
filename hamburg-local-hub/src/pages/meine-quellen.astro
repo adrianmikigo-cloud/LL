@@ -1,0 +1,156 @@
+---
+import Base from '../layouts/Base.astro';
+import ItemCard from '../components/ItemCard.astro';
+import {
+  sources, itemsBySource, sourceCount, categoriesBySlug,
+  regionBySlug, regionGroupLabel,
+} from '../lib/data';
+
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const withBase = (p: string) => `${base}/${p.replace(/^\/+/, '')}`;
+
+const esc = (s: string) => s;
+
+// Nach Region gruppierte Auswahl (jede Quelle traegt ihr region-Feld).
+const byRegion = new Map<string, any[]>();
+for (const s of sources as any[]) {
+  const slug = s.region ?? 'hamburg';
+  if (!byRegion.has(slug)) byRegion.set(slug, []);
+  byRegion.get(slug)!.push(s);
+}
+const regionGroupsList = [...byRegion.entries()]
+  .map(([slug, list]) => ({
+    slug,
+    label: regionBySlug.get(slug)?.label_de ?? slug,
+    group: regionGroupLabel(regionBySlug.get(slug)?.group ?? ''),
+    sources: list.sort((a: any, b: any) => sourceCount(b.id) - sourceCount(a.id)),
+  }))
+  .sort((a, b) => a.label.localeCompare(b.label, 'de'));
+
+// Neueste Eintraege je Quelle fuer die Vorschau-Abschnitte.
+const preview = new Map<string, any[]>();
+for (const s of sources as any[]) {
+  const list = itemsBySource(s.id);
+  if (list.length) preview.set(s.id, list.slice(0, 6));
+}
+---
+
+<Base title="Meine Quellen" description="Lieblingsquellen waehlen und nur deren Eintraege sehen – Auswahl wird im Browser gespeichert.">
+  <div class="container">
+    <section class="hero">
+      <h1>⭐ Meine Quellen</h1>
+      <p class="lead">
+        Wähle so viele Quellen aus, wie du willst – zum Beispiel deine <strong>10 Lieblingsquellen</strong>.
+        Die Auswahl wird nur in deinem Browser gespeichert und zeigt unten sofort die neuesten
+        Einträge genau dieser Quellen. Im Menü siehst du jederzeit, wie viele Quellen du gewählt hast.
+      </p>
+      <noscript><p><strong>Hinweis:</strong> Die Auswahl funktioniert nur mit JavaScript (Speicherung im Browser).</p></noscript>
+      <p class="fav-controls">
+        <button id="fav-all" type="button" class="btn-primary">Alle wählen</button>
+        <button id="fav-none" type="button">Keine wählen</button>
+        <span id="fav-summary" aria-live="polite">Noch keine Quelle gewählt.</span>
+      </p>
+    </section>
+
+    <section aria-labelledby="fav-pick-h">
+      <h2 id="fav-pick-h">Quellen auswählen</h2>
+      {regionGroupsList.map((g) => (
+        <div class="fav-region">
+          <h3>📍 {g.label} <small>· {g.group}</small></h3>
+          <div class="fav-picks">
+            {g.sources.map((s: any) => {
+              const cat = categoriesBySlug.get(s.default_category);
+              return (
+                <label class="fav-pick">
+                  <input type="checkbox" data-fav-check value={s.id} />
+                  <span>{cat?.icon ?? '•'} {s.name}</span>
+                  <small>{sourceCount(s.id)} Einträge{!s.enabled ? ' · deaktiviert' : ''}</small>
+                </label>
+              );
+            })}
+          </div>
+        </div>
+      ))}
+    </section>
+
+    <section aria-labelledby="fav-out-h">
+      <h2 id="fav-out-h">Neueste Einträge deiner Quellen</h2>
+      <p id="fav-empty" class="fav-empty">
+        ⭐ Noch hast du keine Lieblingsquellen gewählt. Hake oben deine Quellen an –
+        hier erscheinen dann ihre neuesten Einträge.
+      </p>
+      {[...preview.entries()].map(([sourceId, list]) => {
+        const s = (sources as any[]).find((x) => x.id === sourceId);
+        const cat = s ? categoriesBySlug.get(s.default_category) : undefined;
+        return (
+          <section class="fav-section" data-fav-section={esc(sourceId)} hidden>
+            <div class="section-head">
+              <h3>{cat?.icon ?? '•'} {s?.name ?? sourceId}</h3>
+              <a href={withBase(`quelle/${sourceId}`)}>Alle Einträge dieser Quelle →</a>
+            </div>
+            <div class="grid">
+              {list.map((item) => <ItemCard item={item} />)}
+            </div>
+          </section>
+        );
+      })}
+    </section>
+  </div>
+
+  <style>
+    [hidden] { display: none !important; }
+    .fav-controls { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 14px 0 4px; }
+    .fav-controls button { cursor: pointer; border: 1px solid var(--border); background: var(--surface, #fff); border-radius: 999px; padding: 6px 14px; font: inherit; }
+    .fav-controls button:hover { text-decoration: underline; }
+    #fav-summary { color: var(--muted); }
+    .fav-region { margin: 18px 0; }
+    .fav-region h3 { margin: 0 0 8px; }
+    .fav-region h3 small { color: var(--muted); font-weight: 400; }
+    .fav-picks { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px; }
+    .fav-pick { display: flex; gap: 8px; align-items: baseline; border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; cursor: pointer; background: var(--surface, #fff); }
+    .fav-pick:hover { border-color: var(--accent); }
+    .fav-pick small { color: var(--muted); margin-left: auto; white-space: nowrap; }
+    .fav-pick input { accent-color: var(--accent); }
+    .fav-empty { border: 1px dashed var(--border); border-radius: 10px; padding: 14px 16px; color: var(--muted); }
+    .fav-section { margin: 26px 0; }
+  </style>
+
+  <script is:inline>
+    (function () {
+      var KEY = 'hlh:favs';
+      function load() {
+        try { var v = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(v) ? v : []; }
+        catch (e) { return []; }
+      }
+      function save(a) { try { localStorage.setItem(KEY, JSON.stringify(a)); } catch (e) {} }
+      function badge(n) {
+        var b = document.getElementById('hlh-fav-count');
+        if (b) b.textContent = n ? '(' + n + ')' : '';
+      }
+      var checks = Array.prototype.slice.call(document.querySelectorAll('[data-fav-check]'));
+      var sections = Array.prototype.slice.call(document.querySelectorAll('[data-fav-section]'));
+      var summary = document.getElementById('fav-summary');
+      var empty = document.getElementById('fav-empty');
+      function apply() {
+        var sel = checks.filter(function (c) { return c.checked; }).map(function (c) { return c.value; });
+        sections.forEach(function (s) {
+          s.hidden = sel.indexOf(s.getAttribute('data-fav-section')) === -1;
+        });
+        if (summary) summary.textContent = sel.length
+          ? ('⭐ ' + sel.length + ' Quelle(n) gewählt – Auswahl ist in deinem Browser gespeichert.')
+          : 'Noch keine Quelle gewählt.';
+        if (empty) empty.hidden = sel.length > 0;
+        badge(sel.length);
+        save(sel);
+      }
+      checks.forEach(function (c) { c.addEventListener('change', apply); });
+      var all = document.getElementById('fav-all');
+      var none = document.getElementById('fav-none');
+      if (all) all.addEventListener('click', function () { checks.forEach(function (c) { c.checked = true; }); apply(); });
+      if (none) none.addEventListener('click', function () { checks.forEach(function (c) { c.checked = false; }); apply(); });
+      var favs = load();
+      checks.forEach(function (c) { c.checked = favs.indexOf(c.value) > -1; });
+      apply();
+    })();
+  </script>
+</Base>
