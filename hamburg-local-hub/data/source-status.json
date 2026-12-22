@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-22T18:11:24.952223Z",
+  "generated_at": "2026-12-22T18:27:49.265984Z",
   "mode": "live",
-  "archive_items": 300,
+  "archive_items": 1084,
   "sources": [
     {
       "id": "ndr_hamburg",
@@ -57,11 +57,11 @@
       "url": "https://www.presseportal.de/rss/dienststelle_6337.rss2",
       "category": "polizei",
       "interval_minutes": 15,
-      "last_attempt_at": null,
-      "last_success_at": "2026-12-22T18:00:38.953372Z",
+      "last_attempt_at": "2026-12-22T18:27:49.265984Z",
+      "last_success_at": "2026-12-22T18:27:49.265984Z",
       "last_error": null,
-      "items_fetched": 0,
-      "status": "skipped_not_due"
+      "items_fetched": 15,
+      "status": "ok"
     },
     {
       "id": "mopo_hamburg",
@@ -225,11 +225,11 @@
       "url": "https://www.presseportal.de/rss/dienststelle_82522.rss2",
       "category": "polizei",
       "interval_minutes": 15,
-      "last_attempt_at": null,
-      "last_success_at": "2026-12-22T18:00:38.953372Z",
+      "last_attempt_at": "2026-12-22T18:27:49.265984Z",
+      "last_success_at": "2026-12-22T18:27:49.265984Z",
       "last_error": null,
-      "items_fetched": 0,
-      "status": "skipped_not_due"
+      "items_fetched": 15,
+      "status": "ok"
     },
     {
       "id": "ln_luebeck",
@@ -393,11 +393,11 @@
       "url": "https://www.kreiszeitung-wochenblatt.de/nordheide-wochenblatt/rss",
       "category": "nachrichten",
       "interval_minutes": 60,
-      "last_attempt_at": "2026-12-22T18:11:24.952223Z",
+      "last_attempt_at": null,
       "last_success_at": "2026-12-22T18:11:24.952223Z",
       "last_error": null,
-      "items_fetched": 25,
-      "status": "ok"
+      "items_fetched": 0,
+      "status": "skipped_not_due"
     },
     {
       "id": "kreiszeitung_stade",
@@ -405,11 +405,11 @@
       "url": "https://www.kreiszeitung-wochenblatt.de/neue-stader-wochenblatt/rss",
       "category": "nachrichten",
       "interval_minutes": 60,
-      "last_attempt_at": "2026-12-22T18:11:24.952223Z",
+      "last_attempt_at": null,
       "last_success_at": "2026-12-22T18:11:24.952223Z",
       "last_error": null,
-      "items_fetched": 25,
-      "status": "ok"
+      "items_fetched": 0,
+      "status": "skipped_not_due"
     },
     {
       "id": "kreiszeitung_buxtehude",
@@ -417,11 +417,11 @@
       "url": "https://www.kreiszeitung-wochenblatt.de/neue-buxtehuder-wochenblatt/rss",
       "category": "nachrichten",
       "interval_minutes": 60,
-      "last_attempt_at": "2026-12-22T18:11:24.952223Z",
+      "last_attempt_at": null,
       "last_success_at": "2026-12-22T18:11:24.952223Z",
       "last_error": null,
-      "items_fetched": 25,
-      "status": "ok"
+      "items_fetched": 0,
+      "status": "skipped_not_due"
     },
     {
       "id": "landkreis_harburg",
@@ -429,11 +429,11 @@
       "url": "https://www.landkreis-harburg.de/portal/rss.xml",
       "category": "nachrichten",
       "interval_minutes": 60,
-      "last_attempt_at": "2026-12-22T18:11:24.952223Z",
+      "last_attempt_at": null,
       "last_success_at": "2026-12-22T18:11:24.952223Z",
       "last_error": null,
-      "items_fetched": 10,
-      "status": "ok"
+      "items_fetched": 0,
+      "status": "skipped_not_due"
     },
     {
       "id": "buchholz_aktuell",
@@ -441,11 +441,47 @@
       "url": "https://buchholz-aktuell.de/feed/",
       "category": "nachrichten",
       "interval_minutes": 60,
-      "last_attempt_at": "2026-12-22T18:11:24.952223Z",
+      "last_attempt_at": null,
       "last_success_at": "2026-12-22T18:11:24.952223Z",
       "last_error": null,
-      "items_fetched": 10,
+      "items_fetched": 0,
+      "status": "skipped_not_due"
+    },
+    {
+      "id": "kociewiak",
+      "name": "Kociewiak.pl – Starogard Gdański",
+      "url": "https://www.kociewiak.pl/rss/articles/pl",
+      "category": "nachrichten",
+      "interval_minutes": 60,
+      "last_attempt_at": "2026-12-22T18:27:49.265984Z",
+      "last_success_at": null,
+      "last_error": "HTTPError: HTTP Error 403: Forbidden",
+      "items_fetched": 0,
+      "status": "error"
+    },
+    {
+      "id": "tcz_pl",
+      "name": "Tcz.pl – Tczew",
+      "url": "https://www.tcz.pl/rss/aktualnosci/sitemap.xml",
+      "category": "nachrichten",
+      "interval_minutes": 60,
+      "last_attempt_at": "2026-12-22T18:27:49.265984Z",
+      "last_success_at": "2026-12-22T18:27:49.265984Z",
+      "last_error": null,
+      "items_fetched": 1000,
       "status": "ok"
+    },
+    {
+      "id": "swiecie24",
+      "name": "Świecie24",
+      "url": "https://swiecie24.pl/pl/rss.xml",
+      "category": "nachrichten",
+      "interval_minutes": 60,
+      "last_attempt_at": "2026-12-22T18:27:49.265984Z",
+      "last_success_at": null,
+      "last_error": "HTTPError: HTTP Error 403: Forbidden",
+      "items_fetched": 0,
+      "status": "error"
     },
     {
       "id": "hamburg1",
