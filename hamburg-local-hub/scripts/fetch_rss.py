@@ -118,8 +118,8 @@ def enrich_new_items(new_items: list[dict], existing_ids: set,
             item["image_height"] = None
             changed += 1
         if text:
-            item["content_text"] = text
-            item["description"] = text
+            item["content_text"] = text  # Volltext
+            item["description"] = text[:600].rstrip()  # Schema-Limit (Teaser)
     return changed
 
 
@@ -159,8 +159,8 @@ def backfill_existing(items: list[dict], sources_by_id: dict, attempts: dict) ->
         img, text = fetch_article_excerpt(item.get("source_url") or "", user_agent_for(source))
         updated = False
         if text and len(text) > _item_text_len(item):
-            item["content_text"] = text
-            item["description"] = text
+            item["content_text"] = text  # Volltext
+            item["description"] = text[:600].rstrip()  # Schema-Limit (Teaser)
             updated = True
         if img and img != item.get("image_url"):
             item["image_url"] = img

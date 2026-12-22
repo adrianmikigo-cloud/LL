@@ -71,3 +71,17 @@ def test_backfill_selection_rules():
     # gekuerzte (genau 400) zuerst, dann neueste; voll/fixture/2-Versuche raus
     assert got == ["f", "d", "e"]
     assert [i["id"] for i in select_backfill_candidates(items, {"c": 2}, cap=1)] == ["f"]
+
+
+def test_enrich_sets_full_content_and_short_description(monkeypatch):
+    import fetch_rss
+    monkeypatch.setattr(fetch_rss, "fetch_article_excerpt",
+                        lambda url, ua: ("https://example.de/haupt.jpg", "Wort " * 500))
+    items = [{"id": "x1", "source_id": "demo", "source_url": "https://example.de/a",
+              "content_text": "kurz", "description": "kurz", "image_url": None, "images": []}]
+    changed = fetch_rss.enrich_new_items(items, set(), {})
+    assert changed == 1
+    assert len(items[0]["content_text"]) == 2500  # Volltext ungekapppt
+    assert len(items[0]["description"]) <= 600  # Schema-Limit
+    assert items[0]["image_url"].endswith("haupt.jpg")
+    assert len(items[0]["images"]) == 1  # nur Hauptbild
