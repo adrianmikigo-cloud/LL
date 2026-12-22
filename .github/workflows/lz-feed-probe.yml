@@ -59,6 +59,46 @@ jobs:
               json.dump(out, fh, ensure_ascii=False, indent=2)
           print(json.dumps(out, ensure_ascii=False, indent=2))
           PY
+      - name: Playwright-Probe (headless Chrome)
+        run: |
+          pip install -q playwright
+          python3 -m playwright install --with-deps chromium
+          python3 - <<'PY'
+          import json
+          from playwright.sync_api import sync_playwright
+          UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+          url = "https://www.landeszeitung.de/promis/us-rapper-50-cent-fuer-drogenvergehen-begnadigt-zutiefst-dankbar-NMA3NJELKJA7BLZJZPEHJYYU6U.html"
+          out = {}
+          try:
+              with sync_playwright() as p:
+                  browser = p.chromium.launch()
+                  page = browser.new_page(user_agent=UA, locale="de-DE")
+                  resp = page.goto(url, wait_until="domcontentloaded", timeout=45000)
+                  page.wait_for_timeout(4000)
+                  try:
+                      body = page.inner_text("body")
+                  except Exception:
+                      body = ""
+                  low = body.lower()
+                  out = {
+                      "status": resp.status if resp else None,
+                      "title": page.title(),
+                      "body_chars": len(body),
+                      "captcha_hint": ("captcha" in low or "are you a robot" in low
+                                       or "mensch" in low and "maschine" in low),
+                      "article_hint": "50 cent" in low or "begnadigt" in low,
+                  }
+                  browser.close()
+          except Exception as e:
+              out = {"error": type(e).__name__ + ": " + str(e)[:200]}
+          path = "hamburg-local-hub/data/lz-feed-probe.json"
+          with open(path) as fh:
+              data = json.load(fh)
+          data["playwright_artikel"] = out
+          with open(path, "w") as fh:
+              json.dump(data, fh, ensure_ascii=False, indent=2)
+          print(json.dumps(out, ensure_ascii=False, indent=2))
+          PY
       - name: Ergebnis committen
         run: |
           git config user.name "github-actions[bot]"
