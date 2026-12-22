@@ -32,12 +32,9 @@ def _parse_iso(value):
 
 
 def _trim_item(item: dict) -> dict:
-    """Portal-Regel: nur Hauptbild + erste 400 Zeichen Text (idempotent,
-    gilt auch fuer bereits gespeicherte Eintraege und das Archiv)."""
-    for field in ("content_text", "description"):
-        val = item.get(field)
-        if isinstance(val, str) and len(val) > 400:
-            item[field] = val[:400].rstrip()
+    """Portal-Regel: nur das Hauptbild behalten (idempotent, gilt auch
+    fuer bereits gespeicherte Eintraege und das Archiv). Der Text bleibt
+    vollstaendig (wird beim Backfill vom Original ergaenzt)."""
     imgs = item.get("images") or []
     main_url = item.get("image_url")
     chosen = ([im for im in imgs if isinstance(im, dict) and im.get("url") == main_url][:1]
