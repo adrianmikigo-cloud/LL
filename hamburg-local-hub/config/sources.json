@@ -421,6 +421,66 @@
       "enabled": true,
       "interval_minutes": 15,
       "notes": "Dienststelle 82522 = Feuerwehr Hamburg (FW-HH). Per fetch_page verifiziert 22.12.2026 (lebender Feed mit aktuellen Meldungen); Blaulicht-Kategorie wie Polizei."
+    },
+    {
+      "id": "ln_luebeck",
+      "name": "Lübecker Nachrichten – Lübeck",
+      "url": "https://www.ln-online.de/arc/outboundfeeds/rss/category/lokales/luebeck/",
+      "type": "rss",
+      "language": "de",
+      "default_category": "nachrichten",
+      "official": false,
+      "enabled": true,
+      "interval_minutes": 60,
+      "notes": "Verifiziert per fetch_page am 22.12.2026: Arc-Kategorie lokales/luebeck liefert aktuelle Einträge mit Autoren und Bildnachweisen."
+    },
+    {
+      "id": "ln_herzogtum_lauenburg",
+      "name": "Lübecker Nachrichten – Herzogtum Lauenburg",
+      "url": "https://www.ln-online.de/arc/outboundfeeds/rss/category/lokales/herzogtum-lauenburg/",
+      "type": "rss",
+      "language": "de",
+      "default_category": "nachrichten",
+      "official": false,
+      "enabled": true,
+      "interval_minutes": 60,
+      "notes": "Verifiziert per fetch_page am 22.12.2026: Arc-Kategorie lokales/herzogtum-lauenburg (Mölln, Schwarzenbek, Ratzeburg) liefert aktuelle Einträge mit Autoren und Bildnachweisen."
+    },
+    {
+      "id": "ln_ostholstein",
+      "name": "Lübecker Nachrichten – Ostholstein",
+      "url": "https://www.ln-online.de/arc/outboundfeeds/rss/category/lokales/ostholstein/",
+      "type": "rss",
+      "language": "de",
+      "default_category": "nachrichten",
+      "official": false,
+      "enabled": true,
+      "interval_minutes": 60,
+      "notes": "Verifiziert per fetch_page am 22.12.2026: Arc-Kategorie lokales/ostholstein (Eutin, Fehmarn, Heiligenhafen) liefert aktuelle Einträge mit Autoren und Bildnachweisen."
+    },
+    {
+      "id": "kn_kiel",
+      "name": "Kieler Nachrichten – Kiel",
+      "url": "https://www.kn-online.de/arc/outboundfeeds/rss/category/lokales/kiel/",
+      "type": "rss",
+      "language": "de",
+      "default_category": "nachrichten",
+      "official": false,
+      "enabled": true,
+      "interval_minutes": 60,
+      "notes": "Verifiziert per fetch_page am 22.12.2026: KN Base-Feed ist nationaler RND-Mix (nicht genutzt), die Kategorie lokales/kiel liefert regionale Einträge mit Autoren und Bildnachweisen."
+    },
+    {
+      "id": "shz_kiel",
+      "name": "SHZ – Kiel",
+      "url": "https://www.shz.de/lokales/kiel/rss",
+      "type": "rss",
+      "language": "de",
+      "default_category": "nachrichten",
+      "official": false,
+      "enabled": true,
+      "interval_minutes": 60,
+      "notes": "Verifiziert per fetch_page am 22.12.2026: SHZ-Sektion Kiel liefert aktuelle Einträge mit Autoren und Bildnachweisen (IMAGO u. a.); enthält auch Umland (z. B. Rendsburg)."
     }
   ]
 }

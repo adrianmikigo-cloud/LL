@@ -30,6 +30,7 @@ setzen und die `working-directory`-Pfade anpassen.
 |---|---|---|
 | `hamburg-collect-and-deploy.yml` | Zeitplan `*/15` + Push auf `main` (außer reine `data/`-Commits) + manuell | Fällige Feeds abrufen → Daten committen (nur bei Änderung, `[skip ci]`) → bauen → Pages-Deploy (nur auf `main`) |
 | `hamburg-pages-deploy.yml` | manuell | Nur bauen + deployen (aktueller Datenstand, kein Abruf) |
+| `hamburg-schedule-watchdog.yml` | Zeitplan `2,17,32,47` + manuell | Prüft, ob der Collect-Workflow in den letzten 18 Min. lief; sonst löst er ihn erneut aus (bis zu 3 Versuche) – fängt ausgefallene GitHub-Zeitpläne ab |
 | `hamburg-tests.yml` | Push/PR auf Pfade + manuell | pytest + Schema-Check + Astro-Build |
 
 Rechte: Die Collect-Workflows brauchen `contents: write` (Daten-Commit) und
@@ -43,6 +44,14 @@ veröffentlicht. Reine Daten-Commits lösen keinen neuen Lauf aus
 (`paths-ignore: hamburg-local-hub/data/**` + `[skip ci]`). Achtung: GitHub
 plant Zeitpläne nur „best effort“ – ein Lauf kann sich verzögern oder ausfallen;
 Push- und manuelle Starts sind davon nicht betroffen.
+
+**Wiederholung bis zum Erfolg:** (1) Der Feed-Abruf im Collect-Workflow wird bei
+Fehlern bis zu dreimal wiederholt (60 s Abstand). (2) Ein separater
+Watchdog-Zeitplan (versetzte Minuten) prüft das Alter des letzten Collect-Laufs
+und löst ihn bei > 18 Minuten erneut aus (bis zu 3 Versuche). So bleibt die
+Aktualisierung auch bestehen, wenn GitHub einen geplanten Lauf vergisst –
+Restrisiko: Fallen beide Zeitpläne gleichzeitig länger aus, hilft nur der
+manuelle Start.
 
 ## Base-Pfad
 

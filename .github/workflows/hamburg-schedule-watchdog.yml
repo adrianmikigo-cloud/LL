@@ -1,0 +1,53 @@
+name: "Hamburg Local Hub – Schedule Watchdog"
+
+# GitHub fuehrt Zeitplaene nur "best effort" aus - ein geplanter Lauf kann
+# verzoegert werden oder ganz ausfallen. Dieser Watchdog laeuft mit versetzten
+# Minuten (2 Minuten nach den Collect-Terminen) und prueft, ob der
+# Collect-Workflow in den letzten 18 Minuten gestartet wurde. Falls nicht,
+# loest er ihn erneut aus - bis zu drei Versuche mit Wartezeit dazwischen.
+# So bleibt die Portal-Aktualisierung auch dann bestehen, wenn GitHub einen
+# geplanten Lauf vergisst. (Ein Restrisiko bleibt: Fallen BEIDE Zeitplaene
+# gleichzeitig fuer laengere Zeit aus, greift nur noch der manuelle Start.)
+on:
+  schedule:
+    - cron: "2,17,32,47 * * * *"
+  workflow_dispatch:
+
+permissions:
+  actions: write
+
+jobs:
+  ensure-collect:
+    name: Collect-Lauf sicherstellen (ggf. erneut starten)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Letzten Collect-Lauf pruefen und ggf. erneut ausloesen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for attempt in 1 2 3; do
+            last=$(gh run list --repo "$GITHUB_REPOSITORY" \
+              --workflow=hamburg-collect-and-deploy.yml --branch main --limit 5 \
+              --json createdAt --jq '.[0].createdAt' 2>/dev/null || true)
+            now=$(date -u +%s)
+            if [ -n "$last" ] && [ "$last" != "null" ]; then
+              last_ts=$(date -u -d "$last" +%s)
+              age_min=$(( (now - last_ts) / 60 ))
+            else
+              age_min=999
+            fi
+            echo "Letzter Collect-Lauf vor $age_min Min. (Versuch $attempt/3)"
+            if [ "$age_min" -le 18 ]; then
+              echo "Collect ist aktuell - nichts zu tun."
+              exit 0
+            fi
+            if gh workflow run hamburg-collect-and-deploy.yml \
+                 --repo "$GITHUB_REPOSITORY" --ref main; then
+              echo "Collect erneut ausgeloest (Alter war $age_min Min.)."
+              exit 0
+            fi
+            echo "Ausloesen fehlgeschlagen - neuer Versuch in 45 s..."
+            sleep 45
+          done
+          echo "::error::Collect konnte auch nach drei Versuchen nicht ausgeloest werden."
+          exit 1
