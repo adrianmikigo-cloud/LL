@@ -505,6 +505,78 @@
       "enabled": true,
       "interval_minutes": 60,
       "notes": "Verifiziert per fetch_page am 22.12.2026: Arc-Kategorie lokales/ploen liefert aktuelle Einträge mit Autoren und Bildnachweisen."
+    },
+    {
+      "id": "shz_neumuenster",
+      "name": "SHZ – Neumünster",
+      "url": "https://www.shz.de/lokales/neumuenster/rss",
+      "type": "rss",
+      "language": "de",
+      "default_category": "nachrichten",
+      "official": false,
+      "enabled": true,
+      "interval_minutes": 60,
+      "notes": "Verifiziert per fetch_page am 22.12.2026: SHZ-Sektion Neumünster (inkl. Kreis Segeberg/Kaltenkirchen) liefert aktuelle Einträge mit Autoren und Bildnachweisen."
+    },
+    {
+      "id": "shz_flensburg",
+      "name": "SHZ – Flensburg",
+      "url": "https://www.shz.de/lokales/flensburg/rss",
+      "type": "rss",
+      "language": "de",
+      "default_category": "nachrichten",
+      "official": false,
+      "enabled": true,
+      "interval_minutes": 60,
+      "notes": "Verifiziert per fetch_page am 22.12.2026: SHZ-Sektion Flensburg liefert aktuelle Einträge mit Autoren und Bildnachweisen."
+    },
+    {
+      "id": "kn_flensburg",
+      "name": "Kieler Nachrichten – Flensburg",
+      "url": "https://www.kn-online.de/arc/outboundfeeds/rss/category/lokales/flensburg/",
+      "type": "rss",
+      "language": "de",
+      "default_category": "nachrichten",
+      "official": false,
+      "enabled": true,
+      "interval_minutes": 60,
+      "notes": "Verifiziert per fetch_page am 22.12.2026: Arc-Kategorie lokales/flensburg liefert regionale Einträge mit Autoren und Bildnachweisen (geringeres Volumen)."
+    },
+    {
+      "id": "oz_rostock",
+      "name": "Ostsee-Zeitung – Rostock",
+      "url": "https://www.ostsee-zeitung.de/arc/outboundfeeds/rss/category/lokales/rostock/",
+      "type": "rss",
+      "language": "de",
+      "default_category": "nachrichten",
+      "official": false,
+      "enabled": true,
+      "interval_minutes": 60,
+      "notes": "Verifiziert per fetch_page am 22.12.2026: OZ Base-Feed ist MV-/nationaler Mix (nicht genutzt); Kategorie lokales/rostock liefert regionale Einträge mit Autoren und Bildnachweisen."
+    },
+    {
+      "id": "shz_husum",
+      "name": "SHZ – Husum",
+      "url": "https://www.shz.de/lokales/husum/rss",
+      "type": "rss",
+      "language": "de",
+      "default_category": "nachrichten",
+      "official": false,
+      "enabled": true,
+      "interval_minutes": 60,
+      "notes": "Verifiziert per fetch_page am 22.12.2026: SHZ-Sektion Husum (Nordfriesland) liefert aktuelle Einträge mit Autoren und Bildnachweisen."
+    },
+    {
+      "id": "shz_schleswig",
+      "name": "SHZ – Schleswig",
+      "url": "https://www.shz.de/lokales/schleswig/rss",
+      "type": "rss",
+      "language": "de",
+      "default_category": "nachrichten",
+      "official": false,
+      "enabled": true,
+      "interval_minutes": 60,
+      "notes": "Verifiziert per fetch_page am 22.12.2026: SHZ-Sektion Schleswig (Schlei, Kreis Schleswig-Flensburg) liefert aktuelle Einträge mit Autoren und Bildnachweisen."
     }
   ]
 }
