@@ -1,0 +1,50 @@
+{
+  "brand": "AUTO FUTURE",
+  "feeds": [
+    {
+      "name": "WysokieNapiecie",
+      "lang": "PL",
+      "url": "https://wysokienapiecie.pl/rss",
+      "feed_items": 10,
+      "title": "Przemysł ogranicza produkcję. Prąd i gaz są za drogie",
+      "feed_text_chars": 7960,
+      "feed_images": 4,
+      "main_image": true,
+      "text_chars": 7848,
+      "junk_markers": [],
+      "starts_with_junk": false,
+      "snippet": "Spis treści Zjawisko to w teorii ekonomii nosi groźne miano „demand destruction”. Po polsku brzmi znacznie łagodniej – spadek popytu. Gdy ceny jakiegoś towaru rosną, zmniejsza się ochota klientów na z",
+      "verdict": "OK (tylko artykul)"
+    },
+    {
+      "name": "Elektroauto-News",
+      "lang": "DE",
+      "url": "https://www.elektroauto-news.net/feed",
+      "feed_items": 18,
+      "title": "Fahrassistenzsysteme: Deutschland wird laut Umfragen skeptischer",
+      "feed_text_chars": 8361,
+      "feed_images": 0,
+      "main_image": true,
+      "text_chars": 8240,
+      "junk_markers": [],
+      "starts_with_junk": false,
+      "snippet": "Ob Spurhalte-, Brems- oder Parkhilfen: Fahrassistenzsysteme sind aus modernen Neuwagen kaum noch wegzudenken. Einige davon sind inzwischen sogar Pflicht, sodass früher oder später immer mehr Fahrer:in",
+      "verdict": "OK (tylko artykul)"
+    },
+    {
+      "name": "The Drive",
+      "lang": "EN",
+      "url": "https://www.thedrive.com/feed",
+      "feed_items": 13,
+      "title": "Reminder: The Safest Place To Be in a Crash Is Inside Your Car",
+      "feed_text_chars": 2405,
+      "feed_images": 0,
+      "main_image": true,
+      "text_chars": 2296,
+      "junk_markers": [],
+      "starts_with_junk": false,
+      "snippet": "During the safety briefing before my very first track day, our lead instructor gave us one simple instruction in case we experienced the sort of incident that might suddenly and unexpectedly render a",
+      "verdict": "OK (tylko artykul)"
+    }
+  ]
+}
