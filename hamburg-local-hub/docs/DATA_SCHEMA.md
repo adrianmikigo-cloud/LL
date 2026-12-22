@@ -19,6 +19,14 @@ JSON-Schema: `schemas/item.schema.json` (Draft 2020-12, `additionalProperties: f
 | `address`, `price` | Optional, aktuell i. d. R. `null` |
 | `image_url` | Bild aus dem Feed (media/enclosure); wird auf der Detailseite und als Karten-Miniatur **direkt vom Server der Quelle** geladen (nicht kopiert, mit Fallback ohne Bild bei Blockade). Rechte bleiben bei der Quelle. |
 | `image_credit` | Bildnachweis/Copyright aus dem Feed (`media:credit`), sonst `null` |
+| `content_text` | Volltext des Eintrags aus dem Feed (`content:encoded`, sonst `summary`), HTML entfernt, Absätze erhalten (max. 20.000 Zeichen); wird auf der Detailseite unter „Text aus dem Feed“ angezeigt, wenn er vom Teaser abweicht |
+| `images[]` | Alle Bilder des Eintrags (media:content, Bild-Enclosures, Thumbnails), per URL dedupliziert, je mit `url`, `credit`, `width`, `height`; die Detailseite zeigt eine Galerie aller weiteren Bilder (direkt vom Quellserver geladen) |
+| `image_width`/`image_height` | Maße des Hauptbilds aus dem Feed (`media:width/height`), sonst `null` |
+| `authors[]` | Alle Autorinnen/Autoren und Mitwirkenden aus dem Feed (Atom `authors`/`contributors`), sonst `[author]` oder leer |
+| `comments_url` | Kommentar-URL aus dem Feed (`<comments>`), sonst `null` |
+| `rights` | Rechte-/Copyright-Angabe des Eintrags aus dem Feed (`<rights>`), sonst `null` |
+| `source_title` | Syndication-Quelle des Eintrags aus dem Feed (`<source>`), sonst `null` |
+| `enclosures[]` | Nicht-Bild-Anhänge (Audio/Video/Dateien) mit `url`, `type`, `length` |
 | `lat`/`lng` (Priorität) | Geo-Koordinaten direkt aus dem Feed (`geo:lat/lon`, `georss:point`) haben Vorrang vor der Text-Zuordnung über `districts.json` |
 | `language` | `de` |
 | `source_id`, `source_name`, `source_url` | Herkunft; URL ist kanonisiert (Tracking-Parameter entfernt) |

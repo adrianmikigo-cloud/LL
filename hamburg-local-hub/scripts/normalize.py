@@ -132,7 +132,7 @@ def _extract_tags(entry: dict) -> list[str]:
             term = str(tag).strip()
         if term and term not in tags:
             tags.append(term[:80])
-    return tags[:10]
+    return tags[:25]
 
 
 def _extract_guid(entry: dict) -> str | None:
@@ -230,6 +230,151 @@ def _extract_updated_at(entry: dict) -> str | None:
     return _parse_date_string(entry.get("updated"))
 
 
+def _to_int(val) -> int | None:
+    try:
+        n = int(float(val))
+    except (TypeError, ValueError):
+        return None
+    return n if n >= 0 else None
+
+
+def _media_credit(media: dict) -> str | None:
+    for key, val in media.items():
+        if "credit" in str(key).lower() or "copyright" in str(key).lower():
+            txt = _credit_text(val)
+            if txt:
+                return txt
+    return None
+
+
+def _extract_content_text(entry: dict) -> str | None:
+    """Volltext des Eintrags (content:encoded bevorzugt, sonst summary) mit
+    erhaltenen Absatzumbrüchen; HTML wird entfernt."""
+    raw = None
+    for block in entry.get("content") or []:
+        if isinstance(block, dict) and block.get("value"):
+            raw = str(block["value"])
+            break
+    if not raw:
+        raw = entry.get("summary") or entry.get("description") or ""
+    if not raw:
+        return None
+    text = re.sub(r"(?is)</p\s*>|<br\s*/?>|</div\s*>", "\n\n", str(raw))
+    text = re.sub(r"(?is)<(script|style).*?>.*?</\1>", " ", text)
+    text = re.sub(r"<[^>]+>", " ", text)
+    text = html.unescape(text)
+    text = re.sub(r"[ \t]+", " ", text)
+    text = re.sub(r" +([.,!?;:…])", r"\1", text)
+    text = re.sub(r" *\n *", "\n", text)
+    text = re.sub(r"\n{3,}", "\n\n", text).strip()
+    if not text:
+        return None
+    if len(text) > 20000:
+        text = text[:19999].rstrip() + "…"
+    return text
+
+
+def _extract_images(entry: dict) -> list[dict]:
+    """Alle Bilder des Eintrags (media:content, Bild-Enclosures, Thumbnails),
+    per URL dedupliziert, höchstens 10."""
+    out: list[dict] = []
+    seen: set[str] = set()
+
+    def add(url, credit=None, width=None, height=None):
+        if url and url not in seen and len(out) < 10:
+            seen.add(url)
+            out.append({"url": str(url), "credit": credit, "width": width, "height": height})
+
+    for media in entry.get("media_content") or []:
+        if not isinstance(media, dict):
+            continue
+        mtype = str(media.get("type") or "")
+        medium = str(media.get("medium") or "")
+        if mtype.startswith("image/") or medium == "image" or not mtype:
+            add(media.get("url"), _media_credit(media),
+                _to_int(media.get("width")), _to_int(media.get("height")))
+    for enc in entry.get("enclosures") or []:
+        if isinstance(enc, dict) and str(enc.get("type", "")).startswith("image/"):
+            add(enc.get("href") or enc.get("url"))
+    for thumb in entry.get("media_thumbnail") or []:
+        if isinstance(thumb, dict):
+            add(thumb.get("url"))
+    return out
+
+
+def _extract_image_dimensions(entry: dict, image_url: str | None) -> tuple[int | None, int | None]:
+    if not image_url:
+        return None, None
+    for media in entry.get("media_content") or []:
+        if isinstance(media, dict) and media.get("url") == image_url:
+            return _to_int(media.get("width")), _to_int(media.get("height"))
+    return None, None
+
+
+def _extract_authors(entry: dict) -> list[str]:
+    """Alle Autorinnen/Autoren + Mitwirkenden (Atom authors/contributors)."""
+    names: list[str] = []
+
+    def push(val) -> None:
+        text = str(val or "").strip()
+        if text and text not in names and len(names) < 10:
+            names.append(text[:200])
+
+    for key in ("authors", "contributors"):
+        for person in entry.get(key) or []:
+            if isinstance(person, dict):
+                push(person.get("name") or person.get("email"))
+            else:
+                push(person)
+    detail = entry.get("author_detail") or {}
+    if isinstance(detail, dict):
+        push(detail.get("name") or detail.get("email"))
+    if not names:
+        push(_extract_author(entry))
+    return names
+
+
+def _extract_enclosures(entry: dict) -> list[dict]:
+    """Nicht-Bild-Anhänge (Audio/Video/Dateien) des Eintrags."""
+    out: list[dict] = []
+    for enc in entry.get("enclosures") or []:
+        if not isinstance(enc, dict) or len(out) >= 5:
+            continue
+        if str(enc.get("type", "")).startswith("image/"):
+            continue
+        url = enc.get("href") or enc.get("url")
+        if not url:
+            continue
+        out.append({
+            "url": str(url)[:1000],
+            "type": str(enc["type"])[:100] if enc.get("type") else None,
+            "length": _to_int(enc.get("length")),
+        })
+    return out
+
+
+def _extract_rights(entry: dict) -> str | None:
+    val = entry.get("rights")
+    if isinstance(val, dict):
+        val = val.get("value") or ""
+    text = str(val or "").strip()
+    return text[:500] if text else None
+
+
+def _extract_comments_url(entry: dict) -> str | None:
+    val = str(entry.get("comments") or "").strip()
+    return val[:1000] if val.startswith("http") else None
+
+
+def _extract_source_title(entry: dict) -> str | None:
+    src = entry.get("source") or {}
+    if isinstance(src, dict):
+        text = str(src.get("title") or "").strip()
+    else:
+        text = str(src).strip()
+    return text[:300] if text else None
+
+
 def assign_category(default_category: str, title: str, description: str | None,
                     categories: list[dict]) -> str:
     """Quellen-Standardkategorie ist Primärsignal. Nur bei Nachrichten-Quellen
@@ -297,10 +442,15 @@ def normalize_entry(entry: dict, source: dict, *, fetched_at: datetime,
     content_hash = _sha1(f"{title.lower()}|{canonical_url}")
     item_id = f"{source['id']}-{_sha1(canonical_url)[:16]}"
 
+    images = _extract_images(entry)
+    image_url = _extract_image_url(entry)
+    image_width, image_height = _extract_image_dimensions(entry, image_url)
+
     return {
         "id": item_id,
         "title": title,
         "description": description,
+        "content_text": _extract_content_text(entry),
         "category": category,
         "subcategory": source.get("subcategory"),
         "location": location,
@@ -313,9 +463,17 @@ def normalize_entry(entry: dict, source: dict, *, fetched_at: datetime,
         "event_end": event_end,
         "address": None,
         "price": None,
-        "image_url": _extract_image_url(entry),
+        "image_url": image_url,
         "image_credit": _extract_image_credit(entry),
+        "images": images,
+        "image_width": image_width,
+        "image_height": image_height,
         "author": _extract_author(entry),
+        "authors": _extract_authors(entry),
+        "comments_url": _extract_comments_url(entry),
+        "rights": _extract_rights(entry),
+        "source_title": _extract_source_title(entry),
+        "enclosures": _extract_enclosures(entry),
         "guid": _extract_guid(entry),
         "tags": _extract_tags(entry),
         "language": source.get("language", "de"),

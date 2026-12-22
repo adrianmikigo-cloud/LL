@@ -18,6 +18,10 @@ const sameSource = items.filter((i) => i.source_id === item.source_id && i.id !=
 const isFixture = item.content_origin === 'fixture';
 const coords = item.lat != null && item.lng != null ? `${item.lat.toFixed(5)}, ${item.lng.toFixed(5)}` : null;
 const tags = Array.isArray(item.tags) ? item.tags : [];
+const images = Array.isArray(item.images) ? item.images : [];
+const contentParas = item.content_text && item.content_text !== item.description
+  ? item.content_text.split(/\n\n+/).filter(Boolean)
+  : [];
 
 // Alle im Feed bzw. in der Pipeline verfügbaren Angaben – ehrlich: was die
 // Quelle nicht hergibt, steht als „nicht angegeben“, statt geraten zu werden.
@@ -86,6 +90,31 @@ if (source) {
           </figcaption>
         </figure>
       )}
+      {images.length > 1 && (
+        <section class="detail-gallery-wrap">
+          <h2>Weitere Bilder aus dem Feed ({images.length - 1})</h2>
+          <div class="detail-gallery">
+            {images.slice(1).map((img) => (
+              <figure>
+                <img
+                  src={img.url}
+                  alt={item.title}
+                  loading="lazy"
+                  referrerpolicy="no-referrer"
+                  onerror="this.closest('figure')?.remove()"
+                />
+                {img.credit && <figcaption>Foto: {img.credit}</figcaption>}
+              </figure>
+            ))}
+          </div>
+        </section>
+      )}
+      {contentParas.length > 0 && (
+        <section class="detail-content">
+          <h2>Text aus dem Feed</h2>
+          {contentParas.map((para) => <p>{para}</p>)}
+        </section>
+      )}
       {tags.length > 0 && (
         <p class="detail-tags">
           {tags.map((t) => <span class="badge">{t}</span>)}
@@ -140,6 +169,55 @@ if (source) {
               <tr>
                 <th>Bildnachweis (Feed)</th>
                 <td>{item.image_credit}</td>
+              </tr>
+            )}
+            {item.image_width && item.image_height && (
+              <tr>
+                <th>Bildgröße (Feed)</th>
+                <td>{item.image_width} × {item.image_height} px</td>
+              </tr>
+            )}
+            {images.length > 1 && (
+              <tr>
+                <th>Weitere Bilder im Feed</th>
+                <td>{images.length - 1} (Galerie oben auf dieser Seite; Bilder werden direkt vom Server der Quelle geladen)</td>
+              </tr>
+            )}
+            {Array.isArray(item.authors) && item.authors.length > 1 && (
+              <tr>
+                <th>Alle Autorinnen/Autoren (Feed)</th>
+                <td>{item.authors.join(', ')}</td>
+              </tr>
+            )}
+            {item.source_title && (
+              <tr>
+                <th>Syndication-Quelle (Feed)</th>
+                <td>{item.source_title}</td>
+              </tr>
+            )}
+            {item.rights && (
+              <tr>
+                <th>Rechte/Copyright (Feed)</th>
+                <td>{item.rights}</td>
+              </tr>
+            )}
+            {item.comments_url && (
+              <tr>
+                <th>Kommentare (Feed)</th>
+                <td><a href={item.comments_url} target="_blank" rel="noopener noreferrer">{item.comments_url} ↗</a></td>
+              </tr>
+            )}
+            {Array.isArray(item.enclosures) && item.enclosures.length > 0 && (
+              <tr>
+                <th>Anhänge/Medien (Feed)</th>
+                <td>
+                  {item.enclosures.map((enc) => (
+                    <div>
+                      <a href={enc.url} target="_blank" rel="noopener noreferrer">{enc.url} ↗</a>
+                      {enc.type ? ` (${enc.type}${enc.length ? `, ${enc.length} Bytes` : ''})` : ''}
+                    </div>
+                  ))}
+                </td>
               </tr>
             )}
             <tr>
