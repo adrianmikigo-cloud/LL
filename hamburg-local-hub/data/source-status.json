@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-22T23:03:30.774751Z",
+  "generated_at": "2026-12-22T23:12:33.400420Z",
   "mode": "live",
   "archive_items": 1090,
   "sources": [
@@ -9,11 +9,11 @@
       "url": "https://www.ndr.de/nachrichten/hamburg/index~rss2.xml",
       "category": "nachrichten",
       "interval_minutes": 30,
-      "last_attempt_at": null,
-      "last_success_at": "2026-12-22T22:40:08.143560Z",
+      "last_attempt_at": "2026-12-22T23:12:33.400420Z",
+      "last_success_at": "2026-12-22T23:12:33.400420Z",
       "last_error": null,
-      "items_fetched": 0,
-      "status": "skipped_not_due"
+      "items_fetched": 68,
+      "status": "ok"
     },
     {
       "id": "abendblatt_hamburg",
@@ -21,11 +21,11 @@
       "url": "https://www.abendblatt.de/hamburg/rss",
       "category": "nachrichten",
       "interval_minutes": 30,
-      "last_attempt_at": null,
-      "last_success_at": "2026-12-22T22:40:08.143560Z",
+      "last_attempt_at": "2026-12-22T23:12:33.400420Z",
+      "last_success_at": "2026-12-22T23:12:33.400420Z",
       "last_error": null,
-      "items_fetched": 0,
-      "status": "skipped_not_due"
+      "items_fetched": 100,
+      "status": "ok"
     },
     {
       "id": "kultur_hamburg_veranstaltungen",
@@ -69,11 +69,11 @@
       "url": "https://www.mopo.de/feed/index.rss",
       "category": "nachrichten",
       "interval_minutes": 30,
-      "last_attempt_at": null,
-      "last_success_at": "2026-12-22T22:40:08.143560Z",
+      "last_attempt_at": "2026-12-22T23:12:33.400420Z",
+      "last_success_at": "2026-12-22T23:12:33.400420Z",
       "last_error": null,
-      "items_fetched": 0,
-      "status": "skipped_not_due"
+      "items_fetched": 80,
+      "status": "ok"
     },
     {
       "id": "eimsbuetteler_nachrichten",
@@ -177,11 +177,11 @@
       "url": "https://www.bild.de/feed/regional-hamburg.xml",
       "category": "nachrichten",
       "interval_minutes": 30,
-      "last_attempt_at": null,
-      "last_success_at": "2026-12-22T22:40:08.143560Z",
+      "last_attempt_at": "2026-12-22T23:12:33.400420Z",
+      "last_success_at": "2026-12-22T23:12:33.400420Z",
       "last_error": null,
-      "items_fetched": 0,
-      "status": "skipped_not_due"
+      "items_fetched": 50,
+      "status": "ok"
     },
     {
       "id": "ndr_kultur",
