@@ -306,7 +306,8 @@
     "landeszeitung-c62febe16e3c2da4": 2,
     "landeszeitung-6475fa17c7421f41": 2,
     "landeszeitung-094c5a7ccbcc02f0": 2,
-    "landeszeitung-b3cbd712f6f6b88d": 2
+    "landeszeitung-b3cbd712f6f6b88d": 2,
+    "landeszeitung-225e4c56b28c877d": 1
   },
   "cleaned2": [
     "abendblatt_hamburg-04d1bc4e67ed4ee5",
@@ -349,6 +350,7 @@
     "abendblatt_hamburg-acfd6cf068dab50e",
     "abendblatt_hamburg-b0991dcc4fe4cb13",
     "abendblatt_hamburg-b347e503d6fe0b23",
+    "abendblatt_hamburg-b6375011da8da15a",
     "abendblatt_hamburg-b637ba786affd5cc",
     "abendblatt_hamburg-bb071a487fe58517",
     "abendblatt_hamburg-bb60a0e1ad917924",
@@ -732,5 +734,5 @@
     "tcz_pl-e2cc8612c35876ec",
     "tcz_pl-ea5842c8885ff5c6"
   ],
-  "updated_at": "2026-12-23T22:15:28.960755Z"
+  "updated_at": "2026-12-23T22:34:29.190001Z"
 }
