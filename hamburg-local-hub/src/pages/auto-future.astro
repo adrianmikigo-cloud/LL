@@ -18,42 +18,76 @@ const updated = generatedAt
   ? new Date(generatedAt).toLocaleString('de-DE', { dateStyle: 'medium', timeStyle: 'short' })
   : null;
 
-function paragraphs(text: string): string[] {
-  const parts = text.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
-  if (parts.length > 1) return parts;
-  return text.split(/\n+/).map((p) => p.trim()).filter(Boolean);
+function teaser(text: string): string {
+  const first = text.split(/\n\s*\n/).map((s) => s.trim()).filter(Boolean)[0] ?? text;
+  const clean = first.replace(/\s+/g, ' ');
+  return clean.length > 280 ? clean.slice(0, 280).replace(/\s+\S*$/, '') + '…' : clean;
 }
 ---
-<Base title="AUTO FUTURE – Testmarke" description="AUTO FUTURE: Testseite der AI-MEDIA-NETWORK-Marke mit drei Volltext-RSS-Quellen (PL/DE/EN) – nur Artikeltext und Hauptbild.">
-  <div class="container page-body prose">
+<Base title="AUTO FUTURE – Testmarke" description="AUTO FUTURE: Testseite der AI-MEDIA-NETWORK-Marke mit drei Volltext-RSS-Quellen (PL/DE/EN) – Vorschau mit Hauptbild, Titel und Auszug.">
+  <div class="container page-body">
     <h1>🚗 AUTO FUTURE</h1>
     <p>
       Testmarke des AI MEDIA NETWORK mit drei Volltext-RSS-Quellen (PL · DE · EN).
-      Gezeigt wird ausschließlich der Artikeltext samt Hauptbild – ohne Elemente der Quellenseiten.
+      Alle aktuellen Feed-Einträge als Vorschau: Hauptbild, Titel und kurzer Auszug.
+      Der vollständige Artikel öffnet sich über den Original-Link.
     </p>
-    {updated && <p class="meta">Aktualisiert: {updated} Uhr ǀ Quelle jeweils verlinkt</p>}
+    {updated && <p class="meta">Aktualisiert: {updated} Uhr ǀ {articles.length} Artikel</p>}
 
     {articles.length === 0 && (
       <p>Noch keine Artikel geladen. Der Workflow „Brand-Snapshot AUTO FUTURE“ erzeugt den aktuellen Stand.</p>
     )}
 
-    {articles.map((a) => (
-      <article class="brand-article">
-        <p class="brand-meta">
-          {a.source} · {a.lang}{a.published ? ` · ${a.published}` : ''} ·{' '}
-          <a href={a.url} target="_blank" rel="noopener noreferrer">Original ↗</a>
-        </p>
-        <h2>{a.title}</h2>
-        {a.image && (
-          <img class="brand-img" src={a.image} alt={a.title} loading="lazy" onerror="this.remove()" />
-        )}
-        {paragraphs(a.text).map((p) => <p>{p}</p>)}
-      </article>
-    ))}
+    <div class="teaser-grid">
+      {articles.map((a) => (
+        <article class="teaser-card">
+          {a.image && (
+            <a href={a.url} target="_blank" rel="noopener noreferrer">
+              <img class="teaser-img" src={a.image} alt={a.title} loading="lazy" onerror="this.remove()" />
+            </a>
+          )}
+          <div class="teaser-body">
+            <p class="brand-meta">
+              {a.source} · {a.lang}{a.published ? ` · ${a.published}` : ''}
+            </p>
+            <h2 class="teaser-title">
+              <a href={a.url} target="_blank" rel="noopener noreferrer">{a.title}</a>
+            </h2>
+            <p class="teaser-text">{teaser(a.text)}</p>
+          </div>
+        </article>
+      ))}
+    </div>
   </div>
   <style>
-    .brand-article { margin-bottom: 3rem; }
-    .brand-meta { font-size: 0.9em; opacity: 0.75; }
-    .brand-img { max-width: 100%; height: auto; border-radius: 10px; }
+    .teaser-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1.5rem;
+    }
+    .teaser-card {
+      border: 1px solid rgba(127, 127, 127, 0.25);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .teaser-img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      display: block;
+    }
+    .teaser-body { padding: 0.9rem 1rem 1.1rem; }
+    .brand-meta { font-size: 0.85em; opacity: 0.75; margin: 0; }
+    .teaser-title { font-size: 1.08rem; margin: 0.2rem 0 0.5rem; line-height: 1.35; }
+    .teaser-title a { text-decoration: none; color: inherit; }
+    .teaser-title a:hover { text-decoration: underline; }
+    .teaser-text {
+      margin: 0;
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
   </style>
 </Base>
