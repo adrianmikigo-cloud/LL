@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+import brandData from '../../../data/brand-auto-future.json';
+import { assignSlugs, paragraphs, teaser } from '../../lib/brand';
+import type { BrandArticle, BrandArticleWithSlug } from '../../lib/brand';
+
+export function getStaticPaths() {
+  const articles = assignSlugs(((brandData as { articles?: BrandArticle[] }).articles ?? []) as BrandArticle[]);
+  return articles.map((a) => ({ params: { slug: a.slug }, props: { article: a } }));
+}
+
+const { article } = Astro.props as { article: BrandArticleWithSlug };
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const withBase = (p: string) => `${base}/${p.replace(/^\/+/, '')}`;
+---
+<Base title={article.title} description={teaser(article.text).slice(0, 160)}>
+  <div class="container page-body prose">
+    <p class="meta"><a href={withBase('auto-future')}>← AUTO FUTURE</a></p>
+    <p class="brand-meta">
+      {article.source} · {article.lang}{article.published ? ` · ${article.published}` : ''} ·{' '}
+      <a href={article.url} target="_blank" rel="noopener noreferrer">Original ↗</a>
+    </p>
+    <h1>{article.title}</h1>
+    {article.image && (
+      <img class="brand-img" src={article.image} alt={article.title} onerror="this.remove()" />
+    )}
+    {paragraphs(article.text).map((p) => <p>{p}</p>)}
+  </div>
+  <style>
+    .brand-img { max-width: 100%; height: auto; border-radius: 10px; }
+    .brand-meta { font-size: 0.9em; opacity: 0.75; }
+  </style>
+</Base>

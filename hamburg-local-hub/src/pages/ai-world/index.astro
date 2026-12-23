@@ -1,28 +1,16 @@
 ---
 import Base from '../../layouts/Base.astro';
 import brandData from '../../../data/brand-ai-world.json';
+import { assignSlugs, teaser } from '../../lib/brand';
+import type { BrandArticle } from '../../lib/brand';
 
-interface BrandArticle {
-  source: string;
-  lang: string;
-  title: string;
-  url: string;
-  published: string;
-  image: string | null;
-  text: string;
-}
-
-const articles = ((brandData as { articles?: BrandArticle[] }).articles ?? []) as BrandArticle[];
+const articles = assignSlugs(((brandData as { articles?: BrandArticle[] }).articles ?? []) as BrandArticle[]);
 const generatedAt = (brandData as { generated_at?: string | null }).generated_at;
 const updated = generatedAt
   ? new Date(generatedAt).toLocaleString('de-DE', { dateStyle: 'medium', timeStyle: 'short' })
   : null;
-
-function teaser(text: string): string {
-  const first = text.split(/\n\s*\n/).map((s) => s.trim()).filter(Boolean)[0] ?? text;
-  const clean = first.replace(/\s+/g, ' ');
-  return clean.length > 280 ? clean.slice(0, 280).replace(/\s+\S*$/, '') + '…' : clean;
-}
+const base = import.meta.env.BASE_URL.replace(/\/+$/, '');
+const withBase = (p: string) => `${base}/${p.replace(/^\/+/, '')}`;
 ---
 <Base title="AI WORLD – Testmarke" description="AI WORLD: Testseite der AI-MEDIA-NETWORK-Marke – alle aktuellen Einträge von Ars Technica, Digital Trends und How-To Geek als Vorschau mit Hauptbild und Auszug.">
   <div class="container page-body">
@@ -30,7 +18,7 @@ function teaser(text: string): string {
     <p>
       Testmarke des AI MEDIA NETWORK mit drei Technik-RSS-Quellen (EN).
       Alle aktuellen Feed-Einträge als Vorschau: Hauptbild, Titel und kurzer Auszug.
-      Der vollständige Artikel öffnet sich über den Original-Link.
+      Der vollständige Artikel steht auf unserer Seite – verlinkt unter jeder Vorschau.
     </p>
     {updated && <p class="meta">Aktualisiert: {updated} Uhr ǀ {articles.length} Artikel</p>}
 
@@ -42,18 +30,22 @@ function teaser(text: string): string {
       {articles.map((a) => (
         <article class="teaser-card">
           {a.image && (
-            <a href={a.url} target="_blank" rel="noopener noreferrer">
+            <a href={withBase(`ai-world/${a.slug}`)}>
               <img class="teaser-img" src={a.image} alt={a.title} loading="lazy" onerror="this.remove()" />
             </a>
           )}
           <div class="teaser-body">
             <p class="brand-meta">
-              {a.source} · {a.lang}{a.published ? ` · ${a.published}` : ''}
+              {a.source} · {a.lang}{a.published ? ` · ${a.published}` : ''} ·{' '}
+              <a href={a.url} target="_blank" rel="noopener noreferrer">Original ↗</a>
             </p>
             <h2 class="teaser-title">
-              <a href={a.url} target="_blank" rel="noopener noreferrer">{a.title}</a>
+              <a href={withBase(`ai-world/${a.slug}`)}>{a.title}</a>
             </h2>
             <p class="teaser-text">{teaser(a.text)}</p>
+            <p class="teaser-more">
+              <a href={withBase(`ai-world/${a.slug}`)}>Artikel vollständig lesen →</a>
+            </p>
           </div>
         </article>
       ))}
@@ -89,5 +81,6 @@ function teaser(text: string): string {
       -webkit-box-orient: vertical;
       overflow: hidden;
     }
+    .teaser-more { margin: 0.7rem 0 0; font-weight: 600; }
   </style>
 </Base>
