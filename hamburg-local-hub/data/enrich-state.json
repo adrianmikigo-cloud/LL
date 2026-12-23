@@ -307,7 +307,17 @@
     "landeszeitung-6475fa17c7421f41": 2,
     "landeszeitung-094c5a7ccbcc02f0": 2,
     "landeszeitung-b3cbd712f6f6b88d": 2,
-    "landeszeitung-225e4c56b28c877d": 2
+    "landeszeitung-225e4c56b28c877d": 2,
+    "landeszeitung-40679827a71eaaa6": 1,
+    "landeszeitung-bc8f2f40932acd05": 1,
+    "landeszeitung-68b321c66bf6ae3b": 1,
+    "landeszeitung-2d15aa484c2c6a41": 1,
+    "ln_herzogtum_lauenburg-080fb673d56462e5": 1,
+    "kn_ploen-c6188658b4aac244": 1,
+    "ln_stormarn-fb9163a5562acb7d": 1,
+    "ln_luebeck-eb9f620b49eadcb3": 1,
+    "ln_ostholstein-7349fc4ca97a1377": 1,
+    "kn_kiel-60c8c9277c50cb40": 1
   },
   "cleaned2": [
     "abendblatt_hamburg-04d1bc4e67ed4ee5",
@@ -729,10 +739,11 @@
     "tcz_pl-56af2c7aa2f1b340",
     "tcz_pl-6381c8e10e0b020d",
     "tcz_pl-6b6ba2b88c2483da",
+    "tcz_pl-70276d06964ce38a",
     "tcz_pl-72d776a60c0e1001",
     "tcz_pl-ba190c2b35151553",
     "tcz_pl-e2cc8612c35876ec",
     "tcz_pl-ea5842c8885ff5c6"
   ],
-  "updated_at": "2026-12-23T23:22:34.158000Z"
+  "updated_at": "2026-12-23T23:45:17.528912Z"
 }
