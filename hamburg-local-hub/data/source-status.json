@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-23T22:47:30.940185Z",
+  "generated_at": "2026-12-23T23:09:50.412275Z",
   "mode": "live",
-  "archive_items": 1133,
+  "archive_items": 1134,
   "sources": [
     {
       "id": "ndr_hamburg",
@@ -9,11 +9,11 @@
       "url": "https://www.ndr.de/nachrichten/hamburg/index~rss2.xml",
       "category": "nachrichten",
       "interval_minutes": 30,
-      "last_attempt_at": null,
-      "last_success_at": "2026-12-23T22:34:29.190001Z",
+      "last_attempt_at": "2026-12-23T23:09:50.412275Z",
+      "last_success_at": "2026-12-23T23:09:50.412275Z",
       "last_error": null,
-      "items_fetched": 0,
-      "status": "skipped_not_due"
+      "items_fetched": 63,
+      "status": "ok"
     },
     {
       "id": "abendblatt_hamburg",
@@ -21,11 +21,11 @@
       "url": "https://www.abendblatt.de/hamburg/rss",
       "category": "nachrichten",
       "interval_minutes": 30,
-      "last_attempt_at": null,
-      "last_success_at": "2026-12-23T22:34:29.190001Z",
+      "last_attempt_at": "2026-12-23T23:09:50.412275Z",
+      "last_success_at": "2026-12-23T23:09:50.412275Z",
       "last_error": null,
-      "items_fetched": 0,
-      "status": "skipped_not_due"
+      "items_fetched": 100,
+      "status": "ok"
     },
     {
       "id": "kultur_hamburg_veranstaltungen",
@@ -57,11 +57,11 @@
       "url": "https://www.presseportal.de/rss/dienststelle_6337.rss2",
       "category": "polizei",
       "interval_minutes": 15,
-      "last_attempt_at": null,
-      "last_success_at": "2026-12-23T22:34:29.190001Z",
+      "last_attempt_at": "2026-12-23T23:09:50.412275Z",
+      "last_success_at": "2026-12-23T23:09:50.412275Z",
       "last_error": null,
-      "items_fetched": 0,
-      "status": "skipped_not_due"
+      "items_fetched": 15,
+      "status": "ok"
     },
     {
       "id": "mopo_hamburg",
@@ -69,11 +69,11 @@
       "url": "https://www.mopo.de/feed/index.rss",
       "category": "nachrichten",
       "interval_minutes": 30,
-      "last_attempt_at": null,
-      "last_success_at": "2026-12-23T22:34:29.190001Z",
+      "last_attempt_at": "2026-12-23T23:09:50.412275Z",
+      "last_success_at": "2026-12-23T23:09:50.412275Z",
       "last_error": null,
-      "items_fetched": 0,
-      "status": "skipped_not_due"
+      "items_fetched": 80,
+      "status": "ok"
     },
     {
       "id": "eimsbuetteler_nachrichten",
@@ -177,11 +177,11 @@
       "url": "https://www.bild.de/feed/regional-hamburg.xml",
       "category": "nachrichten",
       "interval_minutes": 30,
-      "last_attempt_at": null,
-      "last_success_at": "2026-12-23T22:34:29.190001Z",
+      "last_attempt_at": "2026-12-23T23:09:50.412275Z",
+      "last_success_at": "2026-12-23T23:09:50.412275Z",
       "last_error": null,
-      "items_fetched": 0,
-      "status": "skipped_not_due"
+      "items_fetched": 50,
+      "status": "ok"
     },
     {
       "id": "ndr_kultur",
@@ -225,11 +225,11 @@
       "url": "https://www.presseportal.de/rss/dienststelle_82522.rss2",
       "category": "polizei",
       "interval_minutes": 15,
-      "last_attempt_at": null,
-      "last_success_at": "2026-12-23T22:34:29.190001Z",
+      "last_attempt_at": "2026-12-23T23:09:50.412275Z",
+      "last_success_at": "2026-12-23T23:09:50.412275Z",
       "last_error": null,
-      "items_fetched": 0,
-      "status": "skipped_not_due"
+      "items_fetched": 15,
+      "status": "ok"
     },
     {
       "id": "ln_luebeck",
