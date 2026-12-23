@@ -133,7 +133,26 @@
     "ln_ostholstein-3c87da9e6f3f6e70": 2,
     "ln_luebeck-92adc504b7809908": 2,
     "kn_kiel-fefcf4fa58948747": 2,
-    "landeszeitung-4d0196cae4928c15": 1
+    "landeszeitung-4d0196cae4928c15": 2,
+    "landeszeitung-e85318ece300240c": 1,
+    "ln_luebeck-0016b67aa0d4f55c": 1,
+    "ln_ostholstein-584472d40d336e4d": 1,
+    "kn_kiel-6eda19838cb534b5": 1,
+    "oz_rostock-477d26c3298351c4": 1,
+    "landeszeitung-722804149841bd90": 1,
+    "ln_luebeck-a22b942a0e293042": 1,
+    "kn_kiel-868172360ebd1a06": 1,
+    "oz_rostock-6f3d635fa8676295": 1,
+    "landeszeitung-b923616a83aa5f08": 1,
+    "oz_rostock-54eac8496d621866": 1,
+    "landeszeitung-52ac49bad7e4362c": 1,
+    "oz_rostock-3d8fa4f6a4f85d7f": 1,
+    "landeszeitung-ad037c549f070dee": 1,
+    "oz_rostock-f9fc8f711a39bc12": 1,
+    "kn_flensburg-c034c03cb2f84cf5": 1,
+    "oz_rostock-3b2db4ac04d06b53": 1,
+    "oz_rostock-65c9d23a080e93f6": 1,
+    "oz_rostock-1f831c6875763b9a": 1
   },
   "cleaned2": [
     "altona93-84ee6f68718bd7c5",
@@ -181,6 +200,7 @@
     "hamburg_towers-ffcf71061b14a4fe",
     "kreiszeitung_buxtehude-0a3f11c7fc245734",
     "kreiszeitung_buxtehude-136bcd65875e2a62",
+    "kreiszeitung_buxtehude-18bc4ac3f543fa4a",
     "kreiszeitung_buxtehude-269525bf571eb3e4",
     "kreiszeitung_buxtehude-29f865951340704a",
     "kreiszeitung_buxtehude-463e2acd8a63bd35",
@@ -203,6 +223,7 @@
     "kreiszeitung_nordheide-0e854a948e71cfd7",
     "kreiszeitung_nordheide-14bc3aa6ef1171e4",
     "kreiszeitung_nordheide-166de61eaf2b2d8e",
+    "kreiszeitung_nordheide-19f317b52ee0de71",
     "kreiszeitung_nordheide-2604f881c65a47ce",
     "kreiszeitung_nordheide-3bad2bf0ef967eda",
     "kreiszeitung_nordheide-3dc210b996f93177",
@@ -257,10 +278,11 @@
     "ndr_kultur-b4c2b4d96143eb07",
     "ndr_kultur-c5917f1be97bd367",
     "ndr_kultur-de7220cb6d0983e9",
+    "shz_kiel-634366a2b3069821",
     "shz_kiel-63473d0556f70ac2",
     "swiecie24-8a569e0c290d4c5f",
     "tcz_pl-0aa4926034e8b5b9",
     "tcz_pl-270779344f14763e"
   ],
-  "updated_at": "2026-12-23T02:22:01.586761Z"
+  "updated_at": "2026-12-23T03:40:10.855135Z"
 }
