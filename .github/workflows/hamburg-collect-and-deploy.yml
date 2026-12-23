@@ -125,6 +125,15 @@ jobs:
           npm ci
           npm run build
 
+      # Statische Zusatzseite Wübbe aus dem Repo-Root (wuebbe/) als
+      # Unterverzeichnis /LL/wuebbe/ mitveroeffentlichen. Der Job nutzt
+      # working-directory hamburg-local-hub, daher ../wuebbe und dist/.
+      - name: Add Wuebbe static site to /wuebbe/
+        if: github.ref_name == 'main'
+        run: |
+          mkdir -p dist/wuebbe
+          cp -R ../wuebbe/. dist/wuebbe/
+
       - uses: actions/configure-pages@v5
         if: github.ref_name == 'main'
 

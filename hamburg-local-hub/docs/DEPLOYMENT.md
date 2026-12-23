@@ -60,6 +60,14 @@ manuelle Start.
 - Repo `LL` als Site: `/LL/` (in den Workflows voreingestellt)
 - Eigenes Repo: `/hamburg-local-hub/`
 
+## Zusätzliches Unterverzeichnis: `/wuebbe/`
+
+Die statische Wübbe-Seite liegt im Repo-Root unter `wuebbe/` und wird bei
+jedem Pages-Deploy (beide Hamburg-Workflows) nach `dist/wuebbe/` kopiert,
+sodass sie unter `…/LL/wuebbe/` erreichbar ist, während die Hamburg-Site
+weiterhin `/LL/` belegt. Änderungen an `wuebbe/` einfach committen – der
+nächste Deploy auf `main` übernimmt sie automatisch.
+
 ## Kosten
 
 Öffentliches Repo + GitHub Pages + freie Actions-Minuten für öffentliche Repos
