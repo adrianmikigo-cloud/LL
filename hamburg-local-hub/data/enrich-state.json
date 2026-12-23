@@ -307,7 +307,7 @@
     "landeszeitung-6475fa17c7421f41": 2,
     "landeszeitung-094c5a7ccbcc02f0": 2,
     "landeszeitung-b3cbd712f6f6b88d": 2,
-    "landeszeitung-225e4c56b28c877d": 1
+    "landeszeitung-225e4c56b28c877d": 2
   },
   "cleaned2": [
     "abendblatt_hamburg-04d1bc4e67ed4ee5",
@@ -734,5 +734,5 @@
     "tcz_pl-e2cc8612c35876ec",
     "tcz_pl-ea5842c8885ff5c6"
   ],
-  "updated_at": "2026-12-23T22:34:29.190001Z"
+  "updated_at": "2026-12-23T22:47:30.940185Z"
 }
