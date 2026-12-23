@@ -42,6 +42,11 @@ jobs:
         run: |
           npm ci
           npm run build
+      # Statische Zusatzseite Wübbe aus wuebbe/ (Repo-Root) unter /wuebbe/ mitveröffentlichen
+      - name: Add Wuebbe static site to /wuebbe/
+        run: |
+          mkdir -p hamburg-local-hub/dist/wuebbe
+          cp -R wuebbe/. hamburg-local-hub/dist/wuebbe/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
