@@ -15,8 +15,12 @@
   header { text-align: center; padding: 28px 16px 8px; }
   h1 { margin: 0 0 8px; font-size: clamp(22px, 4vw, 34px); letter-spacing: .02em; }
   header p { margin: 0; opacity: .85; }
+  h2 {
+    text-align: center; margin: 30px 16px 4px; font-size: 20px; color: #b7e26b;
+    letter-spacing: .04em; text-transform: uppercase;
+  }
   main {
-    max-width: 1080px; margin: 0 auto; padding: 20px 16px 40px;
+    max-width: 1080px; margin: 0 auto; padding: 16px 16px 24px;
     display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;
   }
   figure {
@@ -24,25 +28,61 @@
     border-radius: 16px; padding: 14px;
   }
   video { width: 100%; height: auto; border-radius: 10px; display: block; background: #000; }
-  figcaption { padding: 12px 4px 2px; font-size: 15px; }
+  figcaption { padding: 12px 4px 2px; font-size: 15px; line-height: 1.45; }
   figcaption strong { color: #b7e26b; }
-  footer { text-align: center; padding: 0 16px 28px; opacity: .8; font-size: 14px; }
+  .tag {
+    display: inline-block; background: #b7e26b; color: #10240c; border-radius: 999px;
+    padding: 1px 9px; font-size: 12px; font-weight: 700; margin-left: 6px; vertical-align: 2px;
+  }
+  footer { text-align: center; padding: 6px 16px 28px; opacity: .8; font-size: 14px; }
   a { color: #b7e26b; }
 </style>
 </head>
 <body>
 <header>
   <h1>Rolki Wübbe</h1>
-  <p>Krótkie animacje logo SVG na żywej tapecie (1080×1920, 7&nbsp;s)</p>
+  <p>Krótkie animacje logo SVG na żywej tapecie (1080×1920)</p>
 </header>
 
+<h2>Nowe rolki — 10 sekund</h2>
+<main>
+  <figure>
+    <video controls autoplay muted loop playsinline preload="auto" poster="poster-10s-klasyczna.jpg">
+      <source src="rolka-10s-klasyczna.mp4" type="video/mp4">
+      Twoja przeglądarka nie obsługuje wideo MP4.
+    </video>
+    <figcaption><strong>Klasyczna 10 s</strong><span class="tag">10 s</span><br>
+      Białe logo na ciemnej tapecie leśnej: wejście logo, shine, pierścienie i unoszące się cząsteczki.</figcaption>
+  </figure>
+
+  <figure>
+    <video controls autoplay muted loop playsinline preload="auto" poster="poster-10s-dynamiczna.jpg">
+      <source src="rolka-10s-dynamiczna.mp4" type="video/mp4">
+      Twoja przeglądarka nie obsługuje wideo MP4.
+    </video>
+    <figcaption><strong>Dynamiczna 10 s</strong><span class="tag">10 s</span><br>
+      Ciemne logo na jasnej tapecie: mocniejszy ruch kamery, „bounce” wejścia logo i szybsze cząsteczki.</figcaption>
+  </figure>
+
+  <figure>
+    <video controls autoplay muted loop playsinline preload="auto" poster="poster-10s-final.jpg">
+      <source src="rolka-10s-final.mp4" type="video/mp4">
+      Twoja przeglądarka nie obsługuje wideo MP4.
+    </video>
+    <figcaption><strong>Z planszą końcową 10 s</strong><span class="tag">10 s</span><br>
+      Białe logo na ciemnej tapecie; na końcu pojawia się plansza z www, telefonem i e-mailem.</figcaption>
+  </figure>
+</main>
+
+<h2>Poprzednie rolki — 7 sekund</h2>
 <main>
   <figure>
     <video controls autoplay muted loop playsinline preload="auto" poster="poster-ciemna.jpg">
       <source src="rolka-ciemna.mp4" type="video/mp4">
       Twoja przeglądarka nie obsługuje wideo MP4.
     </video>
-    <figcaption><strong>Rolka ciemna</strong> — logo ciemne na jasnej tapecie leśnej.</figcaption>
+    <figcaption><strong>Rolka ciemna</strong><span class="tag">7 s</span><br>
+      Logo ciemne na jasnej tapecie leśnej.</figcaption>
   </figure>
 
   <figure>
@@ -50,7 +90,8 @@
       <source src="rolka-biala.mp4" type="video/mp4">
       Twoja przeglądarka nie obsługuje wideo MP4.
     </video>
-    <figcaption><strong>Rolka biała</strong> — logo białe na ciemnej tapecie leśnej.</figcaption>
+    <figcaption><strong>Rolka biała</strong><span class="tag">7 s</span><br>
+      Logo białe na ciemnej tapecie leśnej.</figcaption>
   </figure>
 </main>
 
