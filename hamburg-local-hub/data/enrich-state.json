@@ -276,18 +276,18 @@
     "landeszeitung-cd8aab02335297c0": 2,
     "landeszeitung-022365d1a9e21bf0": 2,
     "landeszeitung-23505708a409de70": 2,
-    "ln_stormarn-d7697e617a0f1895": 1,
-    "landeszeitung-8fcac82798d6977c": 1,
+    "ln_stormarn-d7697e617a0f1895": 2,
+    "landeszeitung-8fcac82798d6977c": 2,
     "ln_luebeck-d7697e617a0f1895": 1,
     "ln_herzogtum_lauenburg-d7697e617a0f1895": 1,
     "ln_ostholstein-d7697e617a0f1895": 1,
-    "kn_ploen-f4ccbd12a87a5c36": 1,
-    "landeszeitung-8f4019947d3fe34a": 1,
-    "ln_luebeck-70c5bb963d944078": 1,
-    "oz_rostock-3f6b8a4bd904fbaf": 1,
-    "landeszeitung-e5afd32a7e2c183d": 1,
-    "ln_luebeck-83f08904b629f3ea": 1,
-    "oz_rostock-d4eb372031edb345": 1
+    "kn_ploen-f4ccbd12a87a5c36": 2,
+    "landeszeitung-8f4019947d3fe34a": 2,
+    "ln_luebeck-70c5bb963d944078": 2,
+    "oz_rostock-3f6b8a4bd904fbaf": 2,
+    "landeszeitung-e5afd32a7e2c183d": 2,
+    "ln_luebeck-83f08904b629f3ea": 2,
+    "oz_rostock-d4eb372031edb345": 2
   },
   "cleaned2": [
     "abendblatt_hamburg-04d1bc4e67ed4ee5",
@@ -679,5 +679,5 @@
     "tcz_pl-e2cc8612c35876ec",
     "tcz_pl-ea5842c8885ff5c6"
   ],
-  "updated_at": "2026-12-23T17:17:57.812445Z"
+  "updated_at": "2026-12-23T17:43:52.910090Z"
 }
