@@ -124,15 +124,15 @@
     "landeszeitung-57adcafba53ec756": 2,
     "oz_rostock-c489bc8302c42f57": 2,
     "landeszeitung-eb0397437bbf226c": 2,
-    "landeszeitung-cdc1966aa6771cad": 1,
-    "landeszeitung-507575553fe5812a": 1,
-    "landeszeitung-c0346d88aafae38c": 1,
-    "kn_ploen-8a925959fbb9a286": 1,
-    "ln_herzogtum_lauenburg-49749698b5e7b26a": 1,
-    "ln_stormarn-c6cfa84d5ba0a555": 1,
-    "ln_ostholstein-3c87da9e6f3f6e70": 1,
-    "ln_luebeck-92adc504b7809908": 1,
-    "kn_kiel-fefcf4fa58948747": 1
+    "landeszeitung-cdc1966aa6771cad": 2,
+    "landeszeitung-507575553fe5812a": 2,
+    "landeszeitung-c0346d88aafae38c": 2,
+    "kn_ploen-8a925959fbb9a286": 2,
+    "ln_herzogtum_lauenburg-49749698b5e7b26a": 2,
+    "ln_stormarn-c6cfa84d5ba0a555": 2,
+    "ln_ostholstein-3c87da9e6f3f6e70": 2,
+    "ln_luebeck-92adc504b7809908": 2,
+    "kn_kiel-fefcf4fa58948747": 2
   },
   "cleaned2": [
     "altona93-84ee6f68718bd7c5",
@@ -261,5 +261,5 @@
     "tcz_pl-0aa4926034e8b5b9",
     "tcz_pl-270779344f14763e"
   ],
-  "updated_at": "2026-12-22T23:41:26.547013Z"
+  "updated_at": "2026-12-23T00:04:52.273657Z"
 }
