@@ -132,7 +132,8 @@
     "ln_stormarn-c6cfa84d5ba0a555": 2,
     "ln_ostholstein-3c87da9e6f3f6e70": 2,
     "ln_luebeck-92adc504b7809908": 2,
-    "kn_kiel-fefcf4fa58948747": 2
+    "kn_kiel-fefcf4fa58948747": 2,
+    "landeszeitung-4d0196cae4928c15": 1
   },
   "cleaned2": [
     "altona93-84ee6f68718bd7c5",
@@ -261,5 +262,5 @@
     "tcz_pl-0aa4926034e8b5b9",
     "tcz_pl-270779344f14763e"
   ],
-  "updated_at": "2026-12-23T00:04:52.273657Z"
+  "updated_at": "2026-12-23T02:22:01.586761Z"
 }
