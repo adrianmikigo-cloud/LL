@@ -431,12 +431,12 @@
     "landeszeitung-b1d9c704aad86907": 2,
     "landeszeitung-f56d51f4a0b738e1": 2,
     "landeszeitung-b89b10192de527f1": 2,
-    "landeszeitung-457c0da1fd09056b": 1,
-    "ln_ostholstein-39a1d1cab3b02148": 1,
-    "kn_kiel-b3c3a9fc4c8283ad": 1,
-    "landeszeitung-4edd2e1a2a00151a": 1,
-    "landeszeitung-8e00f9844c265728": 1,
-    "landeszeitung-04c11bbabab8621a": 1
+    "landeszeitung-457c0da1fd09056b": 2,
+    "ln_ostholstein-39a1d1cab3b02148": 2,
+    "kn_kiel-b3c3a9fc4c8283ad": 2,
+    "landeszeitung-4edd2e1a2a00151a": 2,
+    "landeszeitung-8e00f9844c265728": 2,
+    "landeszeitung-04c11bbabab8621a": 2
   },
   "cleaned2": [
     "abendblatt_hamburg-04d1bc4e67ed4ee5",
@@ -1027,5 +1027,5 @@
     "tcz_pl-e2cc8612c35876ec",
     "tcz_pl-ea5842c8885ff5c6"
   ],
-  "updated_at": "2026-12-24T20:39:07.512741Z"
+  "updated_at": "2026-12-24T21:37:58.202860Z"
 }
