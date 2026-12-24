@@ -5808,6 +5808,55 @@
     "status": "official"
   },
   {
+    "id": "tcz_pl-9040ccadef738b99",
+    "title": "Moda, sport, elektronika i fitness. Znamy pierwszych najemców OTO Park Tczew - Aktualności",
+    "description": "Moda, obuwie, sport, elektronika, fitness, drogeria i restauracja drive-thru. 13 000 m², ponad 20 sklepów i 300 miejsc pracy, praca dla miejscowych już przy budowie i 23 mln zł dla miasta. Oto pierwsze marki w OTO Park Tczew.",
+    "content_text": "Moda, obuwie, sport, elektronika, fitness, drogeria i restauracja drive-thru. 13 000 m², ponad 20 sklepów i 300 miejsc pracy, praca dla miejscowych już przy budowie i 23 mln zł dla miasta. Oto pierwsze marki w OTO Park Tczew.",
+    "category": "nachrichten",
+    "subcategory": null,
+    "location": "Tczew",
+    "region": "Kociewie",
+    "lat": 54.091,
+    "lng": 18.79,
+    "published_at": "2026-11-23T07:55:00Z",
+    "updated_at": "2026-11-23T07:55:00Z",
+    "event_start": null,
+    "event_end": null,
+    "address": null,
+    "price": null,
+    "image_url": "https://www.tcz.pl/foto/tcz_wiadomosci_6/9b3dd245f80c048e.jpg",
+    "image_credit": null,
+    "images": [
+      {
+        "url": "https://www.tcz.pl/foto/tcz_wiadomosci_6/9b3dd245f80c048e.jpg",
+        "credit": null,
+        "width": null,
+        "height": null
+      }
+    ],
+    "image_width": null,
+    "image_height": null,
+    "author": null,
+    "authors": [],
+    "comments_url": null,
+    "rights": null,
+    "source_title": null,
+    "enclosures": [],
+    "guid": "https://www.tcz.pl/wiadomosci/moda-sport-elektronika-i-fitness-znamy-pierwszych-najemcow-oto-park-tczew-12f4a2fe6e7f2459",
+    "tags": [
+      "Tczew, Aktualności"
+    ],
+    "language": "pl",
+    "source_id": "tcz_pl",
+    "source_name": "Tcz.pl – Tczew",
+    "source_url": "https://www.tcz.pl/wiadomosci/moda-sport-elektronika-i-fitness-znamy-pierwszych-najemcow-oto-park-tczew-12f4a2fe6e7f2459",
+    "fetched_at": "2026-12-24T07:50:52.111131Z",
+    "expires_at": "2027-01-23T07:50:52.111131Z",
+    "content_origin": "rss",
+    "content_hash": "599d1d6a365f4409df27b724cd3a6d3b6791093a",
+    "status": "source_only"
+  },
+  {
     "id": "tcz_pl-6b418fe51e85c9bc",
     "title": "Warsztaty edukacyjne o tematyce dot. zmiany codziennych nawyków w trosce o klimat miejski - Aktualności",
     "description": "Gmina Miejska Tczew zaprasza na warsztaty edukacyjne o tematyce dot. zmiany codziennych nawyków w trosce o klimat miejski w ramach realizacji projektu pn.: Opracowanie Miejskiego Planu Adaptacji do Zmian Klimatu dla Gminy Miejskiej Tczew dofinansowanego ze środków Programu Fundusze Europejskie na Infrastrukturę, Klimat, Środowisko 2021-2027.",
