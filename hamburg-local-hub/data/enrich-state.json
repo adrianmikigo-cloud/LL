@@ -436,7 +436,14 @@
     "kn_kiel-b3c3a9fc4c8283ad": 2,
     "landeszeitung-4edd2e1a2a00151a": 2,
     "landeszeitung-8e00f9844c265728": 2,
-    "landeszeitung-04c11bbabab8621a": 2
+    "landeszeitung-04c11bbabab8621a": 2,
+    "ln_stormarn-c36d1645696353f8": 1,
+    "kn_ploen-c82f3d46b64feb60": 1,
+    "ln_herzogtum_lauenburg-ec505840819dd1fa": 1,
+    "ln_ostholstein-bfd25f527c960adf": 1,
+    "ln_luebeck-17f3c98bb61f268e": 1,
+    "kn_kiel-69220e489ffd2ce5": 1,
+    "landeszeitung-782bc7b6f7338f0c": 1
   },
   "cleaned2": [
     "abendblatt_hamburg-04d1bc4e67ed4ee5",
@@ -462,6 +469,7 @@
     "abendblatt_hamburg-36248b19c39cf6d0",
     "abendblatt_hamburg-365fa46d6ed7c80c",
     "abendblatt_hamburg-374d5b4ad8320ca3",
+    "abendblatt_hamburg-3c7d4a8335569c1e",
     "abendblatt_hamburg-3e119c5f0e78f91f",
     "abendblatt_hamburg-401f3f71815ca28c",
     "abendblatt_hamburg-4048bb68b8a9a36e",
@@ -719,6 +727,7 @@
     "kultur_hamburg_veranstaltungen-4fc7080bbda8f8f7",
     "kultur_hamburg_veranstaltungen-6da3183d8ce0f049",
     "kultur_hamburg_veranstaltungen-912acda20b3226fc",
+    "kultur_hamburg_veranstaltungen-e32e961a6da01032",
     "landeszeitung-722804149841bd90",
     "landeszeitung-8626d7b311159f86",
     "landeszeitung-f49b52a4c1e2544c",
@@ -1014,6 +1023,7 @@
     "tcz_pl-0aa4926034e8b5b9",
     "tcz_pl-15a4bd8a93927403",
     "tcz_pl-270779344f14763e",
+    "tcz_pl-5167dfa450e25168",
     "tcz_pl-56af2c7aa2f1b340",
     "tcz_pl-6381c8e10e0b020d",
     "tcz_pl-6b6ba2b88c2483da",
@@ -1027,5 +1037,5 @@
     "tcz_pl-e2cc8612c35876ec",
     "tcz_pl-ea5842c8885ff5c6"
   ],
-  "updated_at": "2026-12-24T21:37:58.202860Z"
+  "updated_at": "2026-12-25T00:43:21.450976Z"
 }
