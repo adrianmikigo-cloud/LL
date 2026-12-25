@@ -535,7 +535,18 @@
     "landeszeitung-93f3aa314966dd7c": 2,
     "landeszeitung-6c9ba0d66dc16aed": 2,
     "landeszeitung-6988cd75e21596b9": 2,
-    "landeszeitung-74a635fbcd307cfd": 1
+    "landeszeitung-74a635fbcd307cfd": 2,
+    "landeszeitung-bfb290f9b983e060": 1,
+    "landeszeitung-0a07c0c9f03fc494": 1,
+    "landeszeitung-b1a098fb8b658f2d": 1,
+    "landeszeitung-9a195494d07d4bba": 1,
+    "ln_stormarn-1b6905cd1253023d": 1,
+    "kn_ploen-ca6235af8dab4c19": 1,
+    "ln_herzogtum_lauenburg-28795c1fca32cc3f": 1,
+    "ln_luebeck-6262a09df4a30095": 1,
+    "ln_ostholstein-034b524656dea0de": 1,
+    "kn_kiel-90a4555cd572a23e": 1,
+    "landeszeitung-0e27ee2bc272fd70": 1
   },
   "cleaned2": [
     "abendblatt_hamburg-00c70e02ae6d0aa5",
@@ -1113,6 +1124,7 @@
     "ndr_kultur-c5917f1be97bd367",
     "ndr_kultur-ccdab4171f016777",
     "ndr_kultur-d0521321b75d5cca",
+    "ndr_kultur-d4020afdefd7c23c",
     "ndr_kultur-de7220cb6d0983e9",
     "ndr_kultur-e3e67e42f04ec01b",
     "ndr_kultur-e7ee559d0f4d2bb2",
@@ -1250,7 +1262,8 @@
     "tcz_pl-ceca5c993944aa05",
     "tcz_pl-d5497acc11af5097",
     "tcz_pl-e2cc8612c35876ec",
-    "tcz_pl-ea5842c8885ff5c6"
+    "tcz_pl-ea5842c8885ff5c6",
+    "tcz_pl-fc5b889193620cba"
   ],
-  "updated_at": "2026-12-25T21:13:34.415363Z"
+  "updated_at": "2026-12-25T23:54:21.295493Z"
 }
