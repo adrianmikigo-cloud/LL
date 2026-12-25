@@ -488,20 +488,20 @@
     "landeszeitung-50c69b70055872bb": 2,
     "landeszeitung-5462de16cd1aa91b": 2,
     "landeszeitung-4e30445718abcb10": 2,
-    "hinz_und_kunzt-49887ffa3a174e22": 1,
-    "ln_luebeck-32d9e39182562994": 1,
-    "ln_herzogtum_lauenburg-41f1f8c8772bde9d": 1,
+    "hinz_und_kunzt-49887ffa3a174e22": 2,
+    "ln_luebeck-32d9e39182562994": 2,
+    "ln_herzogtum_lauenburg-41f1f8c8772bde9d": 2,
     "ln_ostholstein-32d9e39182562994": 1,
-    "kn_kiel-23c95cff9ec98cbf": 1,
-    "oz_rostock-b412c3397d6513a9": 1,
-    "landeszeitung-3c96668704fefb9a": 1,
-    "ln_luebeck-fc6e3294e48c3da1": 1,
-    "landeszeitung-ba31d3edfff1ac8f": 1,
-    "landeszeitung-41c05556d47b6c2d": 1,
-    "landeszeitung-0931e2a5c0022607": 1,
-    "landeszeitung-e9b9e67efad448ca": 1,
-    "landeszeitung-0a928b5e48f443da": 1,
-    "oz_rostock-c2f11dd2e2bac73c": 1
+    "kn_kiel-23c95cff9ec98cbf": 2,
+    "oz_rostock-b412c3397d6513a9": 2,
+    "landeszeitung-3c96668704fefb9a": 2,
+    "ln_luebeck-fc6e3294e48c3da1": 2,
+    "landeszeitung-ba31d3edfff1ac8f": 2,
+    "landeszeitung-41c05556d47b6c2d": 2,
+    "landeszeitung-0931e2a5c0022607": 2,
+    "landeszeitung-e9b9e67efad448ca": 2,
+    "landeszeitung-0a928b5e48f443da": 2,
+    "oz_rostock-c2f11dd2e2bac73c": 2
   },
   "cleaned2": [
     "abendblatt_hamburg-00c70e02ae6d0aa5",
@@ -1173,5 +1173,5 @@
     "tcz_pl-e2cc8612c35876ec",
     "tcz_pl-ea5842c8885ff5c6"
   ],
-  "updated_at": "2026-12-25T11:29:44.091642Z"
+  "updated_at": "2026-12-25T11:52:11.771051Z"
 }
