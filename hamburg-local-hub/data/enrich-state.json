@@ -594,12 +594,12 @@
     "ln_luebeck-68bc2565be10ceb9": 2,
     "oz_rostock-111cc048c7ea8ba9": 2,
     "landeszeitung-a34ddd9048b8a985": 2,
-    "landeszeitung-385dc2237d6953d8": 1,
-    "landeszeitung-d495a28d534fbcd2": 1,
-    "landeszeitung-98b4e498fbbc6ff4": 1,
-    "landeszeitung-633fd277d8588c77": 1,
-    "landeszeitung-3a9c503ab385bd3f": 1,
-    "landeszeitung-5f38f8862db85097": 1
+    "landeszeitung-385dc2237d6953d8": 2,
+    "landeszeitung-d495a28d534fbcd2": 2,
+    "landeszeitung-98b4e498fbbc6ff4": 2,
+    "landeszeitung-633fd277d8588c77": 2,
+    "landeszeitung-3a9c503ab385bd3f": 2,
+    "landeszeitung-5f38f8862db85097": 2
   },
   "cleaned2": [
     "abendblatt_hamburg-00c70e02ae6d0aa5",
@@ -738,6 +738,7 @@
     "abendblatt_hamburg-e82fe4726ecc5eac",
     "abendblatt_hamburg-e84f374989feb098",
     "abendblatt_hamburg-e8fe6e90d9ece61c",
+    "abendblatt_hamburg-eb3bde6a396c9775",
     "abendblatt_hamburg-ef2814d9166ed289",
     "abendblatt_hamburg-f00a8c8c256ce9fa",
     "abendblatt_hamburg-f126d977b775e965",
@@ -757,6 +758,7 @@
     "bild_hamburg-8e8e293a6f2562d4",
     "bild_hamburg-9b94eee6070c6c94",
     "bild_hamburg-a3e284f29d5991e1",
+    "bild_hamburg-a9e8fb1100359204",
     "bild_hamburg-d2bee9c117932c0d",
     "bild_hamburg-ec4b204c731e2d79",
     "buchholz_aktuell-10517ad4f0eab302",
@@ -1412,5 +1414,5 @@
     "tcz_pl-f76d0956ca96831c",
     "tcz_pl-fc5b889193620cba"
   ],
-  "updated_at": "2026-12-26T12:44:49.719824Z"
+  "updated_at": "2026-12-26T13:00:42.258320Z"
 }
