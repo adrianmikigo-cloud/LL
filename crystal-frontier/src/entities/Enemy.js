@@ -19,10 +19,16 @@ export default class Enemy extends Phaser.Physics.Arcade.Sprite {
     this.lastAttackAt = 0;
     this.strafeDir = Math.random() < 0.5 ? 1 : -1;
     this.strafeFlipAt = 0;
+    this.flashUntil = 0; // cheap hit feedback window (no setTintFill -> no WebGL batch break)
   }
 
   update(time, player) {
     if (!this.active) return;
+    // Cheap hit flash recovery: scale pop + alpha blink, no shader changes, no timers
+    if (this.flashUntil && time > this.flashUntil) {
+      this.flashUntil = 0;
+      this.setScale(1).setAlpha(1);
+    }
     const dist = Phaser.Math.Distance.Between(this.x, this.y, player.x, player.y);
     if (dist > this.config.aggroRange) {
       this.setVelocity(0, 0);
@@ -76,8 +82,10 @@ export default class Enemy extends Phaser.Physics.Arcade.Sprite {
 
   takeDamage(amount) {
     this.hp -= amount;
-    this.setTintFill(0xffffff);
-    this.scene.time.delayedCall(70, () => { if (this.active) this.clearTint(); });
+    // Scale-pop + brief alpha dim instead of setTintFill: avoids the tint-fill WebGL
+    // pipeline switch (batch break) and the per-hit delayedCall TimerEvent allocation.
+    this.flashUntil = this.scene.time.now + 90;
+    this.setScale(1.18).setAlpha(0.75);
     audio.hit();
     return this.hp <= 0;
   }
