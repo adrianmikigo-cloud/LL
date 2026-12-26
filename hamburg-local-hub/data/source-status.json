@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-26T13:00:42.258320Z",
+  "generated_at": "2026-12-26T13:41:43.255371Z",
   "mode": "live",
   "archive_items": 1204,
   "sources": [
@@ -9,8 +9,8 @@
       "url": "https://www.ndr.de/nachrichten/hamburg/index~rss2.xml",
       "category": "nachrichten",
       "interval_minutes": 30,
-      "last_attempt_at": "2026-12-26T13:00:42.258320Z",
-      "last_success_at": "2026-12-26T13:00:42.258320Z",
+      "last_attempt_at": "2026-12-26T13:41:43.255371Z",
+      "last_success_at": "2026-12-26T13:41:43.255371Z",
       "last_error": null,
       "items_fetched": 70,
       "status": "ok"
@@ -21,8 +21,8 @@
       "url": "https://www.abendblatt.de/hamburg/rss",
       "category": "nachrichten",
       "interval_minutes": 30,
-      "last_attempt_at": "2026-12-26T13:00:42.258320Z",
-      "last_success_at": "2026-12-26T13:00:42.258320Z",
+      "last_attempt_at": "2026-12-26T13:41:43.255371Z",
+      "last_success_at": "2026-12-26T13:41:43.255371Z",
       "last_error": null,
       "items_fetched": 100,
       "status": "ok"
@@ -57,8 +57,8 @@
       "url": "https://www.presseportal.de/rss/dienststelle_6337.rss2",
       "category": "polizei",
       "interval_minutes": 15,
-      "last_attempt_at": "2026-12-26T13:00:42.258320Z",
-      "last_success_at": "2026-12-26T13:00:42.258320Z",
+      "last_attempt_at": "2026-12-26T13:41:43.255371Z",
+      "last_success_at": "2026-12-26T13:41:43.255371Z",
       "last_error": null,
       "items_fetched": 15,
       "status": "ok"
@@ -69,11 +69,11 @@
       "url": "https://www.mopo.de/feed/index.rss",
       "category": "nachrichten",
       "interval_minutes": 30,
-      "last_attempt_at": null,
-      "last_success_at": "2026-12-26T12:44:49.719824Z",
+      "last_attempt_at": "2026-12-26T13:41:43.255371Z",
+      "last_success_at": "2026-12-26T13:41:43.255371Z",
       "last_error": null,
-      "items_fetched": 0,
-      "status": "skipped_not_due"
+      "items_fetched": 80,
+      "status": "ok"
     },
     {
       "id": "eimsbuetteler_nachrichten",
@@ -81,11 +81,11 @@
       "url": "https://www.eimsbuetteler-nachrichten.de/feed/",
       "category": "nachrichten",
       "interval_minutes": 60,
-      "last_attempt_at": null,
-      "last_success_at": "2026-12-26T12:06:13.991346Z",
+      "last_attempt_at": "2026-12-26T13:41:43.255371Z",
+      "last_success_at": "2026-12-26T13:41:43.255371Z",
       "last_error": null,
-      "items_fetched": 0,
-      "status": "skipped_not_due"
+      "items_fetched": 10,
+      "status": "ok"
     },
     {
       "id": "hinz_und_kunzt",
@@ -177,8 +177,8 @@
       "url": "https://www.bild.de/feed/regional-hamburg.xml",
       "category": "nachrichten",
       "interval_minutes": 30,
-      "last_attempt_at": "2026-12-26T13:00:42.258320Z",
-      "last_success_at": "2026-12-26T13:00:42.258320Z",
+      "last_attempt_at": "2026-12-26T13:41:43.255371Z",
+      "last_success_at": "2026-12-26T13:41:43.255371Z",
       "last_error": null,
       "items_fetched": 50,
       "status": "ok"
@@ -225,8 +225,8 @@
       "url": "https://www.presseportal.de/rss/dienststelle_82522.rss2",
       "category": "polizei",
       "interval_minutes": 15,
-      "last_attempt_at": "2026-12-26T13:00:42.258320Z",
-      "last_success_at": "2026-12-26T13:00:42.258320Z",
+      "last_attempt_at": "2026-12-26T13:41:43.255371Z",
+      "last_success_at": "2026-12-26T13:41:43.255371Z",
       "last_error": null,
       "items_fetched": 15,
       "status": "ok"
@@ -465,11 +465,11 @@
       "url": "https://swiecie24.pl/pl/rss.xml",
       "category": "nachrichten",
       "interval_minutes": 60,
-      "last_attempt_at": null,
-      "last_success_at": "2026-12-26T12:06:13.991346Z",
+      "last_attempt_at": "2026-12-26T13:41:43.255371Z",
+      "last_success_at": "2026-12-26T13:41:43.255371Z",
       "last_error": null,
-      "items_fetched": 0,
-      "status": "skipped_not_due"
+      "items_fetched": 10,
+      "status": "ok"
     },
     {
       "id": "hamburg1",
