@@ -237,7 +237,7 @@ export default class GameScene extends Phaser.Scene {
     // Obstacles → sprites with static bodies
     L.obstacles.forEach((o) => {
       const key = { tree: TEX.TREE, rock: TEX.ROCK, pillar: TEX.PILLAR, crystal: TEX.CRYSTAL }[o.kind];
-      const sprite = this.add.staticSprite(o.x, o.y, key);
+      const sprite = this.physics.add.staticSprite(o.x, o.y, key);
       sprite.setScale(o.scale ?? 1);
       sprite.setDepth(o.y + 40);
       sprite.refreshBody();
