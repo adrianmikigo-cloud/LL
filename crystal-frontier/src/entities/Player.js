@@ -29,11 +29,13 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
     this.lastDashAt = -DASH_COOLDOWN_MS;
     this.dashUntil = 0;
     this.invulnerableUntil = 0;
+    this.aimAngle = 0; // facing right by default — arrows steer the gun
 
     this.keys = scene.input.keyboard.addKeys({
       up: 'W', down: 'S', left: 'A', right: 'D',
-      up2: 'UP', down2: 'DOWN', left2: 'LEFT', right2: 'RIGHT',
+      aimUp: 'UP', aimDown: 'DOWN', aimLeft: 'LEFT', aimRight: 'RIGHT',
       dash: 'SHIFT',
+      fire: 'SPACE',
     });
   }
 
@@ -94,12 +96,20 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
   moveVector() {
     const k = this.keys;
     let x = 0; let y = 0;
-    if (k.left.isDown || k.left2.isDown) x -= 1;
-    if (k.right.isDown || k.right2.isDown) x += 1;
-    if (k.up.isDown || k.up2.isDown) y -= 1;
-    if (k.down.isDown || k.down2.isDown) y += 1;
+    if (k.left.isDown) x -= 1;
+    if (k.right.isDown) x += 1;
+    if (k.up.isDown) y -= 1;
+    if (k.down.isDown) y += 1;
     if (x !== 0 && y !== 0) { x *= Math.SQRT1_2; y *= Math.SQRT1_2; }
     return new Phaser.Math.Vector2(x, y);
+  }
+
+  /** Arrow keys steer the gun (8 directions); holding none keeps the last heading. */
+  aimVector() {
+    const k = this.keys;
+    const x = (k.aimRight.isDown ? 1 : 0) - (k.aimLeft.isDown ? 1 : 0);
+    const y = (k.aimDown.isDown ? 1 : 0) - (k.aimUp.isDown ? 1 : 0);
+    return { x, y };
   }
 
   update(time) {
@@ -113,10 +123,12 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
       this.setVelocity(move.x * speed, move.y * speed);
       this.setAlpha(1);
     }
-    // Aim at pointer
-    const pointer = this.scene.input.activePointer;
-    const worldPoint = pointer.positionToCamera(this.scene.cameras.main);
-    this.rotation = Phaser.Math.Angle.Between(this.x, this.y, worldPoint.x, worldPoint.y);
+    // Aim with arrow keys
+    const aim = this.aimVector();
+    if (aim.x !== 0 || aim.y !== 0) {
+      this.aimAngle = Math.atan2(aim.y, aim.x);
+    }
+    this.rotation = this.aimAngle;
     // Keep shadow glued to the player, below terrain decor but under the player sprite
     if (this.shadow) {
       this.shadow.x = this.x;

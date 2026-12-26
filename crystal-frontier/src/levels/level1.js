@@ -92,7 +92,7 @@ export const LEVEL_1 = {
   // Floating hint texts (world-space) guiding new players
   hints: [
     { x: 250, y: 730, text: 'WASD / Arrows — move' },
-    { x: 400, y: 950, text: 'Mouse — aim   •   LMB — shoot   •   1 / 2 — weapons   •   Shift — dash' },
+    { x: 400, y: 950, text: 'Arrows — aim   •   SPACE — shoot   •   1 / 2 — weapons   •   Shift — dash' },
     { x: 1150, y: 300, text: 'The ruins are not empty…' },
     { x: 1900, y: 800, text: 'Three ancient switches seal the door' },
   ],

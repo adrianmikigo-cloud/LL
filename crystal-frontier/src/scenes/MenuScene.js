@@ -60,7 +60,7 @@ export default class MenuScene extends Phaser.Scene {
 
     // Controls footer
     this.add.text(width / 2, height - 96,
-      'WASD / Arrows — move    Mouse — aim    LMB — shoot    1 / 2 — weapons\nShift — dash    Esc — pause    M — mute',
+      'WASD — move    Arrows — aim    SPACE — shoot    1 / 2 — weapons\nShift — dash    Esc — pause    M — mute',
       { fontFamily: 'monospace', fontSize: '13px', color: '#8fb8a0', align: 'center', lineSpacing: 6 })
       .setOrigin(0.5);
 
