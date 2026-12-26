@@ -134,6 +134,14 @@ jobs:
           mkdir -p dist/wuebbe
           cp -R ../wuebbe/. dist/wuebbe/
 
+      # Gleiches Muster wie /wuebbe/: statisches Crystal Frontier-Spiel
+      # aus crystal-frontier/dist unter /crystal-frontier/ mitveroeffentlichen
+      - name: Add Crystal Frontier game to /crystal-frontier/
+        if: github.ref_name == 'main'
+        run: |
+          mkdir -p dist/crystal-frontier
+          cp -R ../crystal-frontier/dist/. dist/crystal-frontier/
+
       - uses: actions/configure-pages@v5
         if: github.ref_name == 'main'
 

@@ -33,15 +33,22 @@ Walk over switches and pickups to activate them.
 
 ## Deploy to GitHub Pages
 
-The repo's GitHub Pages site uses **legacy** mode (serves the raw `main`
-branch), so the built game is committed here. After changing the game:
+The repo's GitHub Pages site is the Hamburg Local Hub portal (Astro, deployed
+as a GitHub Actions artifact). The game ships with every deploy: both
+`hamburg-collect-and-deploy` and `hamburg-pages-deploy` workflows copy
+`crystal-frontier/dist/` into the site artifact under `/crystal-frontier/`
+(same pattern as `/wuebbe/`).
+
+After changing the game:
 
 ```bash
 cd crystal-frontier
 npm run build   # regenerates dist/ (committed)
 ```
 
-Game URL: https://adrianmikigo-cloud.github.io/LL/crystal-frontier/dist/
+commit the updated `dist/` — the next deploy includes it.
+
+Game URL: https://adrianmikigo-cloud.github.io/LL/crystal-frontier/
 Vite uses `base: './'`, so the build works from any subpath.
 
 ## Roadmap
