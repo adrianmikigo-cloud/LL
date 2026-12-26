@@ -68,6 +68,21 @@ sodass sie unter `…/LL/wuebbe/` erreichbar ist, während die Hamburg-Site
 weiterhin `/LL/` belegt. Änderungen an `wuebbe/` einfach committen – der
 nächste Deploy auf `main` übernimmt sie automatisch.
 
+## Statisches Unterverzeichnis: `/crystal-frontier/`
+
+Das statische Crystal-Frontier-Spiel (Phaser 3 + Vite) liegt im Repo-Root unter
+`crystal-frontier/` (Quellen) und ist vorgebaut unter `crystal-frontier/dist/`
+kommitted. Beide Pages-Workflows kopieren `dist/` bei jedem Deploy nach
+`dist/crystal-frontier/`, sodass es unter `…/LL/crystal-frontier/` erreichbar ist,
+während die Hamburg-Site weiterhin `/LL/` belegt. Nach Änderungen am Spiel:
+
+```bash
+cd crystal-frontier
+npm run build   # regeneriert dist/
+```
+
+und `dist/` committen – der nächste Deploy übernimmt es automatisch.
+
 ## Kosten
 
 Öffentliches Repo + GitHub Pages + freie Actions-Minuten für öffentliche Repos

@@ -47,6 +47,11 @@ jobs:
         run: |
           mkdir -p hamburg-local-hub/dist/wuebbe
           cp -R wuebbe/. hamburg-local-hub/dist/wuebbe/
+      # Statisches Crystal Frontier-Spiel aus crystal-frontier/dist unter /crystal-frontier/ mitveröffentlichen (gleiches Muster wie Wübbe)
+      - name: Add Crystal Frontier game to /crystal-frontier/
+        run: |
+          mkdir -p hamburg-local-hub/dist/crystal-frontier
+          cp -R crystal-frontier/dist/. hamburg-local-hub/dist/crystal-frontier/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
