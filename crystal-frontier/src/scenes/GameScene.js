@@ -140,8 +140,17 @@ export default class GameScene extends Phaser.Scene {
 
   buildBackground() {
     const L = this.level;
+    const key = `bg_${this.levelId}`;
+    // Render the ~170-shape backdrop once into a texture (was: re-drawn every frame)
+    if (!this.textures.exists(key)) {
+      this.renderBackgroundToTexture(L, key);
+    }
+    this.add.image(0, 0, key).setOrigin(0, 0).setDepth(0);
+  }
+
+  renderBackgroundToTexture(L, key) {
     const rand = this.mulberry32(1337);
-    const gfx = this.add.graphics().setDepth(0);
+    const gfx = this.add.graphics();
 
     // Zone bases
     for (const zone of L.zones) {
@@ -220,6 +229,9 @@ export default class GameScene extends Phaser.Scene {
     gfx.fillRect(0, 0, b, L.height); gfx.fillRect(L.width - b, 0, b, L.height);
     gfx.lineStyle(3, 0x18261c, 1);
     gfx.strokeRect(b, b, L.width - b * 2, L.height - b * 2);
+
+    gfx.generateTexture(key, L.width, L.height);
+    gfx.destroy();
   }
 
   buildWallsAndObstacles() {
@@ -333,7 +345,7 @@ export default class GameScene extends Phaser.Scene {
     this.refreshSoundHud();
 
     // Damage vignette flash
-    this.hurtFlash = this.add.rectangle(480, 270, 960, 540, 0xd42b2b, 0).setScrollFactor(0).setDepth(999);
+    this.hurtFlash = this.add.rectangle(480, 270, 960, 540, 0xd42b2b, 0.32).setScrollFactor(0).setDepth(999).setVisible(false);
   }
 
   refreshSoundHud() {
@@ -351,25 +363,35 @@ export default class GameScene extends Phaser.Scene {
   }
 
   updateHud() {
+    const h = this.hud;
     const hpRatio = this.player.hp / this.player.maxHp;
-    this.hud.hpFill.width = 218 * hpRatio;
-    this.hud.hpFill.fillColor = hpRatio > 0.5 ? 0x3fd9a4 : hpRatio > 0.25 ? 0xe8b53a : 0xe23b3b;
-    this.hud.weapon.setText(this.player.weapon.name);
+    h.hpFill.scaleX = hpRatio;
+    const hpColor = hpRatio > 0.5 ? 0x3fd9a4 : hpRatio > 0.25 ? 0xe8b53a : 0xe23b3b;
+    if (h._hpColor !== hpColor) { h.hpFill.setFillStyle(hpColor); h._hpColor = hpColor; }
+
+    if (h._weapon !== this.player.weapon.name) {
+      h.weapon.setText(this.player.weapon.name);
+      h._weapon = this.player.weapon.name;
+    }
     const ammo = this.player.currentAmmo();
-    this.hud.ammo.setText(ammo === Infinity ? 'Ammo: ∞' : `Ammo: ${ammo}`);
-    this.hud.ammo.setColor(ammo !== Infinity && ammo <= 5 ? '#ff8a8a' : '#d8fbff');
+    const ammoText = ammo === Infinity ? 'Ammo: ∞' : `Ammo: ${ammo}`;
+    if (h._ammoText !== ammoText) { h.ammo.setText(ammoText); h._ammoText = ammoText; }
+    const ammoColor = ammo !== Infinity && ammo <= 5 ? '#ff8a8a' : '#d8fbff';
+    if (h._ammoColor !== ammoColor) { h.ammo.setColor(ammoColor); h._ammoColor = ammoColor; }
 
     // Dash cooldown
     const elapsed = this.time.now - this.player.lastDashAt;
     const ratio = Phaser.Math.Clamp(elapsed / DASH_COOLDOWN_MS, 0, 1);
-    this.hud.dashFill.scaleX = ratio;
-    this.hud.dashFill.fillColor = ratio >= 1 ? 0x8a5cff : 0x4a3a70;
+    h.dashFill.scaleX = ratio;
+    const dashColor = ratio >= 1 ? 0x8a5cff : 0x4a3a70;
+    if (h._dashColor !== dashColor) { h.dashFill.setFillStyle(dashColor); h._dashColor = dashColor; }
 
     // Timer counts only active playtime (frozen while paused / dead / complete)
     const t = Math.max(0, Math.floor(this.activeTime / 1000));
     const m = Math.floor(t / 60).toString().padStart(2, '0');
     const sec = (t % 60).toString().padStart(2, '0');
-    this.hud.timer.setText(`${m}:${sec}`);
+    const timerText = `${m}:${sec}`;
+    if (h._timerText !== timerText) { h.timer.setText(timerText); h._timerText = timerText; }
   }
 
   // ---------- Input ----------
@@ -441,8 +463,8 @@ export default class GameScene extends Phaser.Scene {
     const now = this.time.now;
     if (this.player.takeDamage(amount, now)) {
       this.cameras.main.shake(120, 0.008);
-      this.hurtFlash.setAlpha(0.32);
-      this.tweens.add({ targets: this.hurtFlash, alpha: 0, duration: 420 });
+      this.hurtFlash.setVisible(true).setAlpha(0.32);
+      this.tweens.add({ targets: this.hurtFlash, alpha: 0, duration: 420, onComplete: () => this.hurtFlash.setVisible(false) });
       if (this.player.hp <= 0) this.onPlayerDeath();
     }
   }
