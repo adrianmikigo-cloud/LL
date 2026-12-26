@@ -600,14 +600,14 @@
     "landeszeitung-633fd277d8588c77": 2,
     "landeszeitung-3a9c503ab385bd3f": 2,
     "landeszeitung-5f38f8862db85097": 2,
-    "landeszeitung-2d18986d5b924100": 1,
-    "ln_herzogtum_lauenburg-02ea420e95b75db0": 1,
-    "kn_ploen-51c2a8cbfb2712ce": 1,
-    "landeszeitung-d2a95d131e342d32": 1,
-    "landeszeitung-14ef208f0fbdc747": 1,
-    "landeszeitung-9766544ea1f577b1": 1,
-    "landeszeitung-827f6cbe414af532": 1,
-    "landeszeitung-53c81702c8271392": 1
+    "landeszeitung-2d18986d5b924100": 2,
+    "ln_herzogtum_lauenburg-02ea420e95b75db0": 2,
+    "kn_ploen-51c2a8cbfb2712ce": 2,
+    "landeszeitung-d2a95d131e342d32": 2,
+    "landeszeitung-14ef208f0fbdc747": 2,
+    "landeszeitung-9766544ea1f577b1": 2,
+    "landeszeitung-827f6cbe414af532": 2,
+    "landeszeitung-53c81702c8271392": 2
   },
   "cleaned2": [
     "abendblatt_hamburg-00c70e02ae6d0aa5",
@@ -1435,5 +1435,5 @@
     "tcz_pl-f76d0956ca96831c",
     "tcz_pl-fc5b889193620cba"
   ],
-  "updated_at": "2026-12-26T14:02:54.440196Z"
+  "updated_at": "2026-12-26T14:22:50.740747Z"
 }
