@@ -30,6 +30,8 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
     this.dashUntil = 0;
     this.invulnerableUntil = 0;
     this.aimAngle = 0; // facing right by default — arrows steer the gun
+    this._move = new Phaser.Math.Vector2(0, 0); // scratch to avoid per-frame allocation
+    this._aim = { x: 0, y: 0 };                 // scratch for arrow-key aim
 
     this.keys = scene.input.keyboard.addKeys({
       up: 'W', down: 'S', left: 'A', right: 'D',
@@ -101,7 +103,8 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
     if (k.up.isDown) y -= 1;
     if (k.down.isDown) y += 1;
     if (x !== 0 && y !== 0) { x *= Math.SQRT1_2; y *= Math.SQRT1_2; }
-    return new Phaser.Math.Vector2(x, y);
+    this._move.set(x, y);
+    return this._move;
   }
 
   /** Arrow keys steer the gun (8 directions); holding none keeps the last heading. */
@@ -109,7 +112,8 @@ export default class Player extends Phaser.Physics.Arcade.Sprite {
     const k = this.keys;
     const x = (k.aimRight.isDown ? 1 : 0) - (k.aimLeft.isDown ? 1 : 0);
     const y = (k.aimDown.isDown ? 1 : 0) - (k.aimUp.isDown ? 1 : 0);
-    return { x, y };
+    this._aim.x = x; this._aim.y = y;
+    return this._aim;
   }
 
   update(time) {
