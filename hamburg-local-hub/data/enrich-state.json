@@ -590,10 +590,12 @@
     "landeszeitung-119e1fe7f9ad23b5": 2,
     "landeszeitung-215eb3d1f8b7e95b": 2,
     "landeszeitung-61ee847300f3da0d": 2,
-    "landeszeitung-388ead996dc38ceb": 1,
-    "ln_luebeck-68bc2565be10ceb9": 1,
-    "oz_rostock-111cc048c7ea8ba9": 1,
-    "landeszeitung-a34ddd9048b8a985": 1
+    "landeszeitung-388ead996dc38ceb": 2,
+    "ln_luebeck-68bc2565be10ceb9": 2,
+    "oz_rostock-111cc048c7ea8ba9": 2,
+    "landeszeitung-a34ddd9048b8a985": 2,
+    "mopo_hamburg-ee8f612f54717f26": 1,
+    "mopo_hamburg-f88fb26080f4d2bd": 1
   },
   "cleaned2": [
     "abendblatt_hamburg-00c70e02ae6d0aa5",
@@ -955,6 +957,7 @@
     "mopo_hamburg-048b694cd5ee835a",
     "mopo_hamburg-0552c732c556a99d",
     "mopo_hamburg-06f3ab59d0fbe070",
+    "mopo_hamburg-07d1d3fecc098683",
     "mopo_hamburg-07d7c3b289a1959b",
     "mopo_hamburg-07eafdf1a49c05f7",
     "mopo_hamburg-0cc5bce25d475d92",
@@ -972,6 +975,7 @@
     "mopo_hamburg-1d39028a0c5fcf09",
     "mopo_hamburg-1deee48958e5fe90",
     "mopo_hamburg-2252e03bc3a26e91",
+    "mopo_hamburg-2423042bd1881a25",
     "mopo_hamburg-27c5f47855561d4b",
     "mopo_hamburg-2ad274ac20149cbc",
     "mopo_hamburg-2b0e27b7aaf261e6",
@@ -992,6 +996,7 @@
     "mopo_hamburg-4663b14fb8f387d2",
     "mopo_hamburg-46fe0008da61b615",
     "mopo_hamburg-488dc12526bdbee0",
+    "mopo_hamburg-48f0d340e8fff604",
     "mopo_hamburg-4a65cf71deeab79d",
     "mopo_hamburg-4c86904f2ce0a142",
     "mopo_hamburg-4e2ec1e2906a0617",
@@ -1119,6 +1124,7 @@
     "mopo_hamburg-f81b265de9336e14",
     "mopo_hamburg-f88ba6e27d08afbe",
     "mopo_hamburg-f8bc581e6697bc74",
+    "mopo_hamburg-faee55922d2cc4e5",
     "mopo_hamburg-fc364a82b44a0499",
     "mopo_hamburg-fe1ee4300eac0c32",
     "mopo_hamburg-fff0768eb01db8df",
@@ -1356,6 +1362,8 @@
     "shz_schleswig-ba9e18d404bd4294",
     "shz_schleswig-f3175885858d0af3",
     "shz_schleswig-fa9b17d3f8193ca8",
+    "swiecie24-0e381fe2f50b1ca2",
+    "swiecie24-12e7a5277665c709",
     "swiecie24-1b5baddb64a01118",
     "swiecie24-1f2108d1fba5964f",
     "swiecie24-3f77495c7296e93d",
@@ -1383,5 +1391,5 @@
     "tcz_pl-ea5842c8885ff5c6",
     "tcz_pl-fc5b889193620cba"
   ],
-  "updated_at": "2026-12-26T11:38:28.591313Z"
+  "updated_at": "2026-12-26T12:06:13.991346Z"
 }
