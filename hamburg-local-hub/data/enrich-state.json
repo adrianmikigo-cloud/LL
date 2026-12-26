@@ -589,7 +589,11 @@
     "landeszeitung-ea68ba3b3e500613": 2,
     "landeszeitung-119e1fe7f9ad23b5": 2,
     "landeszeitung-215eb3d1f8b7e95b": 2,
-    "landeszeitung-61ee847300f3da0d": 2
+    "landeszeitung-61ee847300f3da0d": 2,
+    "landeszeitung-388ead996dc38ceb": 1,
+    "ln_luebeck-68bc2565be10ceb9": 1,
+    "oz_rostock-111cc048c7ea8ba9": 1,
+    "landeszeitung-a34ddd9048b8a985": 1
   },
   "cleaned2": [
     "abendblatt_hamburg-00c70e02ae6d0aa5",
@@ -938,6 +942,7 @@
     "landkreis_harburg-8dca374b95019689",
     "landkreis_harburg-98361809428af137",
     "landkreis_harburg-b099111416c88049",
+    "ln_ostholstein-405c5f52e8386c85",
     "mopo_hamburg-0022567cb0e06968",
     "mopo_hamburg-00b532ed9e37cf09",
     "mopo_hamburg-022392e58b849441",
@@ -1232,6 +1237,7 @@
     "ndr_kultur-e7ee559d0f4d2bb2",
     "ndr_kultur-ea45dad819ae139b",
     "ndr_kultur-f0ae726aab9a5ae8",
+    "ndr_kultur-f40fe1f2dc861d31",
     "ndr_kultur-f9837fa29f6a7ae8",
     "ndr_kultur-fb009f1ae59e0d49",
     "ndr_kultur-fcaaeb19e0d98436",
@@ -1241,7 +1247,9 @@
     "shz_flensburg-2965bab5c70372e7",
     "shz_flensburg-307fc639df9006d7",
     "shz_flensburg-32d0655771e0f01d",
+    "shz_flensburg-573e31cc169aa3e3",
     "shz_flensburg-5943adaa8c1ba04c",
+    "shz_flensburg-90ee4014122435cc",
     "shz_flensburg-98b89e15b15d9200",
     "shz_flensburg-ab649d32407b6ad8",
     "shz_flensburg-d077bac78103dceb",
@@ -1265,6 +1273,7 @@
     "shz_husum-797848940ed96c81",
     "shz_husum-8933582702a847cf",
     "shz_husum-9a756bede0ec3bce",
+    "shz_husum-a18461610aa3f37b",
     "shz_husum-d917d75c8280136a",
     "shz_husum-f7cf2d3d9e3b33bd",
     "shz_husum-f824cb3937a01d73",
@@ -1374,5 +1383,5 @@
     "tcz_pl-ea5842c8885ff5c6",
     "tcz_pl-fc5b889193620cba"
   ],
-  "updated_at": "2026-12-26T11:01:57.377026Z"
+  "updated_at": "2026-12-26T11:38:28.591313Z"
 }
