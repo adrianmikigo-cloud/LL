@@ -483,8 +483,21 @@ export default class GameScene extends Phaser.Scene {
   }
 
   spawnBurst(x, y, color) {
+    if (!this._burstPool) {
+      // Preallocated particle sprites, reused — kills no longer allocate/destroy 12 images each
+      this._burstPool = [];
+      for (let i = 0; i < 96; i++) {
+        const img = this.add.image(-1000, -1000, TEX.PARTICLE).setDepth(80).setVisible(false).setActive(false);
+        this._burstPool.push(img);
+      }
+    }
+    let spawned = 0;
     for (let i = 0; i < 12; i++) {
-      const p = this.add.image(x, y, TEX.PARTICLE).setTint(color).setDepth(80).setScale(Phaser.Math.FloatBetween(0.6, 1.4));
+      const p = this._burstPool.find((img) => !img.active);
+      if (!p) break; // all particles busy — skip the rest rather than stutter
+      spawned += 1;
+      p.setActive(true).setVisible(true).setPosition(x, y).setTint(color)
+       .setAlpha(1).setScale(Phaser.Math.FloatBetween(0.6, 1.4));
       const angle = Math.random() * Math.PI * 2;
       const dist = Phaser.Math.Between(24, 64);
       this.tweens.add({
@@ -494,7 +507,7 @@ export default class GameScene extends Phaser.Scene {
         alpha: 0, scale: 0.2,
         duration: Phaser.Math.Between(350, 650),
         ease: 'Cubic.easeOut',
-        onComplete: () => p.destroy(),
+        onComplete: () => p.setActive(false).setVisible(false).setAlpha(1).setPosition(-1000, -1000),
       });
     }
   }

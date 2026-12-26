@@ -5,6 +5,20 @@ class AudioSynth {
     this.ctx = null;
     this.master = null;
     this.muted = false;
+    this._noiseBuffer = null;
+  }
+
+  /** One shared noise buffer (1s of white noise) reused by every noise() call —
+   *  avoids a per-shot AudioBuffer allocation + random fill loop on the main thread. */
+  noiseBuffer() {
+    if (!this.ctx) return null;
+    if (this._noiseBuffer && this._noiseBuffer.sampleRate === this.ctx.sampleRate) return this._noiseBuffer;
+    const len = this.ctx.sampleRate; // 1 second
+    const buffer = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / len);
+    this._noiseBuffer = buffer;
+    return this._noiseBuffer;
   }
 
   /** Must be called from a user gesture at least once. Safe to call anytime: resumes a suspended context. */
@@ -51,12 +65,11 @@ class AudioSynth {
   noise({ dur = 0.2, vol = 0.4, delay = 0, lowpass = 1200 }) {
     if (!this.ctx) return;
     const t0 = this.now() + delay;
-    const len = Math.max(1, Math.floor(this.ctx.sampleRate * dur));
-    const buffer = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
-    const data = buffer.getChannelData(0);
-    for (let i = 0; i < len; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / len);
+    const buffer = this.noiseBuffer();
+    if (!buffer) return;
     const src = this.ctx.createBufferSource();
     src.buffer = buffer;
+    src.loop = true; // shared 1s buffer must loop for longer soundeffects
     const filter = this.ctx.createBiquadFilter();
     filter.type = 'lowpass'; filter.frequency.value = lowpass;
     const gain = this.ctx.createGain();
@@ -64,6 +77,7 @@ class AudioSynth {
     gain.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
     src.connect(filter); filter.connect(gain); gain.connect(this.master);
     src.start(t0);
+    src.stop(t0 + dur + 0.02); // shared buffer never ends on its own — stop explicitly
   }
 
   shoot()      { this.tone({ freq: 880, type: 'square', dur: 0.08, vol: 0.25, slideTo: 320 }); }
