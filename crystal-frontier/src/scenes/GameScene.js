@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 import { TEX } from '../assets/textureKeys.js';
 import { LEVEL_1 } from '../levels/level1.js';
 import { audio } from '../systems/AudioSynth.js';
+import { VERSION_STAMP } from '../version.js';
 import { SaveSystem } from '../systems/SaveSystem.js';
 import Player, { DASH_COOLDOWN_MS } from '../entities/Player.js';
 import { segmentIntersectsRect } from '../systems/geometry.js';
@@ -334,6 +335,7 @@ export default class GameScene extends Phaser.Scene {
 
     // Timer
     this.hud.timer = this.add.text(944, 56, '00:00', s({ fontSize: '14px', color: '#8fb8a0' })).setOrigin(1, 0).setScrollFactor(0).setDepth(D);
+    this.hud.versionStamp = this.add.text(944, 530, VERSION_STAMP, s({ fontSize: '10px', color: '#3f5a4c' })).setOrigin(1, 1).setScrollFactor(0).setDepth(D);
 
     // Objective banner (top-center, fades)
     this.hud.objective = this.add.text(480, 26, '', s({

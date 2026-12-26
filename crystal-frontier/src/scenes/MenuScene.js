@@ -1,6 +1,7 @@
 import Phaser from 'phaser';
 import { audio } from '../systems/AudioSynth.js';
 import { SaveSystem } from '../systems/SaveSystem.js';
+import { VERSION_STAMP } from '../version.js';
 
 export default class MenuScene extends Phaser.Scene {
   constructor() {
@@ -73,6 +74,11 @@ export default class MenuScene extends Phaser.Scene {
       this.add.text(width / 2, height - 34, 'Phase 0 — prototype build',
         { fontFamily: 'monospace', fontSize: '12px', color: '#4a5a50' }).setOrigin(0.5);
     }
+
+    // Build identity — bottom-right corner
+    this.add.text(width - 10, height - 12, VERSION_STAMP, {
+      fontFamily: 'monospace', fontSize: '11px', color: '#3f5a4c',
+    }).setOrigin(1, 1).setScrollFactor(0);
 
     this.input.keyboard.on('keydown-M', () => {
       const muted = audio.toggleMute();
