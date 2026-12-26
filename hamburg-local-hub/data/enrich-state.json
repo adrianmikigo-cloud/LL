@@ -593,9 +593,7 @@
     "landeszeitung-388ead996dc38ceb": 2,
     "ln_luebeck-68bc2565be10ceb9": 2,
     "oz_rostock-111cc048c7ea8ba9": 2,
-    "landeszeitung-a34ddd9048b8a985": 2,
-    "mopo_hamburg-ee8f612f54717f26": 1,
-    "mopo_hamburg-f88fb26080f4d2bd": 1
+    "landeszeitung-a34ddd9048b8a985": 2
   },
   "cleaned2": [
     "abendblatt_hamburg-00c70e02ae6d0aa5",
@@ -1116,6 +1114,7 @@
     "mopo_hamburg-ee0a38d5cc7ecb48",
     "mopo_hamburg-ee5f7eb4177159e0",
     "mopo_hamburg-ee7597cddf877587",
+    "mopo_hamburg-ee8f612f54717f26",
     "mopo_hamburg-efd5ce0c7b3f8592",
     "mopo_hamburg-f42bddb3df90805c",
     "mopo_hamburg-f5d49f0ca4e431aa",
@@ -1123,6 +1122,7 @@
     "mopo_hamburg-f7fd55de46923e7d",
     "mopo_hamburg-f81b265de9336e14",
     "mopo_hamburg-f88ba6e27d08afbe",
+    "mopo_hamburg-f88fb26080f4d2bd",
     "mopo_hamburg-f8bc581e6697bc74",
     "mopo_hamburg-faee55922d2cc4e5",
     "mopo_hamburg-fc364a82b44a0499",
@@ -1155,6 +1155,7 @@
     "ndr_hamburg-6fc3a98379515b37",
     "ndr_hamburg-7356da8a469a2661",
     "ndr_hamburg-75482be8036ca8a0",
+    "ndr_hamburg-78d8b9063dc417f0",
     "ndr_hamburg-7eb24e8f7a40a774",
     "ndr_hamburg-8bf0242046854c08",
     "ndr_hamburg-9387b5eaa52058b5",
@@ -1163,6 +1164,7 @@
     "ndr_hamburg-9c5296c626abcd10",
     "ndr_hamburg-9cc02f849f4660f8",
     "ndr_hamburg-9d670736217e3351",
+    "ndr_hamburg-a4e9491a70b0187f",
     "ndr_hamburg-a63c5957f58317e2",
     "ndr_hamburg-a94e428c62090178",
     "ndr_hamburg-a98660fe3d6d796b",
@@ -1183,6 +1185,7 @@
     "ndr_hamburg-cfa2d55678dab074",
     "ndr_hamburg-cfa8bb6aaef814e9",
     "ndr_hamburg-d2d4ac2af4164af5",
+    "ndr_hamburg-d2f9edcc5908ca68",
     "ndr_hamburg-d450244789dfc6c7",
     "ndr_hamburg-d56b33e85094deab",
     "ndr_hamburg-e78ef1cf3918a6b8",
@@ -1391,5 +1394,5 @@
     "tcz_pl-ea5842c8885ff5c6",
     "tcz_pl-fc5b889193620cba"
   ],
-  "updated_at": "2026-12-26T12:06:13.991346Z"
+  "updated_at": "2026-12-26T12:17:35.786598Z"
 }
