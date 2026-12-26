@@ -91,7 +91,7 @@ class AudioSynth {
   shoot()      { this.tone({ freq: 880, type: 'square', dur: 0.08, vol: 0.25, slideTo: 320 }); }
   rifleShot()  { this.tone({ freq: 1400, type: 'sawtooth', dur: 0.1, vol: 0.3, slideTo: 400 }); this.noise({ dur: 0.06, vol: 0.2, lowpass: 3000 }); }
   enemyShoot() { this.tone({ freq: 520, type: 'square', dur: 0.09, vol: 0.18, slideTo: 260 }); }
-  hit()        { this.noise({ dur: 0.05, vol: 0.25, lowpass: 2400 }); }
+  hit()        { this.tone({ freq: 210, type: 'triangle', dur: 0.06, vol: 0.3, slideTo: 120 }); }
   enemyDie()   { this.tone({ freq: 300, type: 'sawtooth', dur: 0.35, vol: 0.3, slideTo: 60 }); this.noise({ dur: 0.25, vol: 0.25, lowpass: 900 }); }
   playerHurt() { this.tone({ freq: 200, type: 'square', dur: 0.18, vol: 0.35, slideTo: 120 }); }
   dash()       { this.noise({ dur: 0.12, vol: 0.2, lowpass: 1600 }); }
