@@ -5,7 +5,14 @@ class AudioSynth {
     this.ctx = null;
     this.master = null;
     this.muted = false;
+    this.disabled = false; // set from URL param ?audio=off
     this._noiseBuffer = null;
+  }
+
+  /** Diagnostics: silence everything without removing call sites (?audio=off). */
+  setDisabled(disabled) {
+    this.disabled = !!disabled;
+    if (this.disabled && this.master) this.master.gain.value = 0;
   }
 
   /** One shared noise buffer (1s of white noise) reused by every noise() call —
@@ -23,6 +30,7 @@ class AudioSynth {
 
   /** Must be called from a user gesture at least once. Safe to call anytime: resumes a suspended context. */
   ensure() {
+    if (this.disabled) return;
     if (this.ctx) {
       if (this.ctx.state === 'suspended') this.ctx.resume();
       return;
@@ -48,7 +56,7 @@ class AudioSynth {
   now() { return this.ctx ? this.ctx.currentTime : 0; }
 
   tone({ freq = 440, type = 'sine', dur = 0.15, vol = 0.5, slideTo = null, delay = 0 }) {
-    if (!this.ctx) return;
+    if (this.disabled || !this.ctx) return;
     const t0 = this.now() + delay;
     const osc = this.ctx.createOscillator();
     const gain = this.ctx.createGain();
@@ -63,7 +71,7 @@ class AudioSynth {
   }
 
   noise({ dur = 0.2, vol = 0.4, delay = 0, lowpass = 1200 }) {
-    if (!this.ctx) return;
+    if (this.disabled || !this.ctx) return;
     const t0 = this.now() + delay;
     const buffer = this.noiseBuffer();
     if (!buffer) return;

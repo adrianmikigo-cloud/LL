@@ -336,6 +336,8 @@ export default class GameScene extends Phaser.Scene {
     // Timer
     this.hud.timer = this.add.text(944, 56, '00:00', s({ fontSize: '14px', color: '#8fb8a0' })).setOrigin(1, 0).setScrollFactor(0).setDepth(D);
     this.hud.versionStamp = this.add.text(944, 530, VERSION_STAMP, s({ fontSize: '10px', color: '#3f5a4c' })).setOrigin(1, 1).setScrollFactor(0).setDepth(D);
+    this.hud.fps = this.add.text(14, 530, 'FPS --', s({ fontSize: '10px', color: '#3f5a4c' })).setOrigin(0, 1).setScrollFactor(0).setDepth(D);
+    this._fpsAccum = 0;
 
     // Objective banner (top-center, fades)
     this.hud.objective = this.add.text(480, 26, '', s({
@@ -674,6 +676,13 @@ export default class GameScene extends Phaser.Scene {
     if (this.portalActive) {
       const dist = Phaser.Math.Distance.Between(this.player.x, this.player.y, this.portal.x, this.portal.y);
       if (dist < 52) this.onLevelComplete();
+    }
+
+    // Cheap FPS readout — updates 2x per second
+    this._fpsAccum += delta || 0;
+    if (this._fpsAccum >= 500) {
+      this._fpsAccum = 0;
+      this.hud.fps.setText(`FPS ${Math.round(this.game.loop.actualFps || 0)}`);
     }
 
     this.updateHud();
