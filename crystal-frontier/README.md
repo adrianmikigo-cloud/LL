@@ -20,9 +20,9 @@ Open the shown URL in your browser.
 
 | Key | Action |
 | --- | --- |
-| WASD / Arrows | Move (8 directions) |
-| Mouse | Aim |
-| LMB | Shoot |
+| WASD | Move (8 directions) |
+| Arrows | Aim the gun (8 directions) |
+| Space (hold) | Shoot |
 | 1 / 2 | Pistol / Energy Rifle |
 | Shift | Dash |
 | Esc | Pause |

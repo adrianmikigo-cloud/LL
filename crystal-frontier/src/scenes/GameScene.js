@@ -618,13 +618,10 @@ export default class GameScene extends Phaser.Scene {
       });
     });
 
-    // Firing (hold LMB)
+    // Firing (hold SPACE, or LMB as an alternative) — direction from arrow-key aim
     const pointer = this.input.activePointer;
-    if (pointer.isDown && !this.pauseOverlay) {
-      const aimAngle = Phaser.Math.Angle.Between(this.player.x, this.player.y,
-        pointer.positionToCamera(this.cameras.main).x,
-        pointer.positionToCamera(this.cameras.main).y);
-      const shot = this.player.tryFire(time, aimAngle);
+    if ((this.player.keys.fire.isDown || pointer.isDown) && !this.pauseOverlay) {
+      const shot = this.player.tryFire(time, this.player.aimAngle);
       if (shot) {
         const muzzle = 20;
         this.playerBullets.fire(this.player.x + Math.cos(shot.angle) * muzzle, this.player.y + Math.sin(shot.angle) * muzzle, shot.angle, shot.speed, shot.damage);
